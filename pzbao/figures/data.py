@@ -601,17 +601,20 @@ def recon_gain_distribution(
     """Per-mock paired reconstruction-gain distribution and its uncertainty.
 
     Treats the 25 mocks as 25 independent DESI-volume surveys. For each mock
-    present (and Minuit-valid) both pre- and post-reconstruction, forms the
+    whose fits converged and whose profile-likelihood intervals are valid and
+    clear of the prior bounds both pre- and post-reconstruction, forms the
     paired gain ``g_i = (precision_pre / precision_post)_i`` where the precision
-    is ``σ(α_iso)`` for ``kind='1d'`` and the 2D FoM denominator
-    ``σ(α_iso)·σ(α_AP)`` for ``kind='2d'`` (so >1 means reconstruction tightened
-    that mock's constraint, matching the mean-of-25 ratios plotted as points).
+    is the profile-likelihood half-width ``σ(α_iso)`` for ``kind='1d'`` and the
+    2D FoM denominator ``σ(α_iso)·σ(α_AP)`` for ``kind='2d'`` (so >1 means
+    reconstruction tightened that mock's constraint, matching the mean-of-25
+    ratios plotted as points).
 
     Returns ``None`` if fewer than two paired mocks exist, else a dict with the
     median gain, the bootstrap 68% CI on that median (the signal-vs-noise test:
     a CI spanning 1.0 means the gain is consistent with no improvement), the
     16-84% spread of the per-mock gains (the survey-to-survey scatter), the
-    fraction of mocks with ``g_i>1``, and the railed/total mock counts.
+    fraction of mocks with ``g_i>1``, the number ``n`` of mocks used and the
+    number of those with a best fit near a prior bound.
     """
     kpre = (tracer, zmin, zmax, sigma_label, smoothing, "prerecon")
     kpost = (tracer, zmin, zmax, sigma_label, smoothing, "postrecon")
@@ -624,15 +627,16 @@ def recon_gain_distribution(
         a, b = pre[m], post[m]
         if not (a["valid"] and b["valid"]):
             continue
-        if any(x <= 0.805 or x >= 1.195 for x in (a["qiso_bf"], b["qiso_bf"])):
-            n_railed += 1
+        # The half-width is NaN unless the interval is valid and clear of the prior bounds.
         if kind == "2d":
-            num = a["qiso_err"] * a["qap_err"]
-            den = b["qiso_err"] * b["qap_err"]
+            num = a["qiso_minos"] * a["qap_minos"]
+            den = b["qiso_minos"] * b["qap_minos"]
         else:
-            num, den = a["qiso_err"], b["qiso_err"]
+            num, den = a["qiso_minos"], b["qiso_minos"]
         if np.isfinite(num) and np.isfinite(den) and num > 0 and den > 0:
             gains.append(num / den)
+            if any(x <= 0.805 or x >= 1.195 for x in (a["qiso_bf"], b["qiso_bf"])):
+                n_railed += 1
     g = np.asarray(gains, dtype=float)
     if g.size < 2:
         return None
@@ -670,6 +674,20 @@ def consensus_width(widths, correlation):
     return float(np.sqrt(weights @ covariance @ weights))
 
 
+def combined_usable_intervals(counts, weights):
+    """Usable-interval count of a combination: the smallest among the classes that enter it.
+
+    A class whose non-negative weight is zero does not enter the combined width, so its count of
+    valid intervals does not limit the combination.
+    """
+    if len(counts) != len(weights):
+        raise ValueError("one usable-interval count per weight is required")
+    entering = [int(count) for count, weight in zip(counts, weights) if weight > 0]
+    if not entering:
+        raise ValueError("no class enters the combination")
+    return min(entering)
+
+
 def joint_recon_gain_distribution(
     profiles_full: dict,
     joint_rows,
@@ -682,10 +700,11 @@ def joint_recon_gain_distribution(
     n_boot: int = 4000,
     seed: int = 20260615,
 ):
-    """Per-mock gain of the four-condition combination, paired like recon_gain_distribution.
+    """Per-mock gain of the combination of the kept tiers, paired like recon_gain_distribution.
 
-    For each mock valid in every combined condition before and after reconstruction, the
-    conditions' widths are combined with that state's measured correlation of their best fits
+    For each mock whose profile-likelihood intervals are valid and clear of the prior bounds
+    in every combined condition before and after reconstruction, the conditions' half-widths
+    are combined with that state's measured correlation of their best fits
     (the joint record's estimate correlation) by consensus_width. The gain is the pre/post ratio
     of the combined alpha_iso width, or for ``kind='2d'`` of the product of both dilations'
     combined widths. Returns None without both joint records or fewer than two paired mocks.
@@ -714,7 +733,7 @@ def joint_recon_gain_distribution(
                 continue
             width = 1.0
             for k in dilations:
-                values = [f[("qiso_err", "qap_err")[k]] for f in fits]
+                values = [f[("qiso_minos", "qap_minos")[k]] for f in fits]
                 if not all(np.isfinite(v) and v > 0 for v in values):
                     width = np.nan
                     break
@@ -730,6 +749,81 @@ def joint_recon_gain_distribution(
     if gains.size < 2:
         return None
     return {**_gain_summary(gains, n_boot, seed), "tiers": list(tiers)}
+
+
+def profiles_from_diagnostic_rows(rows):
+    """The profiles mapping of the gain functions, rebuilt from saved profile-diagnostic rows.
+
+    The rows are those _perbin_diagnostic_rows saves; the result equals the mapping a full
+    render builds for the same fits (see _perbin_profile_item).
+    """
+    from pzbao.figures.style import ZBIN_GRID_PANELS
+
+    short = {"prereconstruction": "prerecon", "postreconstruction": "postrecon"}
+    profiles = {}
+    for row in rows:
+        tracer, zmin, zmax, _ = ZBIN_GRID_PANELS[BINS.index(row["measurement_bin"])]
+        key = (tracer, zmin, zmax, row["condition"], 15, short[row["state"]])
+        item = profiles.setdefault(key, {}).setdefault(row["mock"], {"valid": True})
+        name = row["parameter"]
+        if name + "_bf" in item:
+            raise ValueError("duplicate saved profile parameter")
+        item["valid"] &= bool(row["optimizer_ok"])
+        item[name + "_bf"] = row["value"]
+        error = row["parabolic_error"]
+        item[name + "_err"] = np.nan if error is None else float(error)
+        usable = row["category"] == "valid" and row["width"] is not None
+        item[name + "_minos"] = float(row["width"]) if usable else np.nan
+    return profiles
+
+
+def realization_width_pairs(profile_rows):
+    """Half-width of alpha_iso before and after reconstruction for every single realization.
+
+    Returns ``{(bin, condition): [(pre, post, valid), ...]}`` in per cent from the saved
+    per-realization profile rows, one entry per realization that has an interval in both states.
+    ``valid`` is true where both intervals are valid and clear of the prior bounds; a flagged
+    interval keeps half the separation of its saved bounds. The unsmeared control is left out.
+    """
+    widths = {}
+    for row in profile_rows:
+        bounds = row["minos_bounds"]
+        if row["parameter"] != "qiso" or row["condition"] == "native":
+            continue
+        if bounds is None or any(bound is None for bound in bounds):
+            continue
+        key = (row["measurement_bin"], row["condition"], row["mock"])
+        widths.setdefault(key, {})[row["state"]] = (
+            100 * (bounds[1] - bounds[0]) / 2,
+            row["category"] == "valid",
+        )
+    pairs = {}
+    for (name, condition, _), states in sorted(widths.items()):
+        if set(states) == set(STATES):
+            pre, post = (states[state] for state in STATES)
+            pairs.setdefault((name, condition), []).append((pre[0], post[0], pre[1] and post[1]))
+    return pairs
+
+
+def paired_gain_rows(profiles_full, joint_rows):
+    """Rows of the paired-gain figure: each class and the four-class combination per bin."""
+    from pzbao.figures.style import ZBIN_GRID_PANELS
+
+    rows = []
+    for kind in ("1d", "2d"):
+        for name, (tracer, zmin, zmax, _) in zip(BINS, ZBIN_GRID_PANELS):
+            for condition in ("sigma_0.001", "sigma_0.003", "sigma_0.01", "sigma_0.03"):
+                summary = recon_gain_distribution(
+                    profiles_full, tracer, zmin, zmax, condition, 15, kind=kind
+                )
+                rows.append(
+                    dict(measurement_bin=name, condition=condition, metric=kind, summary=summary)
+                )
+            joint = joint_recon_gain_distribution(
+                profiles_full, joint_rows, name, tracer, zmin, zmax, 15, kind=kind
+            )
+            rows.append(dict(measurement_bin=name, condition="joint", metric=kind, summary=joint))
+    return rows
 
 
 def require_identity(identity):
@@ -1547,6 +1641,12 @@ def _route_summary(rows):
         "mean_fit_half_width": (
             None if mean is None or mean.get("status") != "complete" else mean["half_width"]
         ),
+        # The interval itself; figures draw it, since it need not be centred on the best fit.
+        "mean_fit_bounds": (
+            list(mean["minos_bounds"])
+            if mean is not None and mean.get("status") == "complete" and mean["ordered_bounds"]
+            else None
+        ),
         "mean_fit_usable": bool(mean and mean.get("status") == "complete" and mean["usable"]),
     }
 
@@ -2106,6 +2206,23 @@ def transfer_mean_fits(run_root, reference_root):
         + means(reference_root, "self", "postreconstruction")
         + means(run_root, "cross", "postreconstruction")
     )
+
+
+TRANSFER_ALPHA_ISO = (
+    _REPO_ROOT / "paper" / "figures" / "source" / "robustness" / "transfer-alpha-iso.json"
+)
+
+
+def saved_transfer_alpha_iso(path=TRANSFER_ALPHA_ISO, *, self_run=None, cross_run=None):
+    """Rows of the cross-sigma_z sample figure: alpha_iso with alpha_AP fixed at 1.
+
+    ``path`` is the record of render_transfer_alpha_iso.py, refused unless it is complete,
+    checked, from a clean producer and, when given, refitted from these two fit runs.
+    """
+    from .render_transfer_alpha_iso import validate_record
+
+    record = json.loads(Path(path).read_text())
+    return validate_record(record, self_run=self_run, cross_run=cross_run)
 
 
 # presentation: saved values and validation.
@@ -3061,44 +3178,119 @@ def joint_bootstrap_seed():
     return int(load_analysis_config()["fitting"]["sampling"]["seed"])
 
 
-def joint_constraint_rows(draws, profiles, style, *, seed, resamples=JOINT_BOOTSTRAP_RESAMPLES):
+#: Why a tier is left out of a bin's combination (combined-constraint revision, 2026-11-30).
+JOINT_EXCLUSION_RULE = (
+    "a tier whose mean-fit profile-likelihood interval of either dilation reaches a prior bound "
+    "before or after reconstruction is left out of the bin's combination: its posterior width "
+    "is then the prior's, which the combination would treat as data"
+)
+
+
+def prior_limited_tiers(records):
+    """The tiers each bin's combination leaves out, from the published posterior records.
+
+    A tier is left out when the mean-fit profile-likelihood interval of either dilation touches a
+    prior bound (``prior_contact``, the asterisks of the gain table) in either reconstruction
+    state, so the same tiers combine before and after reconstruction. A record flagged for
+    another reason (an invalid interval or a failed optimizer away from the bounds) is refused:
+    ``JOINT_EXCLUSION_RULE`` does not say whether such a tier enters.
+    """
+    flagged = {name: set() for name in BINS}
+    for record in records:
+        route = record["route"]
+        if route["condition"] not in JOINT_TIERS:
+            continue
+        at_bound = any(record["prior_contact"][name] for name in ("qiso", "qap"))
+        if record["profile_flagged"] and not at_bound:
+            raise ValueError(
+                f"{route} is flagged away from the prior bounds; the exclusion rule does not cover it"
+            )
+        if at_bound:
+            flagged[route["measurement_bin"]].add(route["condition"])
+    return {name: tuple(tier for tier in JOINT_TIERS if tier in flagged[name]) for name in BINS}
+
+
+def joint_constraint_rows(
+    draws, profiles, style, *, seed, excluded, resamples=JOINT_BOOTSTRAP_RESAMPLES
+):
     """One joint record per bin and state from the retained draws and per-realization profiles.
 
     Tier posteriors are the retained draws' means and covariances; the cross-tier correlation
-    comes from the per-realization best fits. A realization whose optimizer failed in any tier
-    is excluded from the correlation and the coverage check and is listed, so the record says
-    which realizations it rests on.
+    comes from the per-realization best fits. ``excluded`` maps each bin to the tiers its
+    combination leaves out (``prior_limited_tiers``).
+    """
+    moments = {
+        key: (values.mean(axis=0), np.cov(values, rowvar=False, ddof=1))
+        for key, values in draws.items()
+    }
+    return _joint_rows(moments, profiles, style, seed=seed, excluded=excluded, resamples=resamples)
+
+
+def joint_rows_from_saved(
+    posterior_records, diagnostic_rows, *, seed, excluded=None, resamples=JOINT_BOOTSTRAP_RESAMPLES
+):
+    """The joint records re-formed from the saved posterior records and per-realization profiles.
+
+    The saved records keep each tier's posterior mean and covariance and the saved diagnostic
+    rows each realization's best fits, which is all the combination reads; with the same
+    ``excluded`` tiers the result equals the rows a full render forms. ``excluded`` defaults to
+    ``prior_limited_tiers`` of the same records.
+    """
+    from pzbao.figures import style
+
+    moments = {
+        historical_key(record["route"], style): (
+            np.asarray(record["mean"], dtype=float),
+            np.asarray(record["covariance"], dtype=float),
+        )
+        for record in posterior_records
+    }
+    if excluded is None:
+        excluded = prior_limited_tiers(posterior_records)
+    profiles = profiles_from_diagnostic_rows(diagnostic_rows)
+    return _joint_rows(moments, profiles, style, seed=seed, excluded=excluded, resamples=resamples)
+
+
+def _joint_rows(moments, profiles, style, *, seed, excluded, resamples):
+    """Combine the tiers of every bin and state that the exclusion leaves.
+
+    A realization whose optimizer failed in any combined tier is excluded from the correlation
+    and the coverage check and is listed, so the record says which realizations it rests on.
     """
     from pzbao.fitting import JOINT_PARAMETERS, joint_tier_constraint
 
     if list(JOINT_PARAMETERS) != list(PARAMETERS):
         raise ValueError("joint constraint parameters differ from the retained draw columns")
+    if set(excluded) != set(BINS) or any(
+        set(tiers) - set(JOINT_TIERS) for tiers in excluded.values()
+    ):
+        raise ValueError("the excluded tiers must name every bin and only combined tiers")
     rows = []
     for name in BINS:
+        tiers = [tier for tier in JOINT_TIERS if tier not in excluded[name]]
         for state in STATES:
             keys = [
                 historical_key(
                     dict(measurement_bin=name, condition=tier, reconstruction_state=state), style
                 )
-                for tier in JOINT_TIERS
+                for tier in tiers
             ]
             route = dict(
                 measurement_bin=name, condition=JOINT_CONDITION, reconstruction_state=state
             )
-            if any(key not in profiles for key in keys):
-                # The designated report carries per-realization profiles for some bins only; a
-                # joint constraint without the cross-tier correlation is not formed.
+            identity = dict(route=route, tiers=tiers, excluded_tiers=list(excluded[name]))
+            if not tiers or any(key not in profiles for key in keys):
+                # A joint constraint without the cross-tier correlation is not formed.
                 rows.append(
                     dict(
-                        route=route,
-                        tiers=list(JOINT_TIERS),
+                        identity,
                         status="unavailable",
-                        reason="no per-realization profiles for every tier in the designated report",
+                        reason="no combined tier, or no per-realization profiles for every tier",
                     )
                 )
                 continue
-            means = np.array([draws[key].mean(axis=0) for key in keys])
-            covariances = np.array([np.cov(draws[key], rowvar=False, ddof=1) for key in keys])
+            means = np.array([moments[key][0] for key in keys])
+            covariances = np.array([moments[key][1] for key in keys])
             cohort = sorted(set.intersection(*(set(profiles[key]) for key in keys)))
             usable = [mock for mock in cohort if all(profiles[key][mock]["valid"] for key in keys)]
             estimates = np.array(
@@ -3108,14 +3300,14 @@ def joint_constraint_rows(draws, profiles, style, *, seed, resamples=JOINT_BOOTS
                 ]
             )
             record = joint_tier_constraint(
-                list(JOINT_TIERS), means, covariances, estimates, resamples=resamples, seed=seed
+                tiers, means, covariances, estimates, resamples=resamples, seed=seed
             )
             combination = record["combination"]
             rows.append(
                 dict(
-                    route=route,
-                    tiers=list(JOINT_TIERS),
+                    identity,
                     status="available",
+                    exclusion_rule=JOINT_EXCLUSION_RULE,
                     parameters=list(PARAMETERS),
                     realizations_used=len(usable),
                     realizations_excluded=sorted(set(cohort) - set(usable)),
@@ -3275,7 +3467,13 @@ def load_baseline(directory, *, detection_bin="LRG1"):
             np.testing.assert_allclose(saved["chi2"], native_profile["chi2"], rtol=1e-12)
             mean_fits[key] = saved
     profiles_full = profile_rows(baseline["profile-diagnostics.json"], style, measurement_identity)
-    joint = joint_constraint_rows(draws, profiles_full, style, seed=joint_bootstrap_seed())
+    joint = joint_constraint_rows(
+        draws,
+        profiles_full,
+        style,
+        seed=joint_bootstrap_seed(),
+        excluded=prior_limited_tiers(records),
+    )
     correlation_panels = saved_correlation_panels(clustering_data["figures"]["fig_cf"])
     fom_pairs = baseline["fom-values.json"]
     expected_pairs = {(name, tier) for name in BINS for tier in TIERS}
@@ -3661,6 +3859,94 @@ def load_reconstruction_overlay(root, *, measurement_bin, condition, expected_id
     return result
 
 
+def mean_fit_monopole_model(curve, overlay_state):
+    """Best-fit monopole of a fit to the mean data vector, as (s, s^2 xi_0) at the fitted bins.
+
+    ``curve`` holds the arrays a fit saves beside its profile (fit_curve.npz): the data vector it
+    fitted and its best-fit model. The model is drawn over the pooled monopole of the overlay, so
+    it is returned only for a fit of that monopole: the separations must agree, and the fitted
+    values must lie within a hundredth of the plotted error of the plotted ones (the fit takes
+    the mean of the 25 estimators, the overlay the pooled counts).
+    """
+    poles = np.asarray(curve["multipoles"])
+    require(np.count_nonzero(poles == 0) == 1, "Model overlay requires one monopole")
+    index = int(np.flatnonzero(poles == 0)[0])
+    separation = np.asarray(curve["separation"], dtype=float)
+    data, model = (
+        np.asarray(curve[name], dtype=float).reshape(len(poles), -1)[index]
+        for name in ("data", "model")
+    )
+    markers = np.asarray(overlay_state["markers"], dtype=float)
+    error = np.asarray(overlay_state["error"], dtype=float)
+    require(
+        separation.shape == markers[:, 0].shape
+        and np.allclose(separation, markers[:, 0], rtol=1e-6, atol=0),
+        "The fit and the overlay use different separations",
+    )
+    require(
+        np.isfinite(model).all()
+        and np.all(np.abs(separation**2 * data - markers[:, 1]) <= 0.01 * error),
+        "The fit did not use the plotted monopole",
+    )
+    return np.column_stack((separation, separation**2 * model))
+
+
+def attach_mean_fit_models(overlays, fit_root, sources, *, measurement_bin):
+    """Add to each overlay the best-fit monopoles of its two mean fits in ``fit_root``."""
+    root = resolve_saved_path(fit_root)
+    for condition, overlay in overlays.items():
+        for state in STATES:
+            path = (
+                root
+                / "fit"
+                / "units"
+                / f"{measurement_bin}--{condition}--{state}--mean"
+                / "fit_curve.npz"
+            )
+            sources.read(path)
+            with np.load(path, allow_pickle=False) as archive:
+                curve = {name: archive[name] for name in archive.files}
+            overlay[state]["model"] = mean_fit_monopole_model(curve, overlay[state])
+    return overlays
+
+
+def saved_profile_rows(detection, profile):
+    """Detection rows with the alpha_iso profile of the same mean fit.
+
+    ``profile`` is the record of render_alpha_profile.py, refused unless it is complete, checked
+    and from a clean producer. The detection rows name the sample without redshift errors by its
+    figure label; the record names it as the first tier. A profile belongs to a detection row only
+    if its own record of the detection statistic is that row's. The profile drawn is -2 Delta ln
+    posterior, the objective the fits maximize; the record's data chi-square at each refit is not
+    smooth where near-equal posterior optima split prior and data differently.
+    """
+    from .render_alpha_profile import validate_record
+
+    profiles = validate_record(profile)
+    rows = []
+    for row in detection:
+        condition = TIERS[0] if row["condition"] == "desi_baseline" else row["condition"]
+        scan = profiles.get(condition)
+        if (
+            scan is None
+            or (scan["measurement_bin"], scan["reconstruction_state"])
+            != (row["measurement_bin"], row["reconstruction_state"])
+            or not np.isclose(scan["delta_chi2_detection"], row["delta_chi2"], rtol=1e-12, atol=0)
+        ):
+            raise ValueError(f"no alpha_iso profile of the fit of detection row {condition}")
+        points = scan["points"]
+        rows.append(
+            {
+                **row,
+                "qiso": points["qiso"],
+                "minus2_delta_logposterior": points["minus2_delta_logposterior"],
+            }
+        )
+    if len(rows) != len(profiles):
+        raise ValueError("alpha_iso profiles and detection rows cover different samples")
+    return rows
+
+
 def footprint_map(sources, preparations, *, nside=128, realization_id=0, random_split=0):
     """HEALPix occupancy of each tracer's complete random footprint, both caps.
 
@@ -3988,7 +4274,9 @@ def load_perbin_baseline(fit_root, measurement_root, *, detection_bin="LRG1"):
             )
         )
     validate_grid(records, measurement_identity)
-    joint = joint_constraint_rows(draws, profiles, style, seed=joint_bootstrap_seed())
+    joint = joint_constraint_rows(
+        draws, profiles, style, seed=joint_bootstrap_seed(), excluded=prior_limited_tiers(records)
+    )
     lookup = {
         (
             r["route"]["measurement_bin"],

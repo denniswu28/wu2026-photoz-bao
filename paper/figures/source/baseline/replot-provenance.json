@@ -1,12 +1,14 @@
 {
-  "started_utc": "2026-11-22T03:14:12.950741+00:00",
-  "finished_utc": "2026-11-22T03:14:26.482815+00:00",
-  "slurm_job_id": "24753926",
+  "started_utc": "2026-11-30T22:44:06.805476+00:00",
+  "finished_utc": "2026-11-30T22:44:49.924939+00:00",
+  "slurm_job_id": "24874637",
   "renderer_checkout": "<checkout>",
-  "renderer_commit": "af575556d13935ecdbb57639298908e238d19ec1",
+  "renderer_commit": "07ae270ddfc8ca49f41660146bc5530a2935df98",
   "renderer_diff": "",
   "method": "redrawn from the saved rows of the source render",
   "spherex_forecast": null,
+  "paired_gains_reformed": false,
+  "joint_reformed": false,
   "source_render": {
     "observed_utc": "2026-10-26T06:52:32.785147+00:00",
     "baseline_report": "<storage>/runs/core-sensitivity/unified-fit-v3--primary",
@@ -22,6 +24,11 @@
     "fig_survey_landscape": [
       "survey-veff.json"
     ],
+    "fig_cf": [
+      "correlation.json",
+      "detection.json",
+      "alpha-profile.json"
+    ],
     "fig_fom_2d": [
       "fom-values.json",
       "fom-joint.json"
@@ -30,7 +37,7 @@
       "distance-ratios.json"
     ],
     "fig_recon_quality": [
-      "paired-gains.json"
+      "profile-diagnostics.json"
     ],
     "fig_literature_comparison": [
       "literature-comparison.json"
@@ -47,6 +54,9 @@
       "precision-values.json",
       "../robustness/density.json",
       "../appendix/matched-density-posterior.json"
+    ],
+    "fig_pipeline": [
+      "../fig_pipeline.svg"
     ]
   },
   "visual_review": "Pending",

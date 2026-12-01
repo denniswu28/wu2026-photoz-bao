@@ -12,7 +12,12 @@ from .catalog import (
     measurement_bin as _measurement_bin,
 )
 from .models.mu_quadrature import symmetric_leggauss
-from .config import UNIFIED_FLAT, per_bin_reconstruction
+from .config import (
+    MEAN_ONE_SURVEY,
+    MEAN_OVER_REALIZATIONS,
+    UNIFIED_FLAT,
+    per_bin_reconstruction,
+)
 
 
 from .theory import (
@@ -974,6 +979,32 @@ def applied_damping_prior(damping, route, config):
     )
 
 
+def mean_vector_covariance(arrays, config, tracer):
+    """Covariance of the mean data vector and the record of its scaling of the route covariance.
+
+    The realization-count scaling describes the mean of the realizations. The one-survey scaling
+    (revision 2.23) gives the same mean vector the covariance of a single survey of the reference
+    area: the route covariance of one mock times its footprint area over that area.
+    """
+    scaling = config["fitting"]["covariance"]["mean_vector_scaling"]
+    if scaling == MEAN_OVER_REALIZATIONS:
+        return arrays["mean_covariance"], {"scaling": scaling}
+    if scaling != MEAN_ONE_SURVEY:
+        raise ValueError(f"unknown mean_vector_scaling: {scaling!r}")
+    footprint = sum(config["tracers"][tracer]["footprint"]["area_deg2"].values())
+    reference = float(config["selection"]["veff_matched_density"]["reference_area_deg2"])
+    factor = footprint / reference
+    # The mean vector must be less noisy than the survey whose covariance it is given.
+    if not len(arrays["realization_ids"]) * factor > 1.0:
+        raise ValueError("the reference area exceeds the area of all realizations together")
+    return np.asarray(arrays["covariance"], dtype=float) * factor, {
+        "scaling": scaling,
+        "factor": factor,
+        "footprint_area_deg2": footprint,
+        "reference_area_deg2": reference,
+    }
+
+
 def _route_likelihood(run, unit, *, method, only_now=False):
     from .covariance import read_route_covariance, likelihood_covariance_run
     from .selection import read_preparation
@@ -991,7 +1022,7 @@ def _route_likelihood(run, unit, *, method, only_now=False):
     if identifier is None:
         data = arrays["vectors"].mean(axis=0)
         separation = arrays["separations"].mean(axis=0)
-        covariance = arrays["mean_covariance"]
+        covariance, mean_scaling = mean_vector_covariance(arrays, config, route["tracer"])
     else:
         indices = np.flatnonzero(arrays["realization_ids"] == identifier)
         if type(identifier) is not int or len(indices) != 1:
@@ -1114,6 +1145,7 @@ def _route_likelihood(run, unit, *, method, only_now=False):
         "analytic_transverse_damping": analytic,
         "quadrature": quadrature,
         "covariance_interpretation": saved["metadata"]["mean_covariance_interpretation"],
+        **({} if identifier is not None else {"mean_covariance_scaling": mean_scaling}),
         "covariance_identity": {
             key: covariance_run["metadata"][key]
             for key in ("run_name", "code_commit", "analysis_config_sha256")

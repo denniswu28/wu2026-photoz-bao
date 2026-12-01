@@ -1,5 +1,6 @@
 """Tests for the multi-tracer helpers and shared Paired visual encoding."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -227,3 +228,97 @@ def test_paired_constants_follow_desi_hue_derivation(name):
     assert style.paired_from_hue(style.DESI_TRACER_COLORS[name]) == pair
     contrast = np.linalg.norm(np.subtract(*(style._hex_to_lab(c) for c in pair)))
     assert contrast >= 30
+
+
+def _pdf_fonts(path):
+    """Base fonts and font types of a PDF, and its page size in pt, read with poppler."""
+    import subprocess
+
+    rows = subprocess.run(["pdffonts", str(path)], check=True, capture_output=True, text=True)
+    fonts = [line.split()[:3] for line in rows.stdout.splitlines()[2:] if line.strip()]
+    names = {row[0].split("+")[-1] for row in fonts}
+    types = {" ".join(row[1:3]) if row[1] in ("Type", "CID") else row[1] for row in fonts}
+    info = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, text=True)
+    size = re.search(r"Page size:\s*([\d.]+) x ([\d.]+) pts", info.stdout)
+    return names, types, (float(size.group(1)), float(size.group(2)))
+
+
+_POPPLER = __import__("shutil").which("pdffonts") and __import__("shutil").which("pdfinfo")
+
+
+def test_paper_typography_sets_titles_and_labels_to_9pt_and_everything_else_to_8pt():
+    from figures import style
+
+    fig, ax = plt.subplots(figsize=style.one_col(2.0))
+    ax.plot([0, 1], [0, 1], label="data")
+    ax.set(xlabel="x", ylabel="y", title="panel")
+    ax.legend(fontsize=5)
+    ax.text(0.5, 0.5, "note", fontsize=14)
+    ax.text(0.9, 0.9, "named panel", fontsize=4, gid=style.PANEL_TITLE_GID)
+    fig.supylabel("figure label", fontsize=6)
+    style.paper_typography(fig)
+    fig.canvas.draw()
+    titles = {ax.xaxis.label, ax.yaxis.label, ax.title, fig._supylabel, ax.texts[1]}
+    for text in fig.findobj(matplotlib.text.Text):
+        if text.get_text():
+            assert text.get_fontsize() == (9.0 if text in titles else 8.0), text.get_text()
+    plt.close(fig)
+
+
+@pytest.mark.skipif(
+    not (__import__("shutil").which("pdflatex") and _POPPLER), reason="needs pdflatex and poppler"
+)
+def test_paper_figures_print_unscaled_in_the_manuscript_type1_fonts(tmp_path):
+    from figures import style
+
+    assert 72 * style.one_col()[0] == pytest.approx(246) and 72 * style.two_col()[
+        0
+    ] == pytest.approx(510)
+    fig, ax = plt.subplots(figsize=style.one_col(2.0), layout="constrained")
+    ax.plot([0.8, 1.2], [0, 1])
+    ax.set(xlabel=r"$\alpha_{\rm iso}$", ylabel="Width (%)")
+    ax.legend(handles=[plt.Line2D([], [], label="Blake & Bridle")])
+    style.paper_typography(fig)
+    pdf, png = style.save_paper_figure(fig, tmp_path, "fig_cf")
+    names, types, size = _pdf_fonts(pdf)
+    assert size == pytest.approx((246, 144), abs=0.01)
+    # The manuscript's fonts only: T1 Computer Modern text and Computer Modern mathematics,
+    # all Type 1; the ampersand reached pdflatex escaped and the figure keeps it as written.
+    assert names and all(name.startswith(("SFRM", "CMR", "CMMI", "CMSY", "CMEX")) for name in names)
+    assert types == {"Type 1"}
+    assert png.is_file() and ax.get_legend().get_texts()[0].get_text() == "Blake & Bridle"
+    # A figure of another width, or one whose content would be cut, is refused.
+    with pytest.raises(ValueError, match="246 or 510 pt"):
+        fig.set_figwidth(3.4)
+        style.save_paper_figure(fig, tmp_path, "fig_cf")
+    fig.set_figwidth(style.COLUMN_WIDTH_IN)
+    ax.text(1.6, 0.5, "far outside the canvas", transform=ax.transAxes)
+    with pytest.raises(ValueError, match="beyond its canvas"):
+        style.save_paper_figure(fig, tmp_path, "fig_cf")
+    plt.close(fig)
+
+
+@pytest.mark.skipif(
+    not (
+        __import__("shutil").which("rsvg-convert")
+        and __import__("shutil").which("kpsewhich")
+        and _POPPLER
+    ),
+    reason="needs rsvg-convert, a TeX installation and poppler",
+)
+def test_pipeline_schematic_converts_at_the_column_width_in_latin_modern(tmp_path):
+    from figures import style
+
+    svg = Path(__file__).resolve().parent.parent / "paper/figures/source/fig_pipeline.svg"
+    pdf, png = style.render_pipeline_svg(svg, tmp_path)
+    names, _, size = _pdf_fonts(pdf)
+    assert names and all(name.startswith(("LMRoman", "LatinModernMath")) for name in names), names
+    assert size[0] == pytest.approx(246) and png.is_file()
+
+
+def test_the_export_writes_at_the_printed_size_exactly_the_figures_the_replot_redraws():
+    from figures import style
+    from figures.replot_baseline import REPLOT_FIGURES
+
+    assert style.PRINTED_BASELINE_FIGURES == set(REPLOT_FIGURES)
+    assert style.PRINTED_BASELINE_FIGURES <= style.REVIEWED_PAPER_FIGURE_NAMES

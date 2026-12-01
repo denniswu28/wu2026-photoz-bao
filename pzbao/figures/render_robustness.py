@@ -62,7 +62,7 @@ def main():
     )
     sys.path.insert(0, str(repo))
     from pzbao.figures import data as readers
-    from pzbao.figures.style import ensure_paper_figure_output_allowed
+    from pzbao.figures.style import save_paper_figure
 
     build.mkdir(parents=True)
     started = datetime.now(timezone.utc).isoformat()
@@ -110,10 +110,8 @@ def main():
     if missing:
         raise ValueError("Robustness figures were not drawn: " + ", ".join(sorted(missing)))
     for name in PAPER_FIGURES:
-        ensure_paper_figure_output_allowed(name)
-        figure = namespace["figures"][name]
-        figure.savefig(destination / f"{name}.pdf")
-        figure.savefig(destination / f"{name}.png", dpi=300)
+        # The whole canvas at its printed width, with the text set by pdflatex.
+        save_paper_figure(namespace["figures"][name], destination, name)
     source = destination / "source" / "robustness"
     source.mkdir(parents=True, exist_ok=True)
     readers.write_json(source / "choices.json", namespace["run_robustness"])

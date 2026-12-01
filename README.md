@@ -70,7 +70,7 @@ configuration digest next to its outputs; later stages refuse inputs that do not
 ## Figures
 
 The paper figures are drawn by `pzbao/figures/baseline.ipynb` and `comparisons.ipynb` from saved
-runs. Eleven of the eighteen can also be redrawn from the rows shipped in
+runs. Fifteen of the nineteen can also be redrawn from the rows shipped in
 `paper/figures/source/`, without the runs:
 
 ```bash
@@ -78,9 +78,11 @@ python pzbao/figures/replot_baseline.py --build-name redraw-baseline
 python pzbao/figures/replot_robustness.py --build-name redraw-robustness
 ```
 
-The other seven (`fig_cf`, `fig_lrg1_realizations`, `fig_nz`, `fig_pipeline`,
-`fig_sigma_r_precision`, `fig_post1d`, `fig_post2d`) are drawn only by `render_baseline.py` from
-the runs, because not all their inputs are saved here; the posterior samples, for example, are not.
+The other four (`fig_lrg1_realizations`, `fig_sigma_r_precision`, `fig_post1d`, `fig_post2d`) are
+drawn only by `render_baseline.py` from the runs, because not all their inputs are saved here; the
+posterior samples, for example, are not. Two shipped tables come from refits of saved fit runs:
+the alpha_iso profile in `fig_cf` (`render_alpha_profile.py`) and the alpha_iso-only fits in
+`fig_robustness_transfer` (`render_transfer_alpha_iso.py`).
 
 ## Tests
 

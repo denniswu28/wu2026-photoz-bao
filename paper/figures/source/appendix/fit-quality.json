@@ -1,0 +1,12 @@
+{
+ "definition": "mean chi-squared of the fits to single realizations divided by their degrees of freedom",
+ "run": "unified-fit-v3--primary",
+ "fits": 1250,
+ "degrees_of_freedom": 38,
+ "mean_chi2": 39.883386590849035,
+ "reduced_chi2": 1.0495628050223431,
+ "reduced_chi2_range_over_samples": [
+  0.890256883278569,
+  1.1400341856384426
+ ]
+}

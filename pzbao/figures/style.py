@@ -42,6 +42,7 @@ Usage
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Optional, Tuple
 
@@ -91,19 +92,56 @@ REVIEWED_PAPER_FIGURE_NAMES = frozenset(
 # ---------------------------------------------------------------------------
 # Figure sizing — PRD column widths
 # ---------------------------------------------------------------------------
+#: Column and text widths of the REVTeX 4.2 reprint layout (246 pt and 510 pt), in inches. A paper
+#: figure is drawn at the width at which the manuscript includes it, so it prints unscaled and its
+#: text prints at the sizes it is drawn with.
+COLUMN_WIDTH_IN: float = 246 / 72
+TEXT_WIDTH_IN: float = 510 / 72
+
+
 def one_col(h: float = 2.5) -> Tuple[float, float]:
-    """PRD single-column figure size [(w=3.4 in, h=h)]."""
-    return (3.4, h)
+    """PRD single-column figure size [(w=246 pt, h=h)]."""
+    return (COLUMN_WIDTH_IN, h)
 
 
 def two_col(h: float = 4.0) -> Tuple[float, float]:
-    """PRD two-column figure size [(w=7.0 in, h=h)] (full text width)."""
-    return (7.0, h)
+    """PRD two-column figure size [(w=510 pt, h=h)] (full text width)."""
+    return (TEXT_WIDTH_IN, h)
 
 
 def wide(h: float = 4.0) -> Tuple[float, float]:
     """Alias for ``two_col`` — explicit "spans both columns" intent."""
-    return (7.0, h)
+    return (TEXT_WIDTH_IN, h)
+
+
+# ---------------------------------------------------------------------------
+# Printed typography
+# ---------------------------------------------------------------------------
+#: Printed text sizes of every paper figure: axis labels and panel titles at 9 pt, the size of the
+#: captions, and every other text at 8 pt.
+LABEL_PT: float = 9.0
+TEXT_PT: float = 8.0
+#: ``gid`` of a text placed inside a panel that names the panel, printed as a panel title.
+PANEL_TITLE_GID: str = "panel-title"
+
+
+def paper_typography(fig) -> None:
+    """Set every text of *fig* to its printed size: titles and axis labels 9 pt, the rest 8 pt.
+
+    Axis labels, panel titles (including texts with ``gid`` :data:`PANEL_TITLE_GID`) and the
+    figure-level labels take :data:`LABEL_PT`; tick labels, legends, annotations and every other
+    text take :data:`TEXT_PT`. Sub- and superscripts keep their mathematical scaling.
+    """
+    from matplotlib.text import Text
+
+    titles = {id(getattr(fig, name, None)) for name in ("_suptitle", "_supxlabel", "_supylabel")}
+    for ax in fig.axes:
+        titles.update(id(text) for text in (ax.xaxis.label, ax.yaxis.label, ax.title))
+        titles.update(id(getattr(ax, name, None)) for name in ("_left_title", "_right_title"))
+        ax.tick_params(axis="both", which="both", labelsize=TEXT_PT)
+    for text in fig.findobj(Text):
+        label = id(text) in titles or text.get_gid() == PANEL_TITLE_GID
+        text.set_fontsize(LABEL_PT if label else TEXT_PT)
 
 
 # ---------------------------------------------------------------------------
@@ -419,11 +457,167 @@ def prd_savefig(fig, name: str, subdir: str = "") -> Tuple[Path, Path]:
     ensure_paper_figure_output_allowed(name)
     out_dir = PAPER_FIGURES_DIR / subdir if subdir else PAPER_FIGURES_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
-    pdf_path = out_dir / f"{name}.pdf"
-    png_path = out_dir / f"{name}.png"
-    fig.savefig(pdf_path)
-    fig.savefig(png_path, dpi=300)
+    return save_paper_figure(fig, out_dir, name)
+
+
+#: pdflatex sets the text of every paper figure, so a figure embeds the manuscript's own Type 1
+#: fonts: T1-encoded Computer Modern for text and Computer Modern for mathematics, in the optical
+#: size of each text. The empty page style keeps the page number of the figure's LaTeX document,
+#: set below the page, from embedding a font of its own.
+PAPER_PGF_RCPARAMS: dict = {
+    "pgf.texsystem": "pdflatex",
+    "pgf.rcfonts": False,
+    "pgf.preamble": r"\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb}\pagestyle{empty}",
+}
+
+#: The baseline-notebook figures that its export cell writes through :func:`save_paper_figure`:
+#: the manuscript's figures and the retained figures redrawn with them from the saved rows
+#: (``replot_baseline.REPLOT_FIGURES``). Other figures keep the plain export.
+PRINTED_BASELINE_FIGURES = frozenset(
+    {
+        "fig_survey_landscape",
+        "fig_nz",
+        "fig_cf",
+        "fig_fom_2d",
+        "fig_distance_ratios",
+        "fig_recon_quality",
+        "fig_literature_comparison",
+        "fig_los_damping",
+        "fig_gain_density",
+    }
+)
+
+
+def save_paper_figure(fig, destination: Path, name: str) -> Tuple[Path, Path]:
+    """Write a paper figure as ``<name>.pdf`` and a 300 dpi ``<name>.png``, text set by pdflatex.
+
+    The whole canvas is saved, with no tight bounding box, so the PDF keeps the column or text
+    width at which the manuscript includes it and prints unscaled. A figure of any other width
+    is refused.
+    """
+    ensure_paper_figure_output_allowed(name)
+    width_pt = fig.get_figwidth() * 72
+    if min(abs(width_pt - 72 * width) for width in (COLUMN_WIDTH_IN, TEXT_WIDTH_IN)) > 1e-6:
+        raise ValueError(f"{name} is {width_pt:.2f} pt wide; paper figures are 246 or 510 pt wide")
+    overhang = paper_figure_overhang(fig)
+    if overhang > 0.5:
+        raise ValueError(f"{name} draws {overhang:.1f} pt beyond its canvas, which would be cut")
+    destination = Path(destination)
+    pdf_path, png_path = destination / f"{name}.pdf", destination / f"{name}.png"
+    with _latex_safe_text(fig), mpl.rc_context({**PAPER_PGF_RCPARAMS, "savefig.bbox": "standard"}):
+        fig.savefig(pdf_path, backend="pgf")
+        fig.savefig(png_path, backend="pgf", dpi=300)
     return pdf_path, png_path
+
+
+def paper_figure_overhang(fig) -> float:
+    """How far, in pt, the drawn content of *fig* reaches beyond its canvas, in LaTeX's metrics.
+
+    The figure is laid out and measured with the text set by pdflatex, as it is saved; content
+    beyond the canvas would be cut from the saved figure.
+    """
+    import io
+
+    from matplotlib.backends.backend_pgf import FigureCanvasPgf, RendererPgf
+
+    display = fig.canvas
+    try:
+        with _latex_safe_text(fig), mpl.rc_context(PAPER_PGF_RCPARAMS):
+            FigureCanvasPgf(fig)
+            renderer = RendererPgf(fig, io.StringIO())
+            fig.draw(renderer)
+            box = fig.get_tightbbox(renderer)
+    finally:
+        fig.set_canvas(display)
+    width, height = fig.get_size_inches()
+    return 72 * max(0.0, -box.x0, -box.y0, box.x1 - width, box.y1 - height)
+
+
+class _latex_safe_text:
+    """Prepare a figure's text for pdflatex, and restore it when the context closes.
+
+    Every text is set in the serif family, which pdflatex sets in the manuscript's roman font
+    whatever family the text was drawn with, and each ampersand written outside mathematics, a
+    LaTeX alignment character, is escaped. The figure's own text, and its display, are unchanged
+    once the context closes.
+    """
+
+    def __init__(self, fig):
+        from matplotlib.text import Text
+
+        self.texts = {
+            text: (text.get_text(), list(text.get_fontfamily())) for text in fig.findobj(Text)
+        }
+
+    def __enter__(self):
+        for text, (original, _) in self.texts.items():
+            text.set_fontfamily("serif")
+            if any("&" in part for part in original.split("$")[::2]):
+                parts = original.split("$")
+                parts[::2] = [part.replace("&", r"\&") for part in parts[::2]]
+                text.set_text("$".join(parts))
+
+    def __exit__(self, *exc):
+        for text, (original, family) in self.texts.items():
+            text.set_text(original)
+            text.set_fontfamily(family)
+        return False
+
+
+#: Directories of the Latin Modern fonts (the Computer Modern design) in the TeX installation.
+LATIN_MODERN_FONT_DIRS: Tuple[str, ...] = (
+    "fonts/opentype/public/lm",
+    "fonts/opentype/public/lm-math",
+)
+
+
+def render_pipeline_svg(
+    svg: Path, destination: Path, name: str = "fig_pipeline"
+) -> Tuple[Path, Path]:
+    """Convert the authored pipeline schematic to ``<name>.pdf`` and a 300 dpi ``<name>.png``.
+
+    ``rsvg-convert`` finds the schematic's Latin Modern fonts through a font configuration that
+    adds the TeX installation's OpenType Latin Modern directories to the system fonts; it refuses
+    to run when the fonts cannot be found, rather than falling back to another family.
+    """
+    import shutil
+    import subprocess
+    import tempfile
+
+    ensure_paper_figure_output_allowed(name)
+    texmf = subprocess.run(
+        ["kpsewhich", "-var-value", "TEXMFDIST"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    dirs = [Path(texmf) / sub for sub in LATIN_MODERN_FONT_DIRS]
+    if not all(d.is_dir() for d in dirs) or shutil.which("rsvg-convert") is None:
+        raise RuntimeError("rsvg-convert and the TeX Latin Modern fonts are needed for " + name)
+    destination = Path(destination)
+    with tempfile.TemporaryDirectory() as tmp:
+        config = Path(tmp) / "fonts.conf"
+        config.write_text(
+            '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n'
+            '  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>\n'
+            + "".join(f"  <dir>{d}</dir>\n" for d in dirs)
+            + f"  <cachedir>{tmp}/cache</cachedir>\n</fontconfig>\n"
+        )
+        env = dict(os.environ, FONTCONFIG_FILE=str(config))
+        found = subprocess.run(
+            ["fc-match", "-f", "%{family}", "Latin Modern Roman"],
+            env=env,
+            capture_output=True,
+            text=True,
+        ).stdout
+        if "Latin Modern Roman" not in found:
+            raise RuntimeError("Latin Modern Roman is not visible to fontconfig")
+        paths = destination / f"{name}.pdf", destination / f"{name}.png"
+        # 72 dpi keeps the PDF at the schematic's printed size in points.
+        for path, options in zip(paths, (["-d", "72", "-p", "72"], ["-d", "300", "-p", "300"])):
+            subprocess.run(
+                ["rsvg-convert", "-f", path.suffix[1:], *options, "-o", str(path), str(svg)],
+                check=True,
+                env=env,
+            )
+    return paths
 
 
 # ---------------------------------------------------------------------------

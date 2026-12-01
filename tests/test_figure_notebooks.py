@@ -1,12 +1,15 @@
 """Notebook behavior and coordinate-level contracts, independent of campaign launchers."""
 
 import json
+import shutil
+from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from pzbao.figures import data
-from tests.notebook_helpers import ROOT, notebook_namespace
+from tests.notebook_helpers import ROOT, assert_saved_rows_match, notebook_namespace
 
 
 @pytest.mark.parametrize("name", ["baseline", "comparisons", "forecasts"])
@@ -103,7 +106,128 @@ def test_reconstruction_overlay_rejects_incompatible_inputs(failure):
         )
 
 
-def test_lrg1_correlation_figure_pairs_states_per_tier_and_adds_square_bowls():
+def fit_curve_fixture(overlay_state, shift=0.0):
+    """What a mean fit saves beside its profile, for the monopole of ``overlay_state``."""
+    separation = overlay_state["markers"][:, 0]
+    monopole = overlay_state["markers"][:, 1] / separation**2
+    return dict(
+        multipoles=np.array([0, 2]),
+        separation=separation,
+        data=np.concatenate([monopole + shift, [9.0, 9.0]]),
+        model=np.concatenate([monopole + 0.001, [8.0, 8.0]]),
+    )
+
+
+def test_mean_fit_model_is_the_saved_monopole_model_of_the_plotted_data():
+    pooled, covariance = overlay_fixture()
+    overlay = data.reconstruction_overlay_values(
+        pooled, covariance, measurement_bin="LRG1", condition="sigma_0.003"
+    )
+    state = overlay[data.STATES[1]]
+    model = data.mean_fit_monopole_model(fit_curve_fixture(state), state)
+    np.testing.assert_allclose(model[:, 0], [50.0, 54.0])
+    # s^2 times the saved model monopole, not the quadrupole and not the data.
+    np.testing.assert_allclose(model[:, 1], [50.0**2 * 0.031, 54.0**2 * 0.051])
+    # A fit of another data vector is refused: the plotted errors are 25 and 58.32.
+    with pytest.raises(ValueError, match="plotted monopole"):
+        data.mean_fit_monopole_model(fit_curve_fixture(state, shift=0.001), state)
+    other_bins = fit_curve_fixture(state)
+    other_bins["separation"] = other_bins["separation"] + 4.0
+    with pytest.raises(ValueError, match="different separations"):
+        data.mean_fit_monopole_model(other_bins, state)
+
+
+def test_attached_models_come_from_the_mean_fit_units_of_the_fit_run(tmp_path):
+    pooled, covariance = overlay_fixture()
+    overlays = {
+        condition: data.reconstruction_overlay_values(
+            pooled, covariance, measurement_bin="LRG1", condition=condition
+        )
+        for condition in data.TIERS[:2]
+    }
+    read = []
+    for condition, overlay in overlays.items():
+        for state in data.STATES:
+            unit = tmp_path / "fit" / "units" / f"LRG1--{condition}--{state}--mean"
+            unit.mkdir(parents=True)
+            np.savez(unit / "fit_curve.npz", **fit_curve_fixture(overlay[state]))
+    sources = SimpleNamespace(read=lambda path, expected=None: read.append(Path(path)))
+    data.attach_mean_fit_models(overlays, tmp_path, sources, measurement_bin="LRG1")
+    assert len(read) == 4 and all(path.name == "fit_curve.npz" for path in read)
+    for overlay in overlays.values():
+        for state in data.STATES:
+            np.testing.assert_allclose(
+                overlay[state]["model"][:, 1],
+                overlay[state]["markers"][:, 1] + 0.001 * overlay[state]["markers"][:, 0] ** 2,
+            )
+
+
+def profile_record(detection_by_condition):
+    """A checked render_alpha_profile.py record whose profiles are distinct per sample."""
+    from pzbao.figures.render_alpha_profile import CONDITIONS
+
+    rows = []
+    for index, condition in enumerate(CONDITIONS):
+        alpha = np.linspace(0.8, 1.2, 9)
+        rows.append(
+            dict(
+                measurement_bin="LRG1",
+                condition=condition,
+                reconstruction_state="postreconstruction",
+                delta_chi2_detection=detection_by_condition[condition],
+                points=dict(
+                    qiso=alpha.tolist(),
+                    delta_chi2=((alpha - 1.0) * (100 + index)).tolist(),
+                    minus2_delta_logposterior=((alpha - 1.0) * (101 + index)).tolist(),
+                ),
+            )
+        )
+    return dict(producer_commit="a" * 40, producer_diff="", checks_passed=True, rows=rows)
+
+
+def detection_fixture():
+    return [
+        dict(
+            measurement_bin="LRG1",
+            condition="desi_baseline" if condition == "native" else condition,
+            reconstruction_state="postreconstruction",
+            delta_chi2=800.0 - 100 * index,
+        )
+        for index, condition in enumerate(data.TIERS)
+    ]
+
+
+def test_saved_profile_rows_pair_each_detection_row_with_the_profile_of_its_fit():
+    detection = detection_fixture()
+    record = profile_record({tier: row["delta_chi2"] for tier, row in zip(data.TIERS, detection)})
+    rows = data.saved_profile_rows(detection, record)
+    assert [row["delta_chi2"] for row in rows] == [800.0, 700.0, 600.0, 500.0, 400.0]
+    for row, scan in zip(rows, record["rows"]):
+        assert row["qiso"] == scan["points"]["qiso"]
+        # The drawn profile is -2 Delta ln posterior, not the data chi-square of the refits.
+        assert row["minus2_delta_logposterior"] == scan["points"]["minus2_delta_logposterior"]
+        assert "delta_chi2_profile" not in row
+
+
+@pytest.mark.parametrize(
+    "change, message",
+    [
+        (lambda d, r: r["rows"][2].update(delta_chi2_detection=599.0), "profile of the fit"),
+        (lambda d, r: d[1].update(reconstruction_state="prereconstruction"), "profile of the fit"),
+        (lambda d, r: d.pop(), "different samples"),
+        (lambda d, r: r.update(checks_passed=False), "failed its checks"),
+        (lambda d, r: r.update(producer_diff=" M pzbao/x.py\n"), "clean committed"),
+    ],
+)
+def test_saved_profile_rows_refuse_a_profile_of_another_fit(change, message):
+    detection = detection_fixture()
+    record = profile_record({tier: row["delta_chi2"] for tier, row in zip(data.TIERS, detection)})
+    change(detection, record)
+    with pytest.raises(ValueError, match=message):
+        data.saved_profile_rows(detection, record)
+
+
+def test_lrg1_correlation_figure_pairs_states_per_tier_and_adds_square_bowls(tmp_path):
     namespace = notebook_namespace(
         "baseline",
         cells={"setup", "baseline-inputs", "baseline-style", "detection", "correlation"},
@@ -115,23 +239,54 @@ def test_lrg1_correlation_figure_pairs_states_per_tier_and_adds_square_bowls():
         )
         for condition in data.TIERS
     }
-    mean_fits, fits = {}, {}
+    # The lines are the best-fit models of the mean fits, which differ from the measured points.
+    for overlay in overlays.values():
+        for state, offset in zip(data.STATES, (1.0, 2.0)):
+            overlay[state]["model"] = overlay[state]["markers"] + [0.0, offset]
+    mean_fits = {}
     for condition in namespace["SIGMA_LABEL_TO_VALUE"]:
         key = ("LRG", 0.4, 0.6, condition, 15, "postrecon")
         mean_fits[key] = dict(chi2=10.0, detection=dict(chi2_smooth=30.0))
-        fits[key] = dict(qiso_mean=1.0, qiso_std=0.02)
-    fig = namespace["lrg1_correlation_figure"](overlays, mean_fits, fits)
+    # The profiles come from the saved record of the paper directory and must belong to these fits.
+    record = profile_record({tier: 20.0 for tier in data.TIERS})
+    source = tmp_path / "figures/source/baseline"
+    source.mkdir(parents=True)
+    (source / "alpha-profile.json").write_text(json.dumps(record))
+    namespace["PAPER_DIR"] = tmp_path
+    fig = namespace["lrg1_correlation_figure"](
+        overlays, lambda ax: namespace["draw_detection"](ax, mean_fits)
+    )
     try:
         assert len(fig.axes) == 5 * 2 + 1
         mains, bowl = fig.axes[0:10:2], fig.axes[10]
         for main, sigma in zip(mains, namespace["SIGMA_LABEL_TO_VALUE"].values()):
             pre, post = [line for line in main.lines if line.get_linestyle() != "None"]
-            assert (pre.get_linestyle(), post.get_linestyle()) == ("--", "-")
+            assert (pre.get_linestyle(), post.get_linestyle()) == ("-", "-")
             assert pre.get_color() == namespace["sigma_color"](sigma, "prerecon")
-            np.testing.assert_allclose(post.get_ydata(), [75.0, 145.8])
+            np.testing.assert_allclose(pre.get_ydata(), [51.0, 88.48])
+            np.testing.assert_allclose(post.get_ydata(), [77.0, 147.8])
+            points = [line for line in main.lines if line.get_marker() == "o"]
+            np.testing.assert_allclose(points[1].get_ydata(), [75.0, 145.8])
+        # The bowl panel: each sample's saved profile through its computed points, and its
+        # detection statistic across the prior.
+        solid = [line for line in bowl.lines if line.get_linestyle() == "-"]
+        dashed = [line for line in bowl.lines if line.get_linestyle() == "-."]
+        assert len(solid) == len(dashed) == 5
+        for line, scan in zip(solid, record["rows"]):
+            np.testing.assert_allclose(line.get_xdata(), scan["points"]["qiso"])
+            np.testing.assert_allclose(
+                line.get_ydata(), scan["points"]["minus2_delta_logposterior"]
+            )
+        for line in dashed:
+            np.testing.assert_allclose(line.get_ydata(), [20.0, 20.0])
         fig.canvas.draw()
         assert bowl.get_box_aspect() == 1 and not bowl.child_axes
-        assert len(fig.legends[0].get_texts()) == 4
+        assert [text.get_text() for text in fig.legends[0].get_texts()][:3] == [
+            "Pre-reconstruction",
+            "Post-reconstruction",
+            "Best-fit model",
+        ]
+        assert len(fig.legends[0].get_texts()) == 5
     finally:
         namespace["plt"].close(fig)
 
@@ -284,12 +439,11 @@ def test_distance_ratios_follow_the_fitted_ap_convention():
 
 
 def test_replot_forms_the_saved_spherex_predictions_from_their_forecast_record():
-    """Applying the current forecast record returns the saved rows, and the earlier record
-    changes only the SPHEREx predictions."""
+    """Applying the paper's forecast record returns the saved rows; the comparison record, which
+    carries no combined forecasts, changes only the predictions and leaves combined rows empty."""
     from pzbao.figures.replot_baseline import apply_spherex_forecast
 
     source = ROOT / "paper/figures/source"
-    joint = json.loads((source / "baseline/joint-constraint.json").read_text())
     table = json.loads((source / "baseline/literature-comparison.json").read_text())
     current = json.loads((source / "forecast/spherex-prediction-unreconstructed.json").read_text())
     earlier = json.loads((source / "forecast/spherex-prediction.json").read_text())
@@ -298,10 +452,6 @@ def test_replot_forms_the_saved_spherex_predictions_from_their_forecast_record()
     def rows(rows_table):
         return rows_table["current"] + rows_table["joint_by_bin"]
 
-    def predictions(rows_table):
-        found = [row[state]["spherex_prediction"] for row in rows(rows_table) for state in states]
-        return [item["sigma"] for item in found], [item["kind"] for item in found]
-
     def everything_else(rows_table):
         stripped = json.loads(json.dumps(rows_table))
         for row in rows(stripped):
@@ -309,28 +459,46 @@ def test_replot_forms_the_saved_spherex_predictions_from_their_forecast_record()
                 del row[state]["spherex_prediction"]
         return stripped
 
-    # Combined rows pass through a linear solve, so the last digit depends on the platform.
-    again = apply_spherex_forecast(table, joint, current)
-    assert everything_else(again) == everything_else(table)
-    assert predictions(again)[1] == predictions(table)[1]
-    assert predictions(again)[0] == pytest.approx(predictions(table)[0], rel=1e-12)
-    before = apply_spherex_forecast(table, joint, earlier)
+    assert apply_spherex_forecast(table, current) == table
+    before = apply_spherex_forecast(table, earlier)
     assert everything_else(before) == everything_else(table)
-    lrg1 = next(r for r in before["joint_by_bin"] if r["measurement_bin"] == "LRG1")
-    # The value the 2026-10-26 render saved from the earlier record.
-    assert lrg1["prerecon"]["spherex_prediction"]["sigma"] == pytest.approx(
-        0.007722709247844823, rel=1e-12
+    joint = [row for row in rows(before) if row["condition"] == "joint"]
+    assert joint and all(
+        row[state]["spherex_prediction"] is None for row in joint for state in states
     )
-    # Only the predictions before reconstruction differ between the two records.
-    for old, new in zip(rows(before), rows(table)):
-        assert new["postrecon"]["spherex_prediction"]["sigma"] == pytest.approx(
-            old["postrecon"]["spherex_prediction"]["sigma"], rel=2e-4
-        )
+    # The class forecasts after reconstruction do not depend on the pre-reconstruction point.
+    for old, new in zip(before["current"], table["current"]):
+        if new["condition"] != "joint" and new["postrecon"]["spherex_prediction"] is not None:
+            assert new["postrecon"]["spherex_prediction"]["sigma"] == pytest.approx(
+                old["postrecon"]["spherex_prediction"]["sigma"], rel=2e-4
+            )
+
+
+def test_reform_joint_reproduces_every_saved_joint_table(monkeypatch):
+    """The joint records and the rows formed from them re-form from the saved rows."""
+    from types import SimpleNamespace
+
+    from pzbao import catalog
+    from pzbao.figures.replot_baseline import reform_joint_rows
+
+    monkeypatch.setattr(
+        catalog, "build_mock_cosmology", lambda config=None: SimpleNamespace(rs_drag=100.0)
+    )
+    source = ROOT / "paper/figures/source"
+    record = source / "forecast/spherex-prediction-unreconstructed.json"
+    tables = reform_joint_rows(ROOT, ROOT / "paper", record)
+    for name, table in tables.items():
+        saved = json.loads((source / "baseline" / f"{name}.json").read_text())
+        if name == "literature-comparison":
+            # The saved path names the checkout that rendered it.
+            saved.pop("spherex_forecast"), table.pop("spherex_forecast")
+        assert_saved_rows_match(json.loads(json.dumps(table)), saved, where=name)
 
 
 def test_baseline_replot_draws_the_saved_rows_without_run_inputs(monkeypatch):
-    """The survey, FoM, distance-ratio, paired-gain, literature, photo-z response, radial
-    selection n(z) and gain-against-density figures redraw from their committed rows alone."""
+    """The survey, correlation-function, FoM, distance-ratio, paired-gain, literature, photo-z
+    response, radial selection n(z) and gain-against-density figures redraw from their committed
+    rows alone."""
     from types import SimpleNamespace
 
     from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -348,17 +516,87 @@ def test_baseline_replot_draws_the_saved_rows_without_run_inputs(monkeypatch):
     namespace = draw_from_saved_rows(ROOT, ROOT / "paper")
     assert set(namespace["figures"]) == set(REPLOT_FIGURES)
     assert namespace["OUTPUT_DIR"] is None
-    rows = json.loads((ROOT / "paper/figures/source/baseline/paired-gains.json").read_text())
-    quality = namespace["figures"]["fig_recon_quality"]
-    # One error bar per available summary: the four classes and the joint in every panel.
-    assert sum(len(ax.containers) for ax in quality.axes) == sum(
-        r["summary"] is not None for r in rows
+    # Every figure is drawn at the width at which the manuscript prints it, with its titles and
+    # axis labels at 9 pt and all other text at 8 pt, and nothing drawn beyond the canvas.
+    from matplotlib.text import Text
+
+    from pzbao.figures import style
+
+    for name, figure in namespace["figures"].items():
+        assert round(72 * figure.get_figwidth(), 6) in (246, 510), name
+        sizes = {t.get_fontsize() for t in figure.findobj(Text) if t.get_text()}
+        assert sizes == {8.0, 9.0}, (name, sizes)
+        if shutil.which("pdflatex"):
+            assert style.paper_figure_overhang(figure) <= 0.5, name
+    # The correlation figure: in each of the five monopole panels the two lines are the saved
+    # best-fit models of the fits to the mean data vector, and the points are the measurements.
+    saved = json.loads((ROOT / "paper/figures/source/baseline/correlation.json").read_text())
+    correlation = namespace["figures"]["fig_cf"]
+    assert len(correlation.axes) == 5 * 2 + 1
+    for main, condition in zip(correlation.axes[0:10:2], data.TIERS):
+        lines = [line for line in main.lines if line.get_linestyle() != "None"]
+        points = [line for line in main.lines if line.get_marker() == "o"]
+        assert len(lines) == len(points) == 2
+        for line, state in zip(lines, data.STATES):
+            np.testing.assert_allclose(line.get_xydata(), saved[condition][state]["model"])
+            measured = np.asarray(saved[condition][state]["markers"])[:, 1]
+            assert not np.allclose(line.get_ydata(), measured)
+            assert any(np.allclose(point.get_ydata(), measured) for point in points)
+    legend = [text.get_text() for text in correlation.legends[0].get_texts()]
+    assert "Best-fit model" in legend
+    # Its lower-right panel draws the saved alpha_iso profiles with the saved detection statistic.
+    profiles = data.saved_profile_rows(
+        json.loads((ROOT / "paper/figures/source/baseline/detection.json").read_text()),
+        json.loads((ROOT / "paper/figures/source/baseline/alpha-profile.json").read_text()),
     )
-    for ax in quality.axes:
-        # Points only, with no line joining the classes, and a dashed line before the joint.
+    bowl = correlation.axes[10]
+    solid = [line for line in bowl.lines if line.get_linestyle() == "-"]
+    dashed = [line for line in bowl.lines if line.get_linestyle() == "-."]
+    for line, row in zip(solid, profiles):
+        np.testing.assert_allclose(line.get_xdata(), row["qiso"])
+        np.testing.assert_allclose(line.get_ydata(), row["minus2_delta_logposterior"])
+    for line, row in zip(dashed, profiles):
+        np.testing.assert_allclose(line.get_ydata(), [row["delta_chi2"]] * 2)
+    assert len(solid) == len(dashed) == len(profiles) == 5
+    # The single-realization figure: one panel per bin, every realization of the four classes as
+    # a point at its half-widths before and after reconstruction, and the mean of the valid pairs
+    # of each class with their standard deviation.
+    pairs = data.realization_width_pairs(
+        json.loads((ROOT / "paper/figures/source/baseline/profile-diagnostics.json").read_text())
+    )
+    quality = namespace["figures"]["fig_recon_quality"]
+    assert len(quality.axes) == len(data.BINS)
+    for ax, name in zip(quality.axes, data.BINS):
+        members = [pairs[(name, tier)] for tier in data.TIERS if tier != "native"]
+        small = [
+            line for line in ax.lines if line.get_marker() == "o" and line.get_markersize() < 4
+        ]
+        open_points = sum(len(l.get_xdata()) for l in small if l.get_markerfacecolor() == "white")
+        filled_points = sum(len(l.get_xdata()) for l in small if l.get_markerfacecolor() != "white")
+        assert open_points == sum(not ok for m in members for *_, ok in m)
+        assert filled_points == sum(ok for m in members for *_, ok in m)
+        # Every realization with an interval in both states is drawn: all 100 except one fit at
+        # 0.1 <= z < 0.2 that has no interval.
+        assert open_points + filled_points == (99 if name == "BGS1" else 4 * 25)
+        # One mean with error bars per class that has at least two valid pairs, faint where fewer
+        # than 13 of the 25 pairs are valid.
+        counts = [sum(ok for *_, ok in m) for m in members]
+        assert len(ax.containers) == sum(n >= 2 for n in counts)
+        assert [c.lines[0].get_alpha() for c in ax.containers] == [
+            0.35 if n < 13 else 1.0 for n in counts if n >= 2
+        ]
+        # No line joins the points; the dotted line marks equal width before and after.
         assert not [line for line in ax.lines if line.get_linestyle() == "-"]
-        dashed = [line.get_xdata()[0] for line in ax.lines if line.get_linestyle() == "--"]
-        assert dashed == pytest.approx([np.sqrt(0.03 * 0.07)])
+        dotted = [line for line in ax.lines if line.get_linestyle() == ":"]
+        assert len(dotted) == 1 and list(dotted[0].get_xdata()) == list(dotted[0].get_ydata())
+    # A dense sample: all 25 pairs are valid and the mean lies below the line of equal width.
+    dense = np.array([(pre, post) for pre, post, ok in pairs[("BGS2", "sigma_0.001")] if ok])
+    assert len(dense) == 25
+    centre = quality.axes[1].containers[0].lines[0]
+    assert (centre.get_xdata()[0], centre.get_ydata()[0]) == pytest.approx(
+        tuple(dense.mean(axis=0))
+    )
+    assert dense.mean(axis=0)[1] < dense.mean(axis=0)[0]
     # Open and filled markers of one shape have the same outer diameter: sqrt(area) + edge.
     landscape = {
         c.get_label(): c for c in namespace["figures"]["fig_survey_landscape"].axes[0].collections
@@ -370,7 +608,7 @@ def test_baseline_replot_draws_the_saved_rows_without_run_inputs(monkeypatch):
     assert outer("SPHEREx galaxy samples") == pytest.approx(outer("This work (mock samples)"))
     assert outer(r"DESI DR1, $0.1<z<0.4$") == pytest.approx(outer(r"DESI DR1, $0.4<z<1.1$"))
     legend = [t.get_text() for t in quality.legends[0].get_texts()]
-    assert "Joint of the four classes" in legend
+    assert legend[-2:] == ["Mean and standard deviation", "Invalid interval"]
     forest = namespace["figures"]["fig_literature_comparison"]
     names = {t.get_text() for t in forest.axes[0].texts}
     # The 0.4 <= z < 0.6 joint row is named like the other bins' joint rows.
@@ -385,7 +623,7 @@ def test_baseline_replot_draws_the_saved_rows_without_run_inputs(monkeypatch):
         assert [line.get_xdata()[0] for line in vertical] == pytest.approx([k_bao])
         assert vertical[0].get_linestyle() == "--"
     # Categorical axes carry major ticks only; their continuous partners keep the minor ticks.
-    for name in ("fig_survey_landscape", "fig_fom_2d", "fig_recon_quality"):
+    for name in ("fig_survey_landscape", "fig_fom_2d"):
         for ax in namespace["figures"][name].axes:
             if ax.axison:  # not the FoM legend panel
                 assert not ax.xaxis.get_minorticklocs().size
@@ -478,6 +716,7 @@ def _paper_robustness_namespace(captured):
         run_robustness=None,
         scan_summary=None,
         transfer_intervals=[],
+        transfer_alpha_iso=[],
         density_appendix=None,
         display=captured.append,
     )
@@ -492,6 +731,29 @@ def _bands(axis):
     from matplotlib.collections import PolyCollection
 
     return sum(isinstance(collection, PolyCollection) for collection in axis.collections)
+
+
+def _bar_spans(axis):
+    """Horizontal extent of every interval bar drawn in a panel."""
+    from matplotlib.collections import LineCollection
+
+    return sorted(
+        (float(segment[0][0]), float(segment[-1][0]))
+        for collection in axis.collections
+        if isinstance(collection, LineCollection)
+        for segment in collection.get_segments()
+    )
+
+
+def _band_spans(axis):
+    from matplotlib.collections import PolyCollection
+
+    return sorted(
+        (float(extent.x0), float(extent.x1))
+        for collection in axis.collections
+        if isinstance(collection, PolyCollection)
+        for extent in [collection.get_paths()[0].get_extents()]
+    )
 
 
 def _filled(axis):
@@ -557,6 +819,7 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
             reconstruction_state="postreconstruction",
             mean_fit_value=None if (radius, name[:3]) == (35.0, "LRG") else 1.0,
             mean_fit_half_width=0.02,
+            mean_fit_bounds=[0.99, 1.03] if radius == 15.0 else [0.98, 1.02],
             mean_fit_usable=True,
             scatter=0.05 * (1 + (radius - 15) / 100),
         )
@@ -571,6 +834,12 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
     assert len(smoothing.axes) == 6
     assert [_filled(axis) for axis in smoothing.axes] == [3 * 2 + 2 * 3] * 6  # R35 has BGS only
     assert all(_bands(axis) == 5 for axis in smoothing.axes)  # one band per bin group
+    # Bars and reference bands are the intervals themselves, off-centre at 15 Mpc/h here.
+    for axis in smoothing.axes:
+        spans = _bar_spans(axis)
+        assert spans.count(pytest.approx((0.99, 1.03))) == 5
+        assert spans.count(pytest.approx((0.98, 1.02))) == 5 + 2
+        assert _band_spans(axis) == [pytest.approx((0.99, 1.03))] * 5
     assert not any(line.get_marker() == "s" for axis in smoothing.axes for line in axis.lines)
     note = captured[-1].data
     assert "R35 LRG1" in note and "R35 LRG3" in note and "R35 BGS1" not in note
@@ -583,6 +852,7 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
             parameter=parameter,
             status="missing" if (kind, name) == ("cross", "LRG3") else "complete",
             value=1.0,
+            minos_bounds=[0.99, 1.05] if kind == "self" else [0.97, 1.03],
             half_width=0.03,
             usable=True,
         )
@@ -596,6 +866,11 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
     # alpha_iso only: a panel per bin for each target condition, LRG3 without its cross entry.
     assert [_filled(axis) for axis in transfer.axes] == [3, 3, 3, 3, 2] * 2
     assert all(_bands(axis) == 1 for axis in transfer.axes)  # the self-recon band
+    # The self-reconstruction interval is off-centre: its bar and band follow the bounds.
+    for axis in transfer.axes:
+        assert _band_spans(axis) == [pytest.approx((0.99, 1.05))]
+        assert _bar_spans(axis).count(pytest.approx((0.99, 1.05))) == 1
+        assert _bar_spans(axis).count(pytest.approx((0.97, 1.03))) in (1, 2)  # pre, cross
 
     density = dict(
         summary=[
@@ -607,6 +882,7 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
                 parameter=parameter,
                 mean_fit_value=1.0,
                 mean_fit_half_width=0.02,
+                mean_fit_bounds=[0.99, 1.03],
                 mean_fit_usable=True,
             )
             for variant in ("primary", "matched")
@@ -621,6 +897,7 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
     # density and squares at the matched density, so the two differ in shape as well as hue.
     for axis in namespace["figures"]["fig_robustness_density"].axes:
         assert _filled(axis) == 8
+        assert _bar_spans(axis) == [pytest.approx((0.99, 1.03))] * 16
         assert sum(line.get_marker() == "s" for line in axis.lines) == 8
     legend = namespace["figures"]["fig_robustness_density"].legends[0]
     assert [handle.get_marker() for handle in legend.legend_handles] == ["o", "o", "s", "s"]
@@ -638,11 +915,66 @@ def test_paper_robustness_figures_draw_each_available_row_and_flag_the_rest():
         "fig_robustness_transfer",
         "fig_robustness_density",
     }
+    # Printed text as in the baseline figures: axis labels and titles at 9 pt, the rest at 8 pt,
+    # in the paper fonts also when saved after the style context closes, as the renderers save.
+    import io
+
+    from matplotlib.text import Text
+
+    for figure in namespace["figures"].values():
+        assert {t.get_fontsize() for t in figure.findobj(Text) if t.get_text()} == {8.0, 9.0}
+        saved = io.BytesIO()
+        figure.savefig(saved, format="pdf")
+        assert b"Cmr10" in saved.getvalue() and b"DejaVu" not in saved.getvalue()
     # The rows are categories: major ticks only, while the dilation axes keep their minor ticks.
     for figure in namespace["figures"].values():
         for ax in figure.axes:
             assert not ax.yaxis.get_minorticklocs().size
             assert ax.xaxis.get_minorticklocs().size
+
+
+def test_saved_robustness_rows_carry_the_intervals_the_figures_draw():
+    source = ROOT / "paper/figures/source/robustness"
+    smoothing = json.loads((source / "smoothing.json").read_text())
+    density = json.loads((source / "density.json").read_text())
+    transfer = json.loads((source / "transfer.json").read_text())["intervals"]
+    for row in smoothing + density["summary"]:
+        low, high = row["mean_fit_bounds"]
+        assert low <= row["mean_fit_value"] <= high
+        assert (high - low) / 2 == pytest.approx(row["mean_fit_half_width"], rel=0, abs=1e-15)
+    for row in transfer:
+        if row["half_width"] is not None:
+            low, high = row["minos_bounds"]
+            assert (high - low) / 2 == pytest.approx(row["half_width"], rel=0, abs=1e-15)
+    # A flat-bottomed profile: the best fit lies near the upper end of its interval, and the
+    # cross-sigma_z sample figure draws the interval, not the best fit plus or minus its half-width.
+    pre = next(
+        r
+        for r in transfer
+        if (r["source_kind"], r["measurement_bin"], r["condition"], r["parameter"])
+        == ("pre", "LRG3", "sigma_0.03", "qiso")
+    )
+    assert pre["value"] == pytest.approx(1.0718, abs=5e-5)
+    assert pre["minos_bounds"] == pytest.approx([0.9251, 1.0893], abs=5e-5)
+    # The figure draws the alpha_iso-only refits of the same mean data vectors (alpha_AP fixed
+    # at 1), refitted from the transfer runs the robustness render names.
+    cross_run, self_run = json.loads((source / "provenance.json").read_text())["runs"]["transfer"][
+        0
+    ]
+    rows = data.saved_transfer_alpha_iso(
+        source / "transfer-alpha-iso.json", self_run=self_run, cross_run=cross_run
+    )
+    iso = next(
+        r
+        for r in rows
+        if (r["source_kind"], r["measurement_bin"], r["condition"]) == ("pre", "LRG3", "sigma_0.03")
+    )
+    assert iso["minos_bounds"] == pytest.approx([0.9925, 1.0257], abs=5e-5)
+    namespace = _paper_robustness_namespace([])
+    namespace["paper_robustness_transfer"](rows)
+    panel = namespace["figures"]["fig_robustness_transfer"].axes[2 * len(data.BINS) - 1]
+    assert pytest.approx(tuple(iso["minos_bounds"])) in _bar_spans(panel)
+    assert pytest.approx(tuple(pre["minos_bounds"])) not in _bar_spans(panel)
 
 
 def test_transfer_mean_fits_take_both_states_of_the_self_run_and_the_cross_targets(monkeypatch):
@@ -681,6 +1013,115 @@ def test_transfer_mean_fits_take_both_states_of_the_self_run_and_the_cross_targe
     assert [r["source_kind"] for r in rows] == ["pre"] * 2 + ["self"] * 2 + ["cross"] * 2
 
 
+def test_paired_gain_divides_valid_profile_half_widths_only():
+    def fit(half_width, **changes):
+        base = dict(
+            valid=True,
+            qiso_bf=1.0,
+            qiso_err=0.5,  # parabolic error, deliberately unlike the half-width
+            qap_err=0.5,
+            qiso_minos=half_width,
+            qap_minos=3 * half_width,
+        )
+        return {**base, **changes}
+
+    pre = {mock: fit(0.04) for mock in range(6)}
+    post = {mock: fit(0.02) for mock in range(6)}
+    post[0] = fit(0.02, qiso_minos=np.nan)  # interval at a prior bound: no half-width
+    post[1] = fit(0.02, valid=False)  # fit not converged
+    post[2] = fit(0.02, qap_minos=np.nan)  # alpha_AP interval invalid: leaves the 2D gain only
+    post[3] = fit(0.01)
+    profiles = {
+        ("LRG", 0.4, 0.6, "sigma_0.003", 15, "prerecon"): pre,
+        ("LRG", 0.4, 0.6, "sigma_0.003", 15, "postrecon"): post,
+    }
+    one = data.recon_gain_distribution(profiles, "LRG", 0.4, 0.6, "sigma_0.003", 15)
+    two = data.recon_gain_distribution(profiles, "LRG", 0.4, 0.6, "sigma_0.003", 15, kind="2d")
+    assert one["n"] == 4 and two["n"] == 3
+    assert one["median"] == pytest.approx(2.0) and one["p84"] > 2.0
+    assert two["median"] == pytest.approx(4.0)
+    # Fewer than two paired realizations give no summary.
+    post.update({mock: fit(0.02, qiso_minos=np.nan) for mock in range(2, 6)})
+    assert data.recon_gain_distribution(profiles, "LRG", 0.4, 0.6, "sigma_0.003", 15) is None
+
+
+def test_realization_width_pairs_keep_every_realization_and_flag_invalid_intervals():
+    def row(mock, state, bounds, category="valid", condition="sigma_0.003", parameter="qiso"):
+        return dict(
+            measurement_bin="LRG1",
+            condition=condition,
+            state=state,
+            mock=mock,
+            parameter=parameter,
+            minos_bounds=bounds,
+            category=category,
+        )
+
+    rows = [
+        row(0, "prereconstruction", [0.96, 1.04]),
+        row(0, "postreconstruction", [0.98, 1.02]),
+        row(1, "prereconstruction", [0.95, 1.05]),
+        row(1, "postreconstruction", [0.8, 1.0], category="flagged"),  # at a prior bound
+        row(2, "prereconstruction", [0.97, 1.03]),  # no interval after reconstruction
+        row(2, "postreconstruction", None, category="flagged"),
+        row(3, "prereconstruction", [0.9, 1.1], parameter="qap"),  # another parameter
+        row(4, "prereconstruction", [0.99, 1.01], condition="native"),  # the unsmeared control
+        row(4, "postreconstruction", [0.99, 1.01], condition="native"),
+    ]
+    pairs = data.realization_width_pairs(rows)
+    assert set(pairs) == {("LRG1", "sigma_0.003")}
+    assert pairs[("LRG1", "sigma_0.003")] == [
+        pytest.approx((4.0, 2.0, True)),
+        pytest.approx((5.0, 10.0, False)),
+    ]
+    # In the saved rows a valid interval's half-width is half the separation of its bounds.
+    saved = json.loads(
+        (ROOT / "paper/figures/source/baseline/profile-diagnostics.json").read_text()
+    )
+    for r in saved:
+        if r["category"] == "valid":
+            low, high = r["minos_bounds"]
+            assert r["width"] == pytest.approx((high - low) / 2, rel=0, abs=1e-15)
+
+
+def test_saved_paired_gains_are_the_half_width_gains_of_the_saved_profiles():
+    source = ROOT / "paper/figures/source/baseline"
+    profiles = data.profiles_from_diagnostic_rows(
+        json.loads((source / "profile-diagnostics.json").read_text())
+    )
+    rows = data.paired_gain_rows(
+        profiles, json.loads((source / "joint-constraint.json").read_text())
+    )
+    saved = json.loads((source / "paired-gains.json").read_text())
+
+    def same(left, right):
+        """Equal structure, labels and counts; floats to the last digits, which depend on the
+        platform because the combined rows pass through a linear solve."""
+        if isinstance(left, dict) and isinstance(right, dict):
+            return left.keys() == right.keys() and all(same(left[k], right[k]) for k in left)
+        if isinstance(left, list) and isinstance(right, list):
+            return len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+        if isinstance(left, float) and isinstance(right, float):
+            return left == pytest.approx(right, rel=1e-12)
+        return left == right
+
+    assert same(json.loads(json.dumps(rows)), saved)
+    counts = {
+        (c["measurement_bin"], c["condition"]): c["usable_pairs"]
+        for c in json.loads((source / "interval-counts.json").read_text())
+        if c["parameter"] == "qiso"
+    }
+    # The realizations used are those the interval counts call usable in both states.
+    for row in saved:
+        key = row["measurement_bin"], row["condition"]
+        if row["metric"] == "1d" and key in counts:
+            used = 0 if row["summary"] is None else row["summary"]["n"]
+            assert used == (counts[key] if counts[key] > 1 else 0)
+    # A fit whose interval reaches a prior bound keeps its parabolic error but has no half-width.
+    members = profiles[("BGS_BRIGHT-21.5", 0.1, 0.2, "native", 15, "prerecon")]
+    assert np.isnan(members[0]["qiso_minos"]) and members[0]["qiso_err"] > 0
+
+
 def test_consensus_width_is_the_combined_error_of_correlated_estimates():
     # Two independent equal estimates halve the variance; full correlation gains nothing.
     assert data.consensus_width([0.02, 0.02], np.eye(2)) == pytest.approx(0.02 / np.sqrt(2))
@@ -695,8 +1136,15 @@ def test_joint_recon_gain_pairs_each_realization_across_the_four_conditions():
             profiles[("LRG", 0.4, 0.6, tier, 15, state)] = {
                 mock: dict(
                     valid=mock != 3 or tier != "sigma_0.01",
-                    qiso_err=width,
-                    qap_err=2 * width,
+                    # Parabolic errors differ from the half-widths and must not enter.
+                    qiso_err=3 * width,
+                    qap_err=width,
+                    qiso_minos=width,
+                    qap_minos=(
+                        np.nan
+                        if (mock, tier, state) == (5, "sigma_0.03", "postrecon")
+                        else 2 * width
+                    ),
                     qiso_bf=1.0,
                 )
                 for mock in range(25)
@@ -717,6 +1165,7 @@ def test_joint_recon_gain_pairs_each_realization_across_the_four_conditions():
     # Equal conditions combine to half the width in both states: the gain is the tiers' ratio.
     assert one["median"] == pytest.approx(2.0) and two["median"] == pytest.approx(4.0)
     assert one["n"] == 24  # mock 3 is invalid in one condition and drops out
+    assert two["n"] == 23  # mock 5 has no valid alpha_AP interval in one condition
     assert (
         data.joint_recon_gain_distribution(profiles, joint_rows[:1], "LRG1", "LRG", 0.4, 0.6, 15)
         is None

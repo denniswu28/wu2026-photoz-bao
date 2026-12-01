@@ -6,7 +6,7 @@ license:
   - MIT
   - BSD-3-Clause
 repository-code: "https://github.com/denniswu28/wu2026-photoz-bao"
-version: 1.0.0
+version: 1.1.0
 authors:
   - family-names: Wu
     given-names: Tianrui

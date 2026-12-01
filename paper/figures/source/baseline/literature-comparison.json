@@ -9,7 +9,7 @@
         "usable_intervals": 25,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.011633151881757902,
+          "sigma": 0.011633151881757918,
           "kind": "conditional_forecast"
         }
       },
@@ -18,7 +18,7 @@
         "usable_intervals": 24,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.009023236766592056,
+          "sigma": 0.009023236766592068,
           "kind": "conditional_forecast"
         }
       }
@@ -32,7 +32,7 @@
         "usable_intervals": 25,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.009978289934000672,
+          "sigma": 0.009978289933999329,
           "kind": "conditional_forecast"
         }
       },
@@ -41,7 +41,7 @@
         "usable_intervals": 25,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.007902838734301827,
+          "sigma": 0.007902838734301606,
           "kind": "conditional_forecast"
         }
       }
@@ -55,7 +55,7 @@
         "usable_intervals": 24,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.03985154327994285,
+          "sigma": 0.039851543279941413,
           "kind": "conditional_forecast"
         }
       },
@@ -64,7 +64,7 @@
         "usable_intervals": 25,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 0.03741169717383736,
+          "sigma": 0.03741169717383842,
           "kind": "conditional_forecast"
         }
       }
@@ -78,7 +78,7 @@
         "usable_intervals": 20,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 1.209746090521674,
+          "sigma": 1.209746090523515,
           "kind": "conditional_forecast"
         }
       },
@@ -87,54 +87,46 @@
         "usable_intervals": 19,
         "realizations": 25,
         "spherex_prediction": {
-          "sigma": 1.0931083109132707,
+          "sigma": 1.093108310917125,
           "kind": "conditional_forecast"
         }
       }
     },
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.001-0.003",
       "measurement_bin": "LRG1",
       "zmin": 0.4,
       "zmax": 0.6,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.00927339659154134,
-          "kind": "conditional_forecast"
+          "sigma": 0.009341163824095252,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.022278580470930683,
-        "usable_intervals": 20,
+        "median_minos_half_width": 0.02243452471435492,
+        "usable_intervals": 25,
         "realizations": 25,
         "weights": [
-          0.2537503025003611,
-          0.7219769942707758,
-          0.0,
-          0.02427270322886293
+          0.25010879310061224,
+          0.7498912068993878
         ],
-        "removed_tiers": [
-          "sigma_0.01"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.007421053488532136,
-          "kind": "conditional_forecast"
+          "sigma": 0.00736840342073943,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.01657239241835439,
-        "usable_intervals": 19,
+        "median_minos_half_width": 0.01665922717062483,
+        "usable_intervals": 24,
         "realizations": 25,
         "weights": [
-          0.3837031680829334,
-          0.5975203310401074,
-          0.0,
-          0.018776500876959222
+          0.3311357009894456,
+          0.6688642990105544
         ],
-        "removed_tiers": [
-          "sigma_0.01"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       }
     }
@@ -142,179 +134,153 @@
   "joint_by_bin": [
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.001-0.003",
       "measurement_bin": "BGS1",
       "zmin": 0.1,
       "zmax": 0.2,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.025948924929995756,
-          "kind": "conditional_forecast"
+          "sigma": 0.027481887831357826,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.0376547866314007,
-        "usable_intervals": 6,
+        "median_minos_half_width": 0.03906109900193887,
+        "usable_intervals": 11,
         "realizations": 25,
         "weights": [
-          0.6733965888073246,
-          0.22470724619120314,
-          0.07599980082970871,
-          0.025896364171763216
+          0.7075281401745461,
+          0.2924718598254538
         ],
         "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.027463609665438978,
-          "kind": "conditional_forecast"
+          "sigma": 0.027951983024045907,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.05552375312786105,
-        "usable_intervals": 3,
+        "median_minos_half_width": 0.059070876656256564,
+        "usable_intervals": 14,
         "realizations": 25,
         "weights": [
-          0.030526426252464288,
-          0.7981835528269938,
-          0.0,
-          0.17129002092054252
+          0.2042758685454015,
+          0.7957241314545985
         ],
-        "removed_tiers": [
-          "sigma_0.01"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       }
     },
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.001-0.003",
       "measurement_bin": "BGS2",
       "zmin": 0.2,
       "zmax": 0.4,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.010207946939113503,
-          "kind": "conditional_forecast"
+          "sigma": 0.010501104643521057,
+          "kind": "multi_class_forecast"
         },
         "median_minos_half_width": 0.029604590148340687,
-        "usable_intervals": 8,
+        "usable_intervals": 24,
         "realizations": 25,
         "weights": [
           0.85646611215742,
-          0.14353388784258006,
-          0.0,
-          0.0
+          0.14353388784258006
         ],
-        "removed_tiers": [
-          "sigma_0.01",
-          "sigma_0.03"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.007393140638949612,
-          "kind": "conditional_forecast"
+          "sigma": 0.007754288396205436,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.017295241456085315,
-        "usable_intervals": 7,
+        "median_minos_half_width": 0.017312043541997224,
+        "usable_intervals": 25,
         "realizations": 25,
         "weights": [
-          0.9908217642827097,
-          0.0,
-          0.009178235717290222,
+          1.0,
           0.0
         ],
         "removed_tiers": [
-          "sigma_0.003",
-          "sigma_0.03"
+          "sigma_0.003"
         ],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       }
     },
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.001-0.003",
       "measurement_bin": "LRG1",
       "zmin": 0.4,
       "zmax": 0.6,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.00927339659154134,
-          "kind": "conditional_forecast"
+          "sigma": 0.009341163824095252,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.022278580470930683,
-        "usable_intervals": 20,
+        "median_minos_half_width": 0.02243452471435492,
+        "usable_intervals": 25,
         "realizations": 25,
         "weights": [
-          0.2537503025003611,
-          0.7219769942707758,
-          0.0,
-          0.02427270322886293
+          0.25010879310061224,
+          0.7498912068993878
         ],
-        "removed_tiers": [
-          "sigma_0.01"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.007421053488532136,
-          "kind": "conditional_forecast"
+          "sigma": 0.00736840342073943,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.01657239241835439,
-        "usable_intervals": 19,
+        "median_minos_half_width": 0.01665922717062483,
+        "usable_intervals": 24,
         "realizations": 25,
         "weights": [
-          0.3837031680829334,
-          0.5975203310401074,
-          0.0,
-          0.018776500876959222
+          0.3311357009894456,
+          0.6688642990105544
         ],
-        "removed_tiers": [
-          "sigma_0.01"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       }
     },
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.003-0.01",
       "measurement_bin": "LRG2",
       "zmin": 0.6,
       "zmax": 0.8,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.02112786450049988,
-          "kind": "mixed"
+          "sigma": 0.017961236985809703,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.03734969471174909,
-        "usable_intervals": 14,
+        "median_minos_half_width": 0.04053864742190145,
+        "usable_intervals": 22,
         "realizations": 25,
         "weights": [
-          0.3982687354534412,
-          0.4163471181108687,
-          0.1378123731362313,
-          0.0475717732994587
+          0.7144095923460848,
+          0.28559040765391513
         ],
         "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.013711996333543745,
-          "kind": "mixed"
+          "sigma": 0.01577973749340186,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.02688809470977203,
-        "usable_intervals": 16,
+        "median_minos_half_width": 0.0369398314290313,
+        "usable_intervals": 20,
         "realizations": 25,
         "weights": [
-          0.3152360161309053,
-          0.45747408430624936,
-          0.04269956555719072,
-          0.18459033400565453
+          0.7463990147034102,
+          0.25360098529658975
         ],
         "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
@@ -322,43 +288,35 @@
     },
     {
       "condition": "joint",
-      "sigma0": "0.001-0.03",
+      "sigma0": "0.003",
       "measurement_bin": "LRG3",
       "zmin": 0.8,
       "zmax": 1.0,
       "status": "available",
       "prerecon": {
         "spherex_prediction": {
-          "sigma": 0.027093484034930934,
-          "kind": "mixed"
+          "sigma": 0.021738422739576997,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.03127171670242363,
-        "usable_intervals": 15,
+        "median_minos_half_width": 0.04088286095114885,
+        "usable_intervals": 19,
         "realizations": 25,
         "weights": [
-          0.0,
-          0.7924033417570151,
-          0.030099221097791232,
-          0.17749743714519375
+          1.0
         ],
-        "removed_tiers": [
-          "sigma_0.001"
-        ],
+        "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
       },
       "postrecon": {
         "spherex_prediction": {
-          "sigma": 0.022850550346554817,
-          "kind": "mixed"
+          "sigma": 0.021460014925693684,
+          "kind": "multi_class_forecast"
         },
-        "median_minos_half_width": 0.030419710671690046,
-        "usable_intervals": 7,
+        "median_minos_half_width": 0.04232036387511334,
+        "usable_intervals": 17,
         "realizations": 25,
         "weights": [
-          0.09631862370277364,
-          0.6953404919756191,
-          0.042831314759350446,
-          0.16550956956225668
+          1.0
         ],
         "removed_tiers": [],
         "definition": "consensus combination (Sanchez et al. 2017) of the tiers' median Minos half-widths with the measured alpha_iso correlation; non-negative weights"
@@ -423,8 +381,8 @@
     }
   ],
   "current_definition": "Median native Minos half-width of alpha_iso over usable intervals (valid, no prior-boundary contact) of the 25 individual LRG1 fits",
-  "joint_definition": "Consensus combination of the tiers' median Minos half-widths with the measured alpha_iso correlation (Sanchez et al. 2017; BOSS DR12 and eBOSS DR16 practice), non-negative weights; usable interval counts per tier are kept in current",
+  "joint_definition": "Consensus combination of the tiers' median Minos half-widths with the measured alpha_iso correlation (Sanchez et al. 2017; BOSS DR12 and eBOSS DR16 practice), non-negative weights, over the tiers the joint record combines (prior-limited tiers left out); usable interval counts per tier are kept in current, and a combined count is the smallest among the tiers with nonzero weight",
   "interpretation": "Context only: distinct estimators, footprints, densities and redshifts",
   "spherex_forecast": "<checkout>/paper/figures/source/forecast/spherex-prediction-unreconstructed.json",
-  "spherex_prediction_definition": "one survey at the SPHEREx effective volume: the matched-V_eff pipeline's median usable Minos half-width where it attains at least 90 per cent of that volume, else the one-survey conditional density-and-area forecast (revisions 2.11-F1/F3); joint rows combine the tier predictions with the measured correlation; predictions above 50 per cent are drawn at the axis edge"
+  "spherex_prediction_definition": "one survey at the SPHEREx effective volume: the matched-V_eff pipeline's median usable Minos half-width where it attains at least 90 per cent of that volume, else the one-survey conditional density-and-area forecast (revisions 2.11-F1/F3); joint rows take the multi-class forecast of SPHEREx samples 1-3 as disjoint classes in one volume (the forecast record's joint_rows); predictions above 50 per cent are drawn at the axis edge"
 }

@@ -3,7 +3,9 @@
 render_robustness.py reads the runs named in its provenance and writes the rows each figure draws
 to paper/figures/source/robustness/ (choices, smoothing, transfer and density). This script runs
 only the notebook producers on those saved rows, so a change of figure design needs neither the
-runs nor their storage; the provenance records the render the rows come from.
+runs nor their storage; the provenance records the render the rows come from. The cross-sigma_z
+sample figure draws the alpha_iso-only refits of render_transfer_alpha_iso.py instead
+(transfer-alpha-iso.json, alpha_AP fixed at 1).
 """
 
 import argparse
@@ -36,7 +38,7 @@ def main():
     sys.path.insert(0, str(repo))
     from pzbao.figures import data as readers
     from pzbao.figures.render_robustness import PAPER_FIGURES
-    from pzbao.figures.style import ensure_paper_figure_output_allowed
+    from pzbao.figures.style import save_paper_figure
 
     rows = {
         name: json.loads((source / f"{name}.json").read_text())
@@ -54,6 +56,13 @@ def main():
                 run_robustness=rows["choices"],
                 scan_summary=rows["smoothing"],
                 transfer_intervals=rows["transfer"]["intervals"],
+                transfer_alpha_iso=[
+                    row
+                    for cross_run, self_run in rows["provenance"]["runs"]["transfer"]
+                    for row in readers.saved_transfer_alpha_iso(
+                        source / "transfer-alpha-iso.json", self_run=self_run, cross_run=cross_run
+                    )
+                ],
                 density_appendix=rows["density"],
             )
         print("Notebook cell:", name, flush=True)
@@ -62,9 +71,8 @@ def main():
     if missing:
         raise ValueError("Robustness figures were not drawn: " + ", ".join(sorted(missing)))
     for name in PAPER_FIGURES:
-        ensure_paper_figure_output_allowed(name)
-        namespace["figures"][name].savefig(destination / f"{name}.pdf")
-        namespace["figures"][name].savefig(destination / f"{name}.png", dpi=300)
+        # The whole canvas at its printed width, with the text set by pdflatex.
+        save_paper_figure(namespace["figures"][name], destination, name)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     record = dict(
         started_utc=started,

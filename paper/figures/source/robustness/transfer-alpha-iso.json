@@ -1,0 +1,2813 @@
+{
+  "started_utc": "2026-12-01T02:59:22.389693+00:00",
+  "finished_utc": "2026-12-01T03:02:02.669420+00:00",
+  "slurm_job_id": "24884890",
+  "producer_checkout": "<checkout>",
+  "producer_commit": "75197245752f47f43764dade6547d708a979aca9",
+  "producer_diff": "",
+  "self_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+  "cross_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+  "fixed_parameters": {
+    "qap": 1.0
+  },
+  "method": "each published mean-data-vector fit is rebuilt, checked against its saved best fit, and refitted with alpha_AP fixed at 1 and every other choice unchanged; the alpha_iso interval is the Minos interval of the fitter's own profiling routine",
+  "selection_source": "the saved fit record of each route (effective redshifts, density and source-target context), because the measurement runs no longer hold their selection records",
+  "tolerances": {
+    "reproduction_rtol": 1e-08,
+    "optimum": 0.001
+  },
+  "checks_passed": true,
+  "fits": [
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS1--sigma_0.01--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0340051926484932,
+        "minos_bounds": [
+          0.999105299934874,
+          1.0741768566761847
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.03753577837065536,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.01--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "e804688309da618d1c78c641b068d53a8db43a67c458829f422f3270a0633845",
+        "profiles.npy": "a73ea3b4ff1d779d0f79b58e66ff78de8308a8f035bea8cffbb467f105f3d265"
+      },
+      "reproduction": {
+        "chi2": 49.643158055736414,
+        "saved_chi2": 49.643158055736414,
+        "logposterior": -24.82832390457306,
+        "saved_logposterior": -24.828323904573196,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0340051926484932,
+        "b1": 1.6759562171517486,
+        "sigmas": 1.9558722210670063,
+        "sigmapar": 12.495931221473143,
+        "sigmaper": 5.911761138132524
+      },
+      "chi2": 49.79373781713523,
+      "free_chi2": 49.643158055736414,
+      "logposterior": -24.898930749384547,
+      "free_logposterior": -24.828323904573196,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9516214521391867,
+        1.1317619029997081
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 43.0772647857666
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS2--sigma_0.01--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9995533484807934,
+        "minos_bounds": [
+          0.9834881863446614,
+          1.0152211584597197
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01586648605752916,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.01--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "13ed345d54949651aa134d61cbc518de8a4dcb470deec521e0cb2e600e2ad138",
+        "profiles.npy": "8b0e558970e848ace4a00416055f493aeb9774ee3e99ec7bf97f0473bd64bf49"
+      },
+      "reproduction": {
+        "chi2": 20.83367953304426,
+        "saved_chi2": 20.83367953304426,
+        "logposterior": -10.43066653060648,
+        "saved_logposterior": -10.43066653060643,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9995533484807934,
+        "b1": 1.6529188752171793,
+        "sigmas": 2.380655938436152,
+        "sigmapar": 9.052724368630496,
+        "sigmaper": 4.585265050412329
+      },
+      "chi2": 20.877918192326277,
+      "free_chi2": 20.83367953304426,
+      "logposterior": -10.453081634989296,
+      "free_logposterior": -10.43066653060643,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9275462915051995,
+        1.0720336400095731
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 45.34106755256653
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG1--sigma_0.01--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0029269547501942,
+        "minos_bounds": [
+          0.9945939418043002,
+          1.0113041439301302
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.008355101062915038,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.01--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "d874338ae36a2994f704e53c192387071dc3ad1f75ee2f445bb4f5261d742ad9",
+        "profiles.npy": "70db96b3edfcb8922de4265b2187879d88f8b957a537de0388bd4a9fc1768a56"
+      },
+      "reproduction": {
+        "chi2": 34.62111274154382,
+        "saved_chi2": 34.62111274154382,
+        "logposterior": -17.343709560328673,
+        "saved_logposterior": -17.343709560328715,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0029269547501942,
+        "b1": 1.8521048728869185,
+        "sigmas": 1.7246608568931177,
+        "sigmapar": 8.060305040868444,
+        "sigmaper": 4.056686697836555
+      },
+      "chi2": 35.73084213572187,
+      "free_chi2": 34.62111274154382,
+      "logposterior": -17.89563479045372,
+      "free_logposterior": -17.343709560328715,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.930763919871802,
+        1.000540216771259
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 46.14882302284241
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG2--sigma_0.01--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0120543704531262,
+        "minos_bounds": [
+          1.0010490794686773,
+          1.0220029275382874
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.010476924034805046,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.01--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "971596a3f91effa46f16e7c1b002f0480d7cfa397e9ec84ec122675e5c2d9fbe",
+        "profiles.npy": "f507dc8b69a44cb88d49a618817ecb29b8f2abf68f1a04e72593c4af4b170180"
+      },
+      "reproduction": {
+        "chi2": 44.66681717897417,
+        "saved_chi2": 44.66681717897417,
+        "logposterior": -22.340137371211146,
+        "saved_logposterior": -22.340137371211053,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0120543704531262,
+        "b1": 2.1789560423490015,
+        "sigmas": 1.5998148969748753,
+        "sigmapar": 7.502529265641293,
+        "sigmaper": 4.511555016332524
+      },
+      "chi2": 44.813428958630865,
+      "free_chi2": 44.66681717897417,
+      "logposterior": -22.428410651570907,
+      "free_logposterior": -22.340137371211053,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9344139270837517,
+        1.054437770267937
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 44.300358295440674
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG3--sigma_0.01--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0044112831292438,
+        "minos_bounds": [
+          0.9858284779752611,
+          1.0227975490366648
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01848453553070184,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.01--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "6f2e87d1d1a8e7b1942e3f745c1ac6fd828ca700d940930dc64c1bcaf76df1d0",
+        "profiles.npy": "5b8cf731f911e01d9ee4a4c3eba3fc78bd6bc57c86b9d458ebcad16e5184ce5d"
+      },
+      "reproduction": {
+        "chi2": 33.69766967209695,
+        "saved_chi2": 33.69766967209695,
+        "logposterior": -17.034484087773766,
+        "saved_logposterior": -17.034484087773816,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0044112831292438,
+        "b1": 2.079400873889626,
+        "sigmas": 2.235240524414718,
+        "sigmapar": 8.441842263220586,
+        "sigmaper": 3.0771296557892645
+      },
+      "chi2": 33.76151701566394,
+      "free_chi2": 33.69766967209695,
+      "logposterior": -17.056530224768764,
+      "free_logposterior": -17.034484087773816,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9404521336931642,
+        1.0819009377346456
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 42.52263903617859
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS1--sigma_0.03--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.1999999542394253,
+        "minos_bounds": [
+          0.8,
+          1.2
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": true,
+          "at_upper_limit": true
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": true,
+        "optimizer_ok": true,
+        "usable": false,
+        "half_width": 0.19999999999999996,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.03--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "c9834177c13089c423ad12c131c31185953203c51ad88259125a7f78fad28d6c",
+        "profiles.npy": "207345abc1dbc2430cb07265a486d595c201d2a45e18baaed985a00240c43526"
+      },
+      "reproduction": {
+        "chi2": 33.8886075067142,
+        "saved_chi2": 33.8886075067142,
+        "logposterior": -16.94772604717132,
+        "saved_logposterior": -16.94772604717128,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.1999999542394253,
+        "b1": 0.9345233003742647,
+        "sigmas": 2.0008414928470386,
+        "sigmapar": 12.988538201051968,
+        "sigmaper": 5.8205576694605545
+      },
+      "chi2": 33.929522409174076,
+      "free_chi2": 33.8886075067142,
+      "logposterior": -16.96655090154723,
+      "free_logposterior": -16.94772604717128,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.8,
+        1.2
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": true,
+            "at_upper_limit": true,
+            "railed": true,
+            "published": true
+          }
+        }
+      },
+      "seconds": 45.67319416999817
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS2--sigma_0.03--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9741090979379617,
+        "minos_bounds": [
+          0.9522394657155192,
+          0.9960353326161048
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.021897933450292784,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.03--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "7ab756ea4b73fc1d2ac4b8797a41946e58d8e0c0ae06553940042a94f034f970",
+        "profiles.npy": "b33c0f9cae273d8cedf54017bc0ea0d8d6375af46069465b02200d3b2bad2a8f"
+      },
+      "reproduction": {
+        "chi2": 34.7784364693222,
+        "saved_chi2": 34.7784364693222,
+        "logposterior": -17.415143492100196,
+        "saved_logposterior": -17.415143492100217,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9741090979379617,
+        "b1": 1.9921851689984935,
+        "sigmas": 1.9964405693829885,
+        "sigmapar": 9.011950328187256,
+        "sigmaper": 5.670348779525547
+      },
+      "chi2": 34.82398163869846,
+      "free_chi2": 34.7784364693222,
+      "logposterior": -17.436958059094902,
+      "free_logposterior": -17.415143492100217,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.8856290509424005,
+        1.0564754776362455
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.975577354431152
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG1--sigma_0.03--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0048020731712968,
+        "minos_bounds": [
+          0.9899244599952484,
+          1.0198030077083742
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.014939273856562907,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.03--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "7cd80bbc4597ec282095cf308c5f211423ba4754d429fc80bc78b529ea84bbda",
+        "profiles.npy": "1121b4c2c692cad650c09139d6f9ee54423312634bc2ef6da54f5b5b29148ac8"
+      },
+      "reproduction": {
+        "chi2": 48.39830584220521,
+        "saved_chi2": 48.39830584220521,
+        "logposterior": -24.199529787977024,
+        "saved_logposterior": -24.199529787977102,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0048020731712968,
+        "b1": 1.8274001598230536,
+        "sigmas": 2.0125076433673494,
+        "sigmapar": 7.9714957092113385,
+        "sigmaper": 5.105395991226931
+      },
+      "chi2": 48.42160773944997,
+      "free_chi2": 48.39830584220521,
+      "logposterior": -24.21116418411485,
+      "free_logposterior": -24.199529787977102,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9210588902808169,
+        1.082682142119311
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.258544921875
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG2--sigma_0.03--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0020746743368487,
+        "minos_bounds": [
+          0.985775192067811,
+          1.0159995518408182
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.015112179886503652,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.03--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "4505093c6297b2c89f90c09b22be2bd54769d557b10f1d4d34e874779cd7cbf9",
+        "profiles.npy": "c4951ca0b1e787609030b49a1aed14e6b3b04aec718d5bc49c21c0dc9bd6d6a4"
+      },
+      "reproduction": {
+        "chi2": 68.56773054160163,
+        "saved_chi2": 68.56773054160163,
+        "logposterior": -34.35011682778024,
+        "saved_logposterior": -34.35011682777843,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0020746743368487,
+        "b1": 1.706365820773442,
+        "sigmas": 2.033585611041114,
+        "sigmapar": 7.884651961095023,
+        "sigmaper": 3.9027870799562314
+      },
+      "chi2": 68.85633579698089,
+      "free_chi2": 68.56773054160163,
+      "logposterior": -34.49526995297012,
+      "free_logposterior": -34.35011682777843,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9165629665782897,
+        1.0749565503254392
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.074955940246582
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "prereconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "pre",
+        "source_kind": "pre",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG3--sigma_0.03--prereconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.009260747171689,
+        "minos_bounds": [
+          0.9924856572243516,
+          1.0257104508253931
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01661239680052079,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.03--prereconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "018aa056fa7e0e233658394c18cae99af34ec4a1652bd61a441ba24cc451350e",
+        "profiles.npy": "d511de94451ef7b571023ef81d5a4f2d6e988a7734e0d11d646820fdc0724e6b"
+      },
+      "reproduction": {
+        "chi2": 27.330540273642516,
+        "saved_chi2": 27.330540273642516,
+        "logposterior": -13.676012735045349,
+        "saved_logposterior": -13.676012735045473,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.009260747171689,
+        "b1": 2.1445442261276466,
+        "sigmas": 1.9821733819447211,
+        "sigmapar": 9.05656591166094,
+        "sigmaper": 5.269262666325631
+      },
+      "chi2": 27.436204706476463,
+      "free_chi2": 27.330540273642516,
+      "logposterior": -13.728824475163307,
+      "free_logposterior": -13.676012735045473,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9251347332123199,
+        1.089334900894799
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.28791832923889
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS1--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0706707746811677,
+        "minos_bounds": [
+          1.0080321364004037,
+          1.1558955649198477
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.073931714259722,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "acf5e0c92f6e8f521e92e923a36b319e86b1991b649670bf1a72e502d18d3638",
+        "profiles.npy": "b63f854b833ab2e770fec7dbe154c5aaf109e973f2a7cfaada37d8371fcc75e7"
+      },
+      "reproduction": {
+        "chi2": 14.220441531699162,
+        "saved_chi2": 14.220441531699162,
+        "logposterior": -7.1268569262194505,
+        "saved_logposterior": -7.126856926219453,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0706707746811677,
+        "b1": 1.5485302504857539,
+        "sigmas": 1.910633556041088,
+        "sigmapar": 13.154221646412742,
+        "sigmaper": 6.3747968329745115
+      },
+      "chi2": 14.294747521839959,
+      "free_chi2": 14.220441531699162,
+      "logposterior": -7.155574188478043,
+      "free_logposterior": -7.126856926219453,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9474455466709821,
+        1.2
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.58059024810791
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS2--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9978596234768924,
+        "minos_bounds": [
+          0.9862911223499482,
+          1.0095337133813953
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.011621295515723551,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "53df4320037eb694c51d73c9c415db8fff4cbdb2c5c9dac197fe38aca0f32832",
+        "profiles.npy": "aa3b6b502a5875a6b0706098d306ebc9c5c60678a14d5d39469e112247860897"
+      },
+      "reproduction": {
+        "chi2": 31.471936446929135,
+        "saved_chi2": 31.471936446929135,
+        "logposterior": -16.06668228274763,
+        "saved_logposterior": -16.066682282747564,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9978596234768924,
+        "b1": 1.6208658921885217,
+        "sigmas": 2.404339442494045,
+        "sigmapar": 8.165931787261131,
+        "sigmaper": 2.6458939988619568
+      },
+      "chi2": 31.532523160849518,
+      "free_chi2": 31.471936446929135,
+      "logposterior": -16.088911349974154,
+      "free_logposterior": -16.066682282747564,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9419396918890733,
+        1.0658729957632973
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.831098794937134
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG1--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9970503151583523,
+        "minos_bounds": [
+          0.9899496584493478,
+          1.0042091103325514
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.007129725941601828,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "268ad1773e0215e840aa4d82ec5763e609da85231e6fef1cd73288745d6ffbac",
+        "profiles.npy": "ca6b84577d73b9dcf081fc9b52daa51ef0169c847ed5c3a9e68993d52e33a7db"
+      },
+      "reproduction": {
+        "chi2": 44.293865283429,
+        "saved_chi2": 44.293865283429,
+        "logposterior": -22.255165305749905,
+        "saved_logposterior": -22.255165305750257,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9970503151583523,
+        "b1": 1.9231520076361697,
+        "sigmas": 1.912277426441011,
+        "sigmapar": 8.556633186099617,
+        "sigmaper": 3.2179961705516957
+      },
+      "chi2": 44.592445136430555,
+      "free_chi2": 44.293865283429,
+      "logposterior": -22.398860234075435,
+      "free_logposterior": -22.255165305750257,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9267127367431172,
+        1.0269450656760029
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.514107704162598
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG2--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.002034414883549,
+        "minos_bounds": [
+          0.9899568689885344,
+          1.0129258689456655
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.011484499978565543,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "3c78c5659aa4ebc414894aa206abb0e158bd42e84f1ed9bd92b049d141d5c4a9",
+        "profiles.npy": "41e5fdb7138c5711731e7675502d7c537cd0ef9e89b65196ab46bc4a535c322c"
+      },
+      "reproduction": {
+        "chi2": 48.96925968889795,
+        "saved_chi2": 48.96925968889795,
+        "logposterior": -24.548838879634296,
+        "saved_logposterior": -24.548838879634193,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.002034414883549,
+        "b1": 2.1393641892691027,
+        "sigmas": 2.0991201261378962,
+        "sigmapar": 8.018638801026434,
+        "sigmaper": 4.310060437902917
+      },
+      "chi2": 49.215738198837954,
+      "free_chi2": 48.96925968889795,
+      "logposterior": -24.634626316098924,
+      "free_logposterior": -24.548838879634193,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9557136563712758,
+        1.0710579834495337
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 26.803797245025635
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG3--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0012746409253614,
+        "minos_bounds": [
+          0.9849070444202008,
+          1.0179977358079464
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01654534569387278,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "a6ef8b751c810c5d324d3f6347327bdc95d651b9f7895ac85e1b747a58d54397",
+        "profiles.npy": "fd7f7275ff9a1acb0635f5e453e2aeaccc40870562074ca425f0ebedf5ebf9b1"
+      },
+      "reproduction": {
+        "chi2": 37.97967646467252,
+        "saved_chi2": 37.97967646467252,
+        "logposterior": -19.140716767666174,
+        "saved_logposterior": -19.14071676766606,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0012746409253614,
+        "b1": 2.2288505882112895,
+        "sigmas": 2.1915691481320096,
+        "sigmapar": 9.043101576331624,
+        "sigmaper": 3.6240051511606044
+      },
+      "chi2": 38.25662625755775,
+      "free_chi2": 37.97967646467252,
+      "logposterior": -19.242385951382396,
+      "free_logposterior": -19.14071676766606,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.952298630605906,
+        1.078272955913516
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.2105131149292
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS1--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.1596857211933105,
+        "minos_bounds": [
+          0.8,
+          1.2
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": true,
+          "at_upper_limit": true
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": true,
+        "optimizer_ok": true,
+        "usable": false,
+        "half_width": 0.19999999999999996,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "741aecdfdf10c9b1be4c22d816b454a5208fbdd9f0ec8bac7396bdef60980659",
+        "profiles.npy": "d907a36dbda1568e29d3cd12fe374b2739e03b059809857ee42e8e3f38d6caa1"
+      },
+      "reproduction": {
+        "chi2": 40.787225875443276,
+        "saved_chi2": 40.787225875443276,
+        "logposterior": -20.393617869485357,
+        "saved_logposterior": -20.39361786948539,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.1596857211933105,
+        "b1": 0.9268819186638378,
+        "sigmas": 1.9986424105600078,
+        "sigmapar": 13.020432782656268,
+        "sigmaper": 6.002812870316714
+      },
+      "chi2": 40.78697008907971,
+      "free_chi2": 40.787225875443276,
+      "logposterior": -20.393488118855814,
+      "free_logposterior": -20.39361786948539,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.8,
+        1.2
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": true,
+            "at_upper_limit": true,
+            "railed": true,
+            "published": true
+          }
+        }
+      },
+      "seconds": 30.209683179855347
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/BGS2--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9968335458829921,
+        "minos_bounds": [
+          0.9730575452297876,
+          1.020636584908168
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.0237895198391902,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "73998a25bf3d57782bcc2f077361ee2f2d91556944242553d485efcc975f6474",
+        "profiles.npy": "e1272b63bc9f3b01573d4f985d84d4658bb1d415e29e51a291aee08c72fbc29e"
+      },
+      "reproduction": {
+        "chi2": 36.16176389806828,
+        "saved_chi2": 36.16176389806828,
+        "logposterior": -18.371988393078784,
+        "saved_logposterior": -18.371988393079818,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9968335458829921,
+        "b1": 2.0763641443159337,
+        "sigmas": 1.9820852989687299,
+        "sigmapar": 9.050885750755548,
+        "sigmaper": 7.292770102528185
+      },
+      "chi2": 36.186827509288115,
+      "free_chi2": 36.16176389806828,
+      "logposterior": -18.385503899630045,
+      "free_logposterior": -18.371988393079818,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9060131775732424,
+        1.0832862871078746
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.43521475791931
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG1--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9988438710959797,
+        "minos_bounds": [
+          0.9840170547467468,
+          1.0136175733276371
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01480025929044515,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "9c601e5896e9fa21a1d4226f9185e796a318d9cd05421d2347d322d4952b59d1",
+        "profiles.npy": "71c97171f296d935d558aae6276fb794c287611a865b200811a4bfa70c7b5c99"
+      },
+      "reproduction": {
+        "chi2": 44.79274861203253,
+        "saved_chi2": 44.79274861203253,
+        "logposterior": -22.396416365673183,
+        "saved_logposterior": -22.396416365673055,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9988438710959797,
+        "b1": 1.8155380081007024,
+        "sigmas": 2.010381775127126,
+        "sigmapar": 7.977381460911006,
+        "sigmaper": 4.961626494286488
+      },
+      "chi2": 44.819401655641215,
+      "free_chi2": 44.79274861203253,
+      "logposterior": -22.409755432811526,
+      "free_logposterior": -22.396416365673055,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9156407756360745,
+        1.0761306632376246
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.000434398651123
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG2--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9904602615381392,
+        "minos_bounds": [
+          0.9739401175463525,
+          1.004702582949682
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.015381232701664804,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "2f81f33eb0e8500818c103c19e62d8ff9028198983952366b49b69e9afc687b7",
+        "profiles.npy": "342eddd422c598f2e61b3e4fdbccc331f1594864add38b26cd61b6952954b95c"
+      },
+      "reproduction": {
+        "chi2": 37.20658856711061,
+        "saved_chi2": 37.20658856711061,
+        "logposterior": -18.68648828917401,
+        "saved_logposterior": -18.68648828917495,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9904602615381392,
+        "b1": 1.7335106149046222,
+        "sigmas": 2.0403078785996,
+        "sigmapar": 7.870118918727369,
+        "sigmaper": 3.764178842538741
+      },
+      "chi2": 37.50447080321558,
+      "free_chi2": 37.20658856711061,
+      "logposterior": -18.837367907990437,
+      "free_logposterior": -18.68648828917495,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9055401032819348,
+        1.0626780169316412
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 25.92046093940735
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "self",
+        "source_kind": "self",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25/fit/units/LRG3--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0108459512480272,
+        "minos_bounds": [
+          0.9943280406024186,
+          1.0272142068343237
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01644308311595255,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--self--R25",
+      "inputs_sha256": {
+        "fit.json": "179aaa3756c4729842e98872912dc15d9e9dd9ca46048869341bd5df7b4ec0b2",
+        "profiles.npy": "d5016ca37077688960baf55beb088003939365dfe2f999703d376a41d945fe6a"
+      },
+      "reproduction": {
+        "chi2": 49.409382506998256,
+        "saved_chi2": 49.409382506998256,
+        "logposterior": -24.709316157472315,
+        "saved_logposterior": -24.709316157471942,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0108459512480272,
+        "b1": 2.1822927609450606,
+        "sigmas": 2.0055616661709714,
+        "sigmapar": 8.947382312386475,
+        "sigmaper": 5.49076517883396
+      },
+      "chi2": 49.46516973182411,
+      "free_chi2": 49.409382506998256,
+      "logposterior": -24.73780048583817,
+      "free_logposterior": -24.709316157471942,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9243563230068382,
+        1.0899417310697055
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 26.417738914489746
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/BGS1--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0426269732227391,
+        "minos_bounds": [
+          0.9906126617058864,
+          1.1061111121897227
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.05774922524191817,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "423d65f9353da2c991a0b717c41fbe648267b35e05fdbb3209cb73914a947939",
+        "profiles.npy": "9ae174d1e2b3607007fe951dd50bb731f96c456fe37170b19332b6557e0496b5"
+      },
+      "reproduction": {
+        "chi2": 33.26110089659786,
+        "saved_chi2": 33.26110089659786,
+        "logposterior": -16.643169867069503,
+        "saved_logposterior": -16.643169867069517,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0426269732227391,
+        "b1": 1.3925831922793293,
+        "sigmas": 1.875148840765211,
+        "sigmapar": 12.566455746904445,
+        "sigmaper": 6.240952169430805
+      },
+      "chi2": 33.34829191452207,
+      "free_chi2": 33.26110089659786,
+      "logposterior": -16.679018768674794,
+      "free_logposterior": -16.643169867069517,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9336240744999345,
+        1.1545046346657617
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 29.220104694366455
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/BGS2--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9936762817685887,
+        "minos_bounds": [
+          0.9818572164857866,
+          1.0057207166616393
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.011931750087926352,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "d5aaffacd7653d4473d95648d5c8538a7c88a63128552c9d46d228d9b741758f",
+        "profiles.npy": "637e6f6c1a0bcd20f4517280d85196dcc60f13f50ac585f2f2b72baecc13bde1"
+      },
+      "reproduction": {
+        "chi2": 28.943166162611135,
+        "saved_chi2": 28.943166162611135,
+        "logposterior": -14.617872326739509,
+        "saved_logposterior": -14.617872326739752,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9936762817685887,
+        "b1": 1.6718416096297777,
+        "sigmas": 2.030351716133584,
+        "sigmapar": 8.226550215335122,
+        "sigmaper": 3.4547690996156626
+      },
+      "chi2": 28.966347732451656,
+      "free_chi2": 28.943166162611135,
+      "logposterior": -14.624163469995436,
+      "free_logposterior": -14.617872326739752,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9384039642031555,
+        1.0397244644918644
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.086435079574585
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG1--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9906450460923493,
+        "minos_bounds": [
+          0.9823772396619788,
+          0.9991145941141517
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.008368677226086474,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "9880ef955c62c804e6b2d5d1e4725e849450901c317ecb4eb3da80c7d858602e",
+        "profiles.npy": "55c369badaa37d70eaec01e5217acb0124f8fe454285791229fd771e3b68213a"
+      },
+      "reproduction": {
+        "chi2": 30.105017673199573,
+        "saved_chi2": 30.105017673199573,
+        "logposterior": -15.098638512227575,
+        "saved_logposterior": -15.098638512227382,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9906450460923493,
+        "b1": 1.8297263355445499,
+        "sigmas": 2.0620598407158357,
+        "sigmapar": 8.326022819663168,
+        "sigmaper": 3.824963887560412
+      },
+      "chi2": 30.134706334554018,
+      "free_chi2": 30.105017673199573,
+      "logposterior": -15.111705308375232,
+      "free_logposterior": -15.098638512227382,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9427596528621751,
+        1.0541025016223529
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 28.38243079185486
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG2--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.011658565453443,
+        "minos_bounds": [
+          0.996605727372677,
+          1.0245161456380318
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.013955209132677393,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "12376fe5a61d461e83462e1262314451b583d1714d69e9d97a6046cd30e1e55c",
+        "profiles.npy": "2567d1edc74c1ac234868e39c65bb2457eab7b9ab631ac43694f0e480e728957"
+      },
+      "reproduction": {
+        "chi2": 55.00195668882982,
+        "saved_chi2": 55.00195668882982,
+        "logposterior": -27.73965646634357,
+        "saved_logposterior": -27.73965646634344,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.011658565453443,
+        "b1": 2.042726389448305,
+        "sigmas": 1.663856950666948,
+        "sigmapar": 7.104013071354486,
+        "sigmaper": 6.288257688947178
+      },
+      "chi2": 56.983378119103335,
+      "free_chi2": 55.00195668882982,
+      "logposterior": -28.598570398516305,
+      "free_logposterior": -27.73965646634344,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9307225968233148,
+        0.995002956333162
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.17779564857483
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.01",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG3--sigma_0.01--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0069589733396538,
+        "minos_bounds": [
+          0.9877279681517935,
+          1.0257010841120666
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.018986557980136543,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.01--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "7374cdb5226ab1be1855853f5ab99c4211c6f45393751b8c6295ebefecf16744",
+        "profiles.npy": "d96e2d4001fee77a11e3066d4c30d4ce37de52b8e2f6dda2a68b81c99e1c87c8"
+      },
+      "reproduction": {
+        "chi2": 28.541747545773315,
+        "saved_chi2": 28.541747545773315,
+        "logposterior": -14.535737972888535,
+        "saved_logposterior": -14.53573797288845,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0069589733396538,
+        "b1": 1.9906905812901283,
+        "sigmas": 1.9229788659947904,
+        "sigmapar": 7.882537377365509,
+        "sigmaper": 2.463233658691392
+      },
+      "chi2": 29.320350697116496,
+      "free_chi2": 28.541747545773315,
+      "logposterior": -14.923277123089989,
+      "free_logposterior": -14.53573797288845,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9259504117249309,
+        1.019161385836348
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 25.891728401184082
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/BGS1--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.8382652454589617,
+        "minos_bounds": [
+          0.8,
+          1.0421725311638328
+        ],
+        "interval_flags": {
+          "is_valid": false,
+          "lower_valid": true,
+          "upper_valid": false,
+          "at_lower_limit": true,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": false,
+        "boundary": true,
+        "optimizer_ok": true,
+        "usable": false,
+        "half_width": 0.12108626558191637,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS1--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "0c0d596e5991775330c3ddb344f85d6db2b59b81b73c64e2938751af713c69f3",
+        "profiles.npy": "a7dcafadd79d314c99b694e5dafd44495fc58dec134bef05adb0eb318e09dcb8"
+      },
+      "reproduction": {
+        "chi2": 31.0593356925441,
+        "saved_chi2": 31.0593356925441,
+        "logposterior": -15.52966814690009,
+        "saved_logposterior": -15.52966814690006,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.8382652454589617,
+        "b1": 1.0370274775557449,
+        "sigmas": 1.9988182328315947,
+        "sigmapar": 13.011754970100602,
+        "sigmaper": 5.887163559410129
+      },
+      "chi2": 32.01317265216963,
+      "free_chi2": 31.0593356925441,
+      "logposterior": -16.007294559482354,
+      "free_logposterior": -15.52966814690006,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.800000381468049,
+        1.2000003814680489
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": false,
+            "lower_valid": true,
+            "upper_valid": false,
+            "at_lower_limit": true,
+            "at_upper_limit": false,
+            "railed": true,
+            "published": true
+          }
+        }
+      },
+      "seconds": 31.083430290222168
+    },
+    {
+      "row": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/BGS2--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9964754182591036,
+        "minos_bounds": [
+          0.9741847266550943,
+          1.0198111282599145
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.022813200802410116,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "BGS2--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "642cda131ae1a0dfce8a9c9b92ada0bebcad07c0d3b3ea45f6b184b78ab7f1d9",
+        "profiles.npy": "1b1ad09abc531cb58d7cf96023c8387613bc98122f33b40dc5726f188b792d1a"
+      },
+      "reproduction": {
+        "chi2": 39.76476649537197,
+        "saved_chi2": 39.76476649537197,
+        "logposterior": -19.88382869363919,
+        "saved_logposterior": -19.88382869363907,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9964754182591036,
+        "b1": 1.8468721989828771,
+        "sigmas": 2.0038566129167235,
+        "sigmapar": 8.998807787508525,
+        "sigmaper": 4.802031344890322
+      },
+      "chi2": 39.78886602034499,
+      "free_chi2": 39.76476649537197,
+      "logposterior": -19.896610805176515,
+      "free_logposterior": -19.88382869363907,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9058300691160068,
+        1.0820801770488668
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.84197688102722
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG1--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 0.9962459864167261,
+        "minos_bounds": [
+          0.9823756779203177,
+          1.0102012495957462
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.01391278583771427,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG1--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "9f14a6841bcf2eaa0de1b2e025c02116aa28ac870c785907bcecd070776de05c",
+        "profiles.npy": "7012b837d6b301104b5e5b2daef4885b46e352e2113dd4d0b9d0748526586d8b"
+      },
+      "reproduction": {
+        "chi2": 27.467490983100678,
+        "saved_chi2": 27.467490983100678,
+        "logposterior": -13.762367394599268,
+        "saved_logposterior": -13.762367394599144,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 0.9962459864167261,
+        "b1": 1.994676149714763,
+        "sigmas": 2.0027664065852973,
+        "sigmapar": 7.999684409566206,
+        "sigmaper": 5.962255794726174
+      },
+      "chi2": 27.50628936275366,
+      "free_chi2": 27.467490983100678,
+      "logposterior": -13.782080428251941,
+      "free_logposterior": -13.762367394599144,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9143966580269851,
+        1.0724243847045791
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.293895483016968
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG2--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0210157911654167,
+        "minos_bounds": [
+          1.0098762298122754,
+          1.0311407776774018
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.010632273932563163,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG2--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "22395dfcbbfcf07b4c33ce8467207f2bf13975972f108095a9a558a5688fc39c",
+        "profiles.npy": "7f3ca2486eebd612d314ebeadb206a920de9fc5d274f25ad4dcf4ca275f63069"
+      },
+      "reproduction": {
+        "chi2": 50.483037162906975,
+        "saved_chi2": 50.483037162906975,
+        "logposterior": -25.25069400428527,
+        "saved_logposterior": -25.25069400428524,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0210157911654167,
+        "b1": 1.9994627163661773,
+        "sigmas": 2.0326694089450488,
+        "sigmapar": 7.900102859707025,
+        "sigmaper": 4.560102092273442
+      },
+      "chi2": 50.90672051227004,
+      "free_chi2": 50.483037162906975,
+      "logposterior": -25.46428277722757,
+      "free_logposterior": -25.25069400428524,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.9389463067632285,
+        1.0901838183130372
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 27.290712594985962
+    },
+    {
+      "row": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "condition": "sigma_0.03",
+        "reconstruction_state": "postreconstruction",
+        "realization_id": null,
+        "parameter": "qiso",
+        "variant": "cross",
+        "source_kind": "cross",
+        "status": "complete",
+        "source": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25/fit/units/LRG3--sigma_0.03--postreconstruction--mean/fit.json",
+        "fixed_parameters": {
+          "qap": 1.0
+        },
+        "value": 1.0110623700435863,
+        "minos_bounds": [
+          0.990646679510081,
+          1.0314366708823077
+        ],
+        "interval_flags": {
+          "is_valid": true,
+          "lower_valid": true,
+          "upper_valid": true,
+          "at_lower_limit": false,
+          "at_upper_limit": false
+        },
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "ordered_bounds": true,
+        "interval_valid": true,
+        "boundary": false,
+        "optimizer_ok": true,
+        "usable": true,
+        "half_width": 0.02039499568611336,
+        "interval_unavailable_reason": null
+      },
+      "unit_id": "LRG3--sigma_0.03--postreconstruction--mean",
+      "fit_run": "<storage>/runs/reconstruction-transfer/unified-fit-v3--sigma_0.003--R25",
+      "inputs_sha256": {
+        "fit.json": "7714c6fac482dd43a4f27836d0cfc93281ecadf7ac1929e71a91efdc8b2cf378",
+        "profiles.npy": "7bdfea7502a2361c87a29a59a64bd0b17d3a5d95d6900113d4905fb9aac4d6dd"
+      },
+      "reproduction": {
+        "chi2": 36.76488627238601,
+        "saved_chi2": 36.76488627238601,
+        "logposterior": -18.390477693131757,
+        "saved_logposterior": -18.39047769313225,
+        "damping_prior_identical": true,
+        "passed": true
+      },
+      "qap_fixed_at_one": true,
+      "bestfit": {
+        "qiso": 1.0110623700435863,
+        "b1": 1.9490149366684415,
+        "sigmas": 2.0245587424350484,
+        "sigmapar": 8.915156524268664,
+        "sigmaper": 5.332474902683495
+      },
+      "chi2": 36.904741645406645,
+      "free_chi2": 36.76488627238601,
+      "logposterior": -18.461374918903143,
+      "free_logposterior": -18.39047769313225,
+      "optimum_not_above_free": true,
+      "free_qiso_bounds": [
+        0.921007288128008,
+        1.0926815691674436
+      ],
+      "optimizer": {
+        "maximization": {
+          "is_valid": true,
+          "is_above_max_edm": false,
+          "has_reached_call_limit": false,
+          "converged": true
+        },
+        "intervals": {
+          "qiso": {
+            "is_valid": true,
+            "lower_valid": true,
+            "upper_valid": true,
+            "at_lower_limit": false,
+            "at_upper_limit": false,
+            "railed": false,
+            "published": true
+          }
+        }
+      },
+      "seconds": 25.85081171989441
+    }
+  ],
+  "scientific_acceptance": "Not established by these fits"
+}

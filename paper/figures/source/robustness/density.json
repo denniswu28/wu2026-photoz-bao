@@ -16,6 +16,10 @@
       "scatter": 0.10917375723492048,
       "mean_fit_value": 1.000247424489667,
       "mean_fit_half_width": 0.03230563412912618,
+      "mean_fit_bounds": [
+        0.966621953196435,
+        1.0312332214546873
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -47,6 +51,10 @@
       "scatter": 0.07989815361461773,
       "mean_fit_value": 0.9962320446148295,
       "mean_fit_half_width": 0.01736107706663159,
+      "mean_fit_bounds": [
+        0.978755514925856,
+        1.0134776690591192
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -78,6 +86,10 @@
       "scatter": 0.16308119270394708,
       "mean_fit_value": 1.0629510819362369,
       "mean_fit_half_width": 0.09425859808136566,
+      "mean_fit_bounds": [
+        0.9722486471562334,
+        1.1607658433189647
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -109,6 +121,10 @@
       "scatter": 0.16757825842590462,
       "mean_fit_value": 1.0020457530786904,
       "mean_fit_half_width": 0.04200807842973886,
+      "mean_fit_bounds": [
+        0.9607371549586758,
+        1.0447533118181536
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -140,6 +156,10 @@
       "scatter": 0.11788009292355177,
       "mean_fit_value": 0.8800347649791336,
       "mean_fit_half_width": 0.04152777773413363,
+      "mean_fit_bounds": [
+        0.8402659244545517,
+        0.923321479922819
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -171,6 +191,10 @@
       "scatter": 0.07393377608351814,
       "mean_fit_value": 0.9898279664119184,
       "mean_fit_half_width": 0.010734347540361455,
+      "mean_fit_bounds": [
+        0.9789511260773779,
+        1.0004198211581008
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -202,6 +226,10 @@
       "scatter": 0.16022231768787804,
       "mean_fit_value": 0.8952080135077597,
       "mean_fit_half_width": 0.12690728404931573,
+      "mean_fit_bounds": [
+        0.8,
+        1.0538145680986315
+      ],
       "mean_fit_usable": false,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -233,6 +261,10 @@
       "scatter": 0.12618299052080048,
       "mean_fit_value": 0.978022635013535,
       "mean_fit_half_width": 0.02849451480439935,
+      "mean_fit_bounds": [
+        0.9497165189007211,
+        1.0067055485095198
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 1.7625e-05,
       "matched_nbar_h3_mpc3": 4.4590391916703e-05,
@@ -264,6 +296,10 @@
       "scatter": 0.07796252904851238,
       "mean_fit_value": 0.9891773647592921,
       "mean_fit_half_width": 0.02074736918380321,
+      "mean_fit_bounds": [
+        0.9698178370662353,
+        1.0113125754338417
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -295,6 +331,10 @@
       "scatter": 0.026250959006916843,
       "mean_fit_value": 0.9941516821006173,
       "mean_fit_half_width": 0.004997397005333193,
+      "mean_fit_bounds": [
+        0.9891157879461875,
+        0.9991105819568539
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -326,6 +366,10 @@
       "scatter": 0.1498938201657932,
       "mean_fit_value": 0.9700495346710132,
       "mean_fit_half_width": 0.05179901249601354,
+      "mean_fit_bounds": [
+        0.9220305886517056,
+        1.0256286136437327
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -357,6 +401,10 @@
       "scatter": 0.06113435646654275,
       "mean_fit_value": 0.9962559443203483,
       "mean_fit_half_width": 0.013277456828602985,
+      "mean_fit_bounds": [
+        0.9831053699628264,
+        1.0096602836200324
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -388,6 +436,10 @@
       "scatter": 0.07518584056804219,
       "mean_fit_value": 0.9865604615436048,
       "mean_fit_half_width": 0.014655115557941356,
+      "mean_fit_bounds": [
+        0.9722055345753148,
+        1.0015157656911975
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -419,6 +471,10 @@
       "scatter": 0.016826230828536428,
       "mean_fit_value": 0.995667637597383,
       "mean_fit_half_width": 0.0032732519770486412,
+      "mean_fit_bounds": [
+        0.9923894369010153,
+        0.9989359408551126
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -450,6 +506,10 @@
       "scatter": 0.13849425097280768,
       "mean_fit_value": 0.9832937342456192,
       "mean_fit_half_width": 0.03527976460050297,
+      "mean_fit_bounds": [
+        0.9490434222799293,
+        1.0196029514809353
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -481,6 +541,10 @@
       "scatter": 0.05187197261293291,
       "mean_fit_value": 0.9981083458733421,
       "mean_fit_half_width": 0.009436234664605192,
+      "mean_fit_bounds": [
+        0.9887247709155984,
+        1.0075972402448088
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.05e-05,
       "matched_nbar_h3_mpc3": 0.0005712074869064453,
@@ -512,6 +576,10 @@
       "scatter": 0.12074906574793615,
       "mean_fit_value": 0.9745115419371955,
       "mean_fit_half_width": 0.02318403668118635,
+      "mean_fit_bounds": [
+        0.9536877180483884,
+        1.000055791410761
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -543,6 +611,10 @@
       "scatter": 0.09088467852832845,
       "mean_fit_value": 1.000685548072589,
       "mean_fit_half_width": 0.014294859240066848,
+      "mean_fit_bounds": [
+        0.9866292074721189,
+        1.0152189259522526
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -574,6 +646,10 @@
       "scatter": 0.1704251906763368,
       "mean_fit_value": 1.0717547348739156,
       "mean_fit_half_width": 0.06632575811509123,
+      "mean_fit_bounds": [
+        1.005033811118442,
+        1.1376853273486245
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -605,6 +681,10 @@
       "scatter": 0.15818825110741513,
       "mean_fit_value": 0.9749839592827894,
       "mean_fit_half_width": 0.045423335887458116,
+      "mean_fit_bounds": [
+        0.9300148875362032,
+        1.0208615593111194
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -636,6 +716,10 @@
       "scatter": 0.12214117299322899,
       "mean_fit_value": 0.8388359586556052,
       "mean_fit_half_width": 0.17092257559041524,
+      "mean_fit_bounds": [
+        0.8,
+        1.1418451511808305
+      ],
       "mean_fit_usable": false,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -667,6 +751,10 @@
       "scatter": 0.10467866915410315,
       "mean_fit_value": 0.9778705763001431,
       "mean_fit_half_width": 0.015745947389619652,
+      "mean_fit_bounds": [
+        0.9613314053390919,
+        0.9928233001183312
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -698,6 +786,10 @@
       "scatter": 0.1693892554647156,
       "mean_fit_value": 0.8000000016421089,
       "mean_fit_half_width": 0.2,
+      "mean_fit_bounds": [
+        0.7999996201725036,
+        1.1999996201725036
+      ],
       "mean_fit_usable": false,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -729,6 +821,10 @@
       "scatter": 0.16238309501375542,
       "mean_fit_value": 0.8456691507659173,
       "mean_fit_half_width": 0.048423239079933955,
+      "mean_fit_bounds": [
+        0.8,
+        0.896846478159868
+      ],
       "mean_fit_usable": false,
       "spherex_nbar_h3_mpc3": 7.9e-06,
       "matched_nbar_h3_mpc3": 1.7742329283382625e-05,
@@ -760,6 +856,10 @@
       "scatter": 0.08012576545759333,
       "mean_fit_value": 0.999857208733321,
       "mean_fit_half_width": 0.012883583116074404,
+      "mean_fit_bounds": [
+        0.9873824414887882,
+        1.013149607720937
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -791,6 +891,10 @@
       "scatter": 0.04436003860435416,
       "mean_fit_value": 1.0105019050212591,
       "mean_fit_half_width": 0.007320082571459108,
+      "mean_fit_bounds": [
+        1.003368043782871,
+        1.0180082089257891
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -822,6 +926,10 @@
       "scatter": 0.1587406713547911,
       "mean_fit_value": 0.9934070144263708,
       "mean_fit_half_width": 0.04247629846560497,
+      "mean_fit_bounds": [
+        0.9512477483242665,
+        1.0362003452554764
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -853,6 +961,10 @@
       "scatter": 0.13343664165459806,
       "mean_fit_value": 0.9837690516719804,
       "mean_fit_half_width": 0.02435923412770824,
+      "mean_fit_bounds": [
+        0.9597994410648525,
+        1.008517909320269
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -884,6 +996,10 @@
       "scatter": 0.09929495983085239,
       "mean_fit_value": 0.9939481117029544,
       "mean_fit_half_width": 0.013725986252748235,
+      "mean_fit_bounds": [
+        0.9806296995529691,
+        1.0080816720584655
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -915,6 +1031,10 @@
       "scatter": 0.025726281487340217,
       "mean_fit_value": 1.0051224056916845,
       "mean_fit_half_width": 0.0054668389297544695,
+      "mean_fit_bounds": [
+        0.9997750602617178,
+        1.0107087381212267
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -946,6 +1066,10 @@
       "scatter": 0.1473138458481219,
       "mean_fit_value": 0.938496568655157,
       "mean_fit_half_width": 0.04653699473634065,
+      "mean_fit_bounds": [
+        0.8922697738441501,
+        0.9853437633168314
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,
@@ -977,6 +1101,10 @@
       "scatter": 0.0889362402601608,
       "mean_fit_value": 0.9930062935706401,
       "mean_fit_half_width": 0.01807992642900491,
+      "mean_fit_bounds": [
+        0.9752208172335703,
+        1.0113806700915802
+      ],
       "mean_fit_usable": true,
       "spherex_nbar_h3_mpc3": 3.16e-05,
       "matched_nbar_h3_mpc3": 9.770696708793507e-05,

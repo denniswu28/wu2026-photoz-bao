@@ -1,0 +1,131 @@
+{
+ "definition": "offset = best fit - 1; in units of the half of the profile-likelihood interval between the best fit and the true value",
+ "run": "unified-fit-v3--primary",
+ "reference": {
+  "condition": "sigma_0.003",
+  "reconstruction_state": "postreconstruction"
+ },
+ "largest_offset_in_interval_sides": 1.840210486621004,
+ "rows": [
+  {
+   "bin": "BGS1",
+   "parameter": "qiso",
+   "value": 1.0140753301461847,
+   "minos_bounds": [
+    0.9956070053560483,
+    1.0338522992373793
+   ],
+   "usable": true,
+   "offset": 0.014075330146184672,
+   "offset_in_interval_sides": 0.762133561442566
+  },
+  {
+   "bin": "BGS1",
+   "parameter": "qap",
+   "value": 0.8913055387655313,
+   "minos_bounds": [
+    0.8351934908130852,
+    0.950371858637479
+   ],
+   "usable": true,
+   "offset": -0.10869446123446869,
+   "offset_in_interval_sides": 1.840210486621004
+  },
+  {
+   "bin": "BGS2",
+   "parameter": "qiso",
+   "value": 0.9954679428315677,
+   "minos_bounds": [
+    0.9906649811294509,
+    1.0003626636559093
+   ],
+   "usable": true,
+   "offset": -0.004532057168432302,
+   "offset_in_interval_sides": 0.9259071826720385
+  },
+  {
+   "bin": "BGS2",
+   "parameter": "qap",
+   "value": 0.987438462788171,
+   "minos_bounds": [
+    0.9700170889734564,
+    1.0054142818497054
+   ],
+   "usable": true,
+   "offset": -0.012561537211828955,
+   "offset_in_interval_sides": 0.6988019388061618
+  },
+  {
+   "bin": "LRG1",
+   "parameter": "qiso",
+   "value": 0.996680760649507,
+   "minos_bounds": [
+    0.9929138434519692,
+    1.0004287465418837
+   ],
+   "usable": true,
+   "offset": -0.003319239350493053,
+   "offset_in_interval_sides": 0.8856061484234005
+  },
+  {
+   "bin": "LRG1",
+   "parameter": "qap",
+   "value": 1.00130542646759,
+   "minos_bounds": [
+    0.9892726493200312,
+    1.0134853256913812
+   ],
+   "usable": true,
+   "offset": 0.0013054264675900207,
+   "offset_in_interval_sides": 0.10848920839981362
+  },
+  {
+   "bin": "LRG2",
+   "parameter": "qiso",
+   "value": 0.9865604615436048,
+   "minos_bounds": [
+    0.9722055345753148,
+    1.0015157656911975
+   ],
+   "usable": true,
+   "offset": -0.013439538456395228,
+   "offset_in_interval_sides": 0.8986469498554815
+  },
+  {
+   "bin": "LRG2",
+   "parameter": "qap",
+   "value": 0.9832937342456192,
+   "minos_bounds": [
+    0.9490434222799293,
+    1.0196029514809353
+   ],
+   "usable": true,
+   "offset": -0.016706265754380833,
+   "offset_in_interval_sides": 0.4601108761477653
+  },
+  {
+   "bin": "LRG3",
+   "parameter": "qiso",
+   "value": 0.9939481117029544,
+   "minos_bounds": [
+    0.9806296995529691,
+    1.0080816720584655
+   ],
+   "usable": true,
+   "offset": -0.006051888297045616,
+   "offset_in_interval_sides": 0.4281927656456198
+  },
+  {
+   "bin": "LRG3",
+   "parameter": "qap",
+   "value": 0.938496568655157,
+   "minos_bounds": [
+    0.8922697738441501,
+    0.9853437633168314
+   ],
+   "usable": true,
+   "offset": -0.06150343134484304,
+   "offset_in_interval_sides": 1.3128519602724227
+  }
+ ]
+}

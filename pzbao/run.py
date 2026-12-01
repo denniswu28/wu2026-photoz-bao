@@ -31,6 +31,7 @@ from .config import (
     CORE_INFERENCE,
     CORE_SCAN_INFERENCE,
     TRANSFER_INFERENCE,
+    UNIFIED_ONE_SURVEY,
     UNIFIED_PRIOR,
     UNIFIED_PRIOR_INFERENCE,
     DEFAULT_ANALYSIS_CONFIG_PATH,
@@ -490,10 +491,11 @@ def stage_units(stage, config, workload, *, inference_definition=None):
             )
         elif inference_definition in UNIFIED_PRIOR_INFERENCE:
             # The unified prior refit fits every route of its source and its two checks the
-            # primary's comparison routes (revision 2.20).
+            # primary's comparison routes (revision 2.20); the one-survey refit keeps every
+            # route (revision 2.23).
             if stage not in {"fit", "sample"}:
                 raise ValueError("the unified prior refit reuses measured vectors and covariances")
-            if inference_definition != UNIFIED_PRIOR:
+            if inference_definition not in (UNIFIED_PRIOR, UNIFIED_ONE_SURVEY):
                 routes = comparison_routes(routes, config)
         elif inference_definition in CORE_INFERENCE:
             if stage not in {"fit", "sample"}:
