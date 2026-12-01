@@ -379,8 +379,10 @@ def read_profiles(path, *, identity=None):
 
 
 # Joint photo-z-tier constraint: a combination of the tier posteriors, not a joint likelihood
-# (specification revision 2.14). Every function below is pure arithmetic on saved
-# posterior summaries and per-realization estimates; nothing here reads products or runs a fit.
+# (specification revision 2.14, amended by the combined-constraint revision of
+# 2026-11-30, which leaves prior-limited tiers out, so a bin may keep a single tier). Every
+# function below is pure arithmetic on saved posterior summaries and per-realization estimates;
+# nothing here reads products or runs a fit.
 
 #: The dilation coordinates every tier posterior reports, in the stacked tier-major order.
 JOINT_PARAMETERS = ("qiso", "qap")
@@ -456,8 +458,9 @@ def estimate_correlation(estimates: Any) -> np.ndarray:
 
 def _validated_tiers(labels, means, covariances, parameters):
     labels = [str(label) for label in labels]
-    if len(labels) < 2 or len(set(labels)) != len(labels):
-        raise ValueError("a joint constraint needs at least two distinct tiers")
+    # One tier is a valid combination: its own posterior, with unit weight.
+    if not labels or len(set(labels)) != len(labels):
+        raise ValueError("a joint constraint needs at least one tier and distinct tiers")
     if EXCLUDED_JOINT_TIER in labels:
         raise ValueError("the native tier is the reference and never enters the joint constraint")
     count = len(parameters)

@@ -41,6 +41,38 @@ def _widths(result):
     return dict(zip(dilations, sigma.tolist())), float(result["fom"])
 
 
+def joint_row(result):
+    """The saved combined-forecast record of one bin and state (forecast_classes)."""
+    models = result["results"]
+    return dict(
+        route=result["route"],
+        classes=result["classes"],
+        best_class=result["best_class"],
+        single={
+            condition: dict(covariance=item["covariance"], fom=item["fom"])
+            for condition, item in result["single"].items()
+        },
+        models={
+            name: dict(
+                covariance=item["covariance"],
+                fom=item["fom"],
+                condition_number=item["condition_number"],
+            )
+            for name, item in models.items()
+        },
+        joint_at_least_best=result["joint_at_least_best"],
+        joint_at_most_independent=result["joint_at_most_independent"],
+        damping=result["damping"],
+        cross_signal_moments=result["cross_signal_moments"],
+        n_realizations_normalization=result["n_realizations_normalization"],
+        prediction=dict(
+            kind="multi_class_forecast",
+            sigma_qiso=float(np.sqrt(models["joint"]["covariance"][0][0])),
+            classes=result["classes"],
+        ),
+    )
+
+
 def prediction(row, matched_widths, veff_fraction, bounded):
     """The SPHEREx prediction for one route: the matched pipeline where it reaches the volume."""
     if veff_fraction is not None and veff_fraction >= PIPELINE_VEFF_FRACTION and matched_widths:
@@ -200,6 +232,30 @@ def main():
         )
         rows.append(row)
         print("forecast", *selected.values(), row["target_area"]["sigma"], flush=True)
+    joint_rows = None
+    if not args.prior_centre_prereconstruction:
+        # The combined forecast of SPHEREx samples 1-3 as disjoint classes in one volume
+        # (combined-constraint revision, 2026-11-30); the comparison evaluation point has none.
+        joint_rows = []
+        by_route = {
+            (r["measurement_bin"], r["condition"], r["reconstruction_state"]): r
+            for r in readers.routes_for_run(run)
+        }
+        names = sorted({key[0] for key in by_route}, key=readers.BINS.index)
+        for name in names:
+            for state in readers.STATES:
+                routes = [
+                    {key: by_route[(name, tier, state)][key] for key in readers._ROUTE_KEYS}
+                    for tier in forecast.SPHEREX_SAMPLE_TIERS
+                ]
+                joint_rows.append(
+                    joint_row(
+                        forecast.forecast_classes(
+                            run, routes, target_fsky=target_fsky, n_realizations=1
+                        )
+                    )
+                )
+                print("combined forecast", name, state, joint_rows[-1]["prediction"], flush=True)
     if args.matched_record is not None:
         earlier = {
             (row["measurement_bin"], row["condition"], row["reconstruction_state"]): row[
@@ -235,6 +291,16 @@ def main():
             row["prediction"] = prediction(row, widths[key], *fractions.get(key, (None, None)))
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     record = dict(
+        joint_rows=joint_rows,
+        joint_definition=(
+            None
+            if joint_rows is None
+            else "multi-class Gaussian Fisher forecast of the tiers standing for SPHEREx samples "
+            "1-3 as disjoint classes in one volume at their target densities over the configured "
+            "sky fraction, one survey: shared dilations, per-class bias, damping and broadband "
+            "with their priors, cross-class signal covariance at the pair damping (joint); no "
+            "cross covariance (independent) and fully correlated signal (correlated) bracket it"
+        ),
         started_utc=started,
         finished_utc=datetime.now(timezone.utc).isoformat(),
         slurm_job_id=os.environ.get("SLURM_JOB_ID"),

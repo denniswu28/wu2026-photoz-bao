@@ -1,6 +1,7 @@
 """Evidence-boundary checks for the proposed-paper display adapter."""
 
 from copy import deepcopy
+from pathlib import Path
 import json
 from types import SimpleNamespace
 
@@ -9,7 +10,7 @@ import pytest
 
 from pzbao.figures import data as refresh
 from pzbao.diagnostics import fitting as notebook_rendering
-from tests.notebook_helpers import notebook_namespace
+from tests.notebook_helpers import assert_saved_rows_match, notebook_namespace
 
 
 @pytest.mark.parametrize("delta", [-4.0, 0.0, 9.0])
@@ -328,26 +329,52 @@ def test_detection_uses_registered_profile_identity_and_measurements(measurement
 
 
 @pytest.mark.parametrize("lrg1_delta", [-4.0, 826.0])
-def test_detection_draws_signed_lrg1_values_in_a_square_panel(lrg1_delta):
+def test_detection_draws_signed_lrg1_values_in_a_square_panel(lrg1_delta, tmp_path):
+    from pzbao.figures.render_alpha_profile import CONDITIONS
+
     namespace = notebook_namespace(
         "baseline", cells={"setup", "baseline-inputs", "baseline-style", "detection"}
     )
-    mean_fits, fits = {}, {}
-    for lower, upper, mean, delta in ((0.4, 0.6, 0.99, lrg1_delta), (0.6, 0.8, 1.03, 81.0)):
+    mean_fits = {}
+    for lower, upper, delta in ((0.4, 0.6, lrg1_delta), (0.6, 0.8, 81.0)):
         for condition in namespace["SIGMA_LABEL_TO_VALUE"]:
             key = ("LRG", lower, upper, condition, 15, "postrecon")
             mean_fits[key] = dict(chi2=10.0, detection=dict(chi2_smooth=10.0 + delta))
-            fits[key] = dict(qiso_mean=mean, qiso_std=0.02)
+    # The profiles are the saved alpha_iso record of the paper directory, of the LRG1 fits only.
+    alpha = np.linspace(0.8, 1.2, 9)
+    profile = ((alpha - 0.99) / 0.02) ** 2
+    record = dict(
+        producer_commit="a" * 40,
+        producer_diff="",
+        checks_passed=True,
+        rows=[
+            dict(
+                measurement_bin="LRG1",
+                condition=condition,
+                reconstruction_state="postreconstruction",
+                delta_chi2_detection=lrg1_delta,
+                points=dict(
+                    qiso=alpha.tolist(),
+                    delta_chi2=(profile - 1.0).tolist(),
+                    minus2_delta_logposterior=profile.tolist(),
+                ),
+            )
+            for condition in CONDITIONS
+        ],
+    )
+    source = tmp_path / "figures/source/baseline"
+    source.mkdir(parents=True)
+    (source / "alpha-profile.json").write_text(json.dumps(record))
+    namespace["PAPER_DIR"] = tmp_path
     fig, ax = namespace["plt"].subplots()
-    rows = namespace["draw_detection"](ax, mean_fits, fits)
+    rows = namespace["draw_detection"](ax, mean_fits)
     assert rows is namespace["supporting_tables"]["detection"]
     assert len(rows) == 5
     assert all(row["measurement_bin"] == "LRG1" for row in rows)
     assert all(row["delta_chi2"] == lrg1_delta for row in rows)
     assert all(row["sqrt_delta_chi2_proxy"] == np.sqrt(max(lrg1_delta, 0)) for row in rows)
-    np.testing.assert_allclose(
-        ax.lines[0].get_ydata(), ((ax.lines[0].get_xdata() - 0.99) / 0.02) ** 2
-    )
+    np.testing.assert_allclose(ax.lines[0].get_xdata(), alpha)
+    np.testing.assert_allclose(ax.lines[0].get_ydata(), profile)
     np.testing.assert_allclose(ax.lines[1].get_ydata(), lrg1_delta)
     assert not ax.texts
     assert ax.get_ylim()[1] > lrg1_delta
@@ -494,7 +521,7 @@ def test_literature_forest_uses_lrg1_usable_widths_with_better_to_the_right():
     assert row["measurement_bin"] == "LRG1"
     assert row["postrecon"]["usable_intervals"] == 23
     assert row["postrecon"]["median_minos_half_width"] == np.median(widths)
-    # The unsmeared control is not a survey row; the joint row combines the four tiers' widths.
+    # The unsmeared control is not a survey row; here the joint row combines all four tiers.
     conditions = [r["condition"] for r in table["current"]]
     assert "desi_baseline" not in conditions and conditions[-1] == "joint"
     joint = table["current"][-1]
@@ -512,6 +539,10 @@ def test_literature_forest_uses_lrg1_usable_widths_with_better_to_the_right():
     )
     np.testing.assert_allclose(sum(joint["postrecon"]["weights"]), 1.0)
     assert joint["postrecon"]["removed_tiers"] == []
+    # Every class enters here, so the combined count is the smallest of the four.
+    assert joint["postrecon"]["usable_intervals"] == min(
+        r["postrecon"]["usable_intervals"] for r in table["current"][:-1]
+    )
     # Every redshift range has a joint row, in redshift order; bins without per-realization
     # profiles are placeholders, and nothing is labelled by tracer name.
     by_bin = table["joint_by_bin"]
@@ -535,7 +566,17 @@ def test_literature_forest_uses_lrg1_usable_widths_with_better_to_the_right():
     assert left > right
 
 
-def test_literature_forest_half_fills_combinations_that_mix_pipeline_and_forecast(tmp_path):
+def test_combined_usable_intervals_count_only_the_classes_that_enter():
+    # BGS2 before reconstruction: the two least precise classes carry no weight.
+    assert refresh.combined_usable_intervals([25, 24, 21, 8], [0.86, 0.14, 0.0, 0.0]) == 24
+    assert refresh.combined_usable_intervals([25, 24, 21, 8], [0.25] * 4) == 8
+    with pytest.raises(ValueError, match="no class"):
+        refresh.combined_usable_intervals([25, 24], [0.0, 0.0])
+    with pytest.raises(ValueError, match="one usable-interval count"):
+        refresh.combined_usable_intervals([25], [0.5, 0.5])
+
+
+def test_literature_forest_takes_combined_rows_from_the_multi_class_forecast(tmp_path):
     namespace = notebook_namespace(
         "baseline",
         cells={
@@ -565,8 +606,16 @@ def test_literature_forest_half_fills_combinations_that_mix_pipeline_and_forecas
         for tier in refresh.JOINT_TIERS
         for state in refresh.STATES
     ]
+    combined = [
+        dict(
+            route=dict(measurement_bin=name, reconstruction_state=state),
+            prediction=dict(kind="multi_class_forecast", sigma_qiso=0.015),
+        )
+        for name in ("LRG1", "LRG2")
+        for state in refresh.STATES
+    ]
     path = tmp_path / "spherex-prediction.json"
-    path.write_text(json.dumps(dict(rows=rows)))
+    path.write_text(json.dumps(dict(rows=rows, joint_rows=combined)))
     namespace["spherex_forecast_choice"] = str(path)
     namespace["literature_comparison"](realization_profiles(namespace), synthetic_joint_rows())
     ax = namespace["figures"]["fig_literature_comparison"].axes[0]
@@ -575,22 +624,25 @@ def test_literature_forest_half_fills_combinations_that_mix_pipeline_and_forecas
         line for line in ax.lines if line.get_marker() == "D" and line.get_markersize() == 4
     ]
     # One diamond per row, the prediction after reconstruction; none before reconstruction.
-    # LRG1: four tiers and the joint row, all forecast (open).
-    # LRG2: only its joint row is drawn, mixing two matched tiers with two forecast tiers.
-    half = [line for line in diamonds if line.get_fillstyle() == "left"]
+    # LRG1: four tiers and the joint row; LRG2: only its joint row. A combined forecast is a
+    # Fisher forecast and is drawn open, as the class forecasts are.
     open_ = [line for line in diamonds if line.get_markerfacecolor() == "white"]
-    assert len(half) == 1 and len(open_) == 5 and len(diamonds) == 6
+    assert len(open_) == 6 and len(diamonds) == 6
     labels = [text.get_text() for text in ax.get_legend().get_texts()]
-    assert labels[2:] == [
-        r"SPHEREx, matched $V_{\rm eff}$ and forecast",
-        "SPHEREx, forecast (post)",
-    ]
-    joint = next(
-        r
-        for r in namespace["supporting_tables"]["literature-comparison"]["joint_by_bin"]
-        if r["measurement_bin"] == "LRG2"
-    )
-    assert joint["postrecon"]["spherex_prediction"]["kind"] == "mixed"
+    assert labels[2:] == ["SPHEREx, forecast (post)"]
+    table = namespace["supporting_tables"]["literature-comparison"]
+    for name in ("LRG1", "LRG2"):
+        joint = next(r for r in table["joint_by_bin"] if r["measurement_bin"] == name)
+        for state in ("prerecon", "postrecon"):
+            assert joint[state]["spherex_prediction"] == dict(
+                sigma=0.015, kind="multi_class_forecast"
+            )
+    # A record without combined forecasts leaves the combined rows without a prediction.
+    path.write_text(json.dumps(dict(rows=rows)))
+    namespace["literature_comparison"](realization_profiles(namespace), synthetic_joint_rows())
+    table = namespace["supporting_tables"]["literature-comparison"]
+    joint = next(r for r in table["joint_by_bin"] if r["measurement_bin"] == "LRG2")
+    assert joint["postrecon"]["spherex_prediction"] is None
     namespace["plt"].close("all")
 
 
@@ -736,12 +788,17 @@ def test_joint_constraint_rows_combine_degraded_tiers_and_exclude_failed_optimiz
                     )
                     for mock in range(25)
                 }
-    rows = refresh.joint_constraint_rows(draws, profiles, style, seed=3, resamples=20)
+    none = {name: () for name in refresh.BINS}
+    rows = refresh.joint_constraint_rows(
+        draws, profiles, style, seed=3, resamples=20, excluded=none
+    )
     assert len(rows) == len(refresh.BINS) * len(refresh.STATES)
     assert all(row["status"] == "available" for row in rows)
     # Without per-realization profiles for one tier the bin's joint constraint is unavailable.
     partial = {k: v for k, v in profiles.items() if not (k[0] == "LRG" and k[3] == "sigma_0.03")}
-    rows_partial = refresh.joint_constraint_rows(draws, partial, style, seed=3, resamples=20)
+    rows_partial = refresh.joint_constraint_rows(
+        draws, partial, style, seed=3, resamples=20, excluded=none
+    )
     assert {r["route"]["measurement_bin"] for r in rows_partial if r["status"] != "available"} == {
         "LRG1",
         "LRG2",
@@ -779,6 +836,122 @@ def test_joint_constraint_rows_combine_degraded_tiers_and_exclude_failed_optimiz
             "best_tier_scatter",
             "improves",
         }
+
+
+def _flag_records(flags):
+    """Posterior records carrying only the fields prior_limited_tiers reads."""
+    return [
+        dict(
+            route=dict(measurement_bin=name, condition=tier, reconstruction_state=state),
+            profile_flagged=(name, tier, state) in flags,
+            prior_contact=dict(qiso=False, qap=(name, tier, state) in flags),
+        )
+        for name in refresh.BINS
+        for tier in refresh.TIERS
+        for state in refresh.STATES
+    ]
+
+
+def test_prior_limited_tiers_take_the_union_of_both_states_and_ignore_the_reference():
+    flags = {
+        ("BGS1", "sigma_0.03", "prereconstruction"),
+        ("LRG2", "sigma_0.001", "postreconstruction"),
+        ("LRG2", "native", "postreconstruction"),
+    }
+    excluded = refresh.prior_limited_tiers(_flag_records(flags))
+    assert excluded == {
+        "BGS1": ("sigma_0.03",),
+        "BGS2": (),
+        "LRG1": (),
+        "LRG2": ("sigma_0.001",),
+        "LRG3": (),
+    }
+
+
+def test_prior_limited_tiers_refuse_a_tier_flagged_away_from_the_prior_bounds():
+    records = _flag_records({("LRG1", "sigma_0.01", "postreconstruction")})
+    for record in records:
+        if record["profile_flagged"]:
+            record["prior_contact"] = dict(qiso=False, qap=False)  # e.g. an invalid interval
+    with pytest.raises(ValueError, match="away from the prior bounds"):
+        refresh.prior_limited_tiers(records)
+
+
+def test_excluded_tiers_leave_every_state_and_a_single_tier_keeps_its_posterior():
+    from pzbao.figures import style
+
+    rng = np.random.default_rng(5)
+    draws, profiles = {}, {}
+    for name in refresh.BINS:
+        for state in refresh.STATES:
+            for tier in refresh.JOINT_TIERS:
+                key = refresh.historical_key(
+                    dict(measurement_bin=name, condition=tier, reconstruction_state=state), style
+                )
+                draws[key] = 1.0 + rng.standard_normal((500, 2)) * [0.01, 0.03]
+                values = 1.0 + rng.standard_normal((25, 2)) * [0.05, 0.15]
+                profiles[key] = {
+                    mock: dict(valid=True, qiso_bf=float(v[0]), qap_bf=float(v[1]))
+                    for mock, v in enumerate(values)
+                }
+    excluded = {name: () for name in refresh.BINS}
+    excluded["LRG2"] = ("sigma_0.001", "sigma_0.03")
+    excluded["LRG3"] = ("sigma_0.001", "sigma_0.01", "sigma_0.03")
+    rows = refresh.joint_constraint_rows(
+        draws, profiles, style, seed=3, resamples=10, excluded=excluded
+    )
+    for row in rows:
+        name = row["route"]["measurement_bin"]
+        assert row["tiers"] == [t for t in refresh.JOINT_TIERS if t not in excluded[name]]
+        assert row["excluded_tiers"] == list(excluded[name])
+        assert row["exclusion_rule"] == refresh.JOINT_EXCLUSION_RULE
+    for row in (r for r in rows if r["route"]["measurement_bin"] == "LRG3"):
+        key = refresh.historical_key(dict(row["route"], condition="sigma_0.003"), style)
+        np.testing.assert_allclose(row["mean"], draws[key].mean(axis=0))
+        np.testing.assert_allclose(
+            row["covariance"], np.cov(draws[key], rowvar=False, ddof=1), rtol=1e-12
+        )
+        assert row["weights"] == {"qiso": [1.0], "qap": [1.0]}
+    with pytest.raises(ValueError, match="must name every bin"):
+        refresh.joint_constraint_rows(
+            draws, profiles, style, seed=3, resamples=10, excluded={"BGS1": ()}
+        )
+
+
+def test_saved_row_comparison_ignores_only_last_digit_float_noise():
+    saved = [dict(tiers=["sigma_0.003"], count=25, flag=False, covariance=[[4.2e-4, -1.0e-5]])]
+    noisy = deepcopy(saved)
+    noisy[0]["covariance"][0][0] = np.nextafter(4.2e-4, 1.0)
+    assert_saved_rows_match(noisy, saved)
+    for key, value in [
+        ("tiers", ["sigma_0.01"]),
+        ("count", 24),
+        ("count", 25.0),
+        ("flag", True),
+        ("covariance", [[4.2e-4 * (1 + 1e-6), -1.0e-5]]),
+        ("covariance", [[4.2e-4]]),
+    ]:
+        changed = deepcopy(saved)
+        changed[0][key] = value
+        with pytest.raises(AssertionError):
+            assert_saved_rows_match(changed, saved)
+    with pytest.raises(AssertionError):
+        assert_saved_rows_match([dict(saved[0], extra=1)], saved)
+
+
+def test_saved_rows_reform_the_published_joint_records():
+    """The saved posterior records and profiles reproduce the committed joint rows."""
+    source = Path(refresh.__file__).resolve().parents[2] / "paper/figures/source/baseline"
+    records = json.loads((source / "posterior-records.json").read_text())
+    diagnostics = json.loads((source / "profile-diagnostics.json").read_text())
+    saved = json.loads((source / "joint-constraint.json").read_text())
+    excluded = {row["route"]["measurement_bin"]: tuple(row["excluded_tiers"]) for row in saved}
+    # The committed rows follow the published exclusion rule.
+    assert excluded == refresh.prior_limited_tiers(records)
+    rows = refresh.joint_rows_from_saved(
+        records, diagnostics, seed=refresh.joint_bootstrap_seed(), excluded=excluded
+    )
+    assert_saved_rows_match(json.loads(json.dumps(rows)), saved)
 
 
 def test_effective_redshift_rows_cover_every_bin_and_tier_from_the_preparations():

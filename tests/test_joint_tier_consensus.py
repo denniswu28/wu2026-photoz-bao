@@ -159,3 +159,20 @@ def test_joint_variance_never_exceeds_the_best_tier_even_when_blocks_disagree():
     for index in range(2):
         assert record["standard_deviations_ddof1"][index] <= widths[:, index].min() * (1 + 1e-9)
     np.linalg.cholesky(np.array(record["covariance"]))
+
+
+def test_a_single_tier_combination_is_that_tier_posterior():
+    """A bin whose other tiers are prior-limited keeps one tier: the combination is its posterior."""
+    means = np.array([[1.002, 0.995]])
+    covariances = np.array([_posterior(0.012, 0.04, rho=0.5)])
+    record = fitting.combine_tier_posteriors(["sigma_0.003"], means, covariances, np.eye(2))
+    np.testing.assert_allclose(record["mean"], means[0])
+    np.testing.assert_allclose(record["covariance"], covariances[0], rtol=1e-12)
+    np.testing.assert_allclose(
+        record["two_dimensional_fom"], 1 / np.sqrt(np.linalg.det(covariances[0])), rtol=1e-12
+    )
+    for parameter in fitting.JOINT_PARAMETERS:
+        assert record["weights"][parameter] == [1.0]
+        assert record["removed_tiers"][parameter] == []
+    with pytest.raises(ValueError, match="at least one tier"):
+        fitting.combine_tier_posteriors([], np.zeros((0, 2)), np.zeros((0, 2, 2)), np.eye(0))

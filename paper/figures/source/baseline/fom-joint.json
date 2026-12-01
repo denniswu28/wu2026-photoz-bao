@@ -2,36 +2,36 @@
   {
     "measurement_bin": "BGS1",
     "condition": "joint",
-    "pre": 669.6353252471908,
-    "post": 948.3937797764827,
-    "gain_percent": 41.62839743055524
+    "pre": 478.9965550663293,
+    "post": 791.4819841135625,
+    "gain_percent": 65.2375107382477
   },
   {
     "measurement_bin": "BGS2",
     "condition": "joint",
-    "pre": 5853.773200178431,
-    "post": 21710.501132251822,
-    "gain_percent": 270.8804627345326
+    "pre": 5436.335197471717,
+    "post": 21588.113761208486,
+    "gain_percent": 297.1078488914461
   },
   {
     "measurement_bin": "LRG1",
     "condition": "joint",
-    "pre": 15858.548975407613,
-    "post": 22856.03034182089,
-    "gain_percent": 44.12434818131536
+    "pre": 13543.682478569417,
+    "post": 21516.245612042458,
+    "gain_percent": 58.86554964713822
   },
   {
     "measurement_bin": "LRG2",
     "condition": "joint",
-    "pre": 2562.06138111073,
-    "post": 4656.704325236121,
-    "gain_percent": 81.75615773956596
+    "pre": 1994.85806724216,
+    "post": 2853.8688017370723,
+    "gain_percent": 43.06124573977701
   },
   {
     "measurement_bin": "LRG3",
     "condition": "joint",
-    "pre": 3057.396979570601,
-    "post": 3845.102037522648,
-    "gain_percent": 25.76391169401484
+    "pre": 1589.7071902240339,
+    "post": 1399.3268591113751,
+    "gain_percent": -11.975811160911265
   }
 ]

@@ -20,6 +20,10 @@ MATCHED_DENSITY_NAME = "veff_matched_lrg23_exact_counts"
 MATCHED_DENSITY_CONDITIONS = ("sigma_0.001", "sigma_0.003")
 PCS2_NUISANCE_AXES = ("bl0_0", "bl0_2", "al2_0", "al2_1", "bl2_0", "bl2_2")
 POWER3_NUISANCE_AXES = tuple(f"alobs_{index}" for index in range(8))
+#: Covariance of the mean data vector: the route covariance over the realization count, or the
+#: covariance of one survey of the reference area (revision 2.23).
+MEAN_OVER_REALIZATIONS = "route_covariance_over_realization_count"
+MEAN_ONE_SURVEY = "route_covariance_times_footprint_over_reference_area"
 _RASCALC_ARGUMENTS = [
     "mode",
     "nthread",
@@ -1398,11 +1402,18 @@ def _validate_config(payload: Mapping[str, Any]) -> None:
         "primary_source route_key prohibit_cross_route_transfer realization_scaling mean_vector_scaling "
         "prohibit_study_mock_covariance permit_study_mock_matrix_for_scalar_calibration shot_noise_rescaling rascalc",
     )
+    # The mean data vector takes the route covariance over the realization count, or, in the
+    # one-survey refit (revision 2.23), times the mock footprint area over the reference area.
+    if covariance["mean_vector_scaling"] not in (MEAN_OVER_REALIZATIONS, MEAN_ONE_SURVEY):
+        raise ValueError(f"unknown mean_vector_scaling: {covariance['mean_vector_scaling']!r}")
+    if covariance["mean_vector_scaling"] == MEAN_ONE_SURVEY and (
+        "veff_matched_density" not in payload["selection"]
+    ):
+        raise ValueError("the one-survey mean covariance needs the configured reference area")
     for key, value in {
         "primary_source": "route_level_rascalc",
         "route_key": ["measurement_bin", "sigma_z_tier", "reconstruction_state"],
         "realization_scaling": "shared_route_covariance",
-        "mean_vector_scaling": "route_covariance_over_realization_count",
         "prohibit_cross_route_transfer": True,
         "prohibit_study_mock_covariance": True,
         "permit_study_mock_matrix_for_scalar_calibration": True,

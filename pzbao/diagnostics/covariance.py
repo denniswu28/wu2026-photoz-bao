@@ -685,27 +685,10 @@ def native_power(theory, point):
     return np.asarray(power.k), mu, weights, capture["pkmu"]
 
 
-def forecast_route(
-    run,
-    route,
-    *,
-    target_fsky,
-    check_numerics=False,
-    index=None,
-    profile=None,
-    n_realizations=None,
-    unreconstructed_prereconstruction=False,
-):
-    """Calculate the retained conditional forecast from a loaded native run and explicit route.
+def _forecast_setup(run, route, *, target_fsky, n_realizations, unreconstructed_prereconstruction):
+    """Everything a route's forecast evaluates: likelihood, window, densities, moments, points.
 
-    This opt-in diagnostic keeps the frozen window, priors and mean normalization. By default the
-    data vector is the mean of the source's realizations (C/25); ``n_realizations=1`` forecasts
-    one survey, as a single-realization precision comparison needs. The prior curvature is the
-    same in both. It writes no products and does not replace the run covariance or measured results.
-
-    The model is evaluated at the damping-prior centres. ``unreconstructed_prereconstruction``
-    instead evaluates a pre-reconstruction route at the unreconstructed transverse and parallel
-    damping (decision of 2026-11-21); priors and post-reconstruction routes are unaffected.
+    Shared by forecast_route and forecast_classes so both evaluate one class identically.
     """
     from pzbao import catalog, covariance, likelihood as native_likelihood, selection
 
@@ -732,8 +715,6 @@ def forecast_route(
         key: run["metadata"][key] for key in ("run_name", "code_commit", "analysis_config_sha256")
     }
     identity.update(route)
-    if profile is None:
-        profile = dict(parameters=[], unavailable_reason="No identified profile supplied.")
     nmock = len(arrays["realization_ids"])
     normalization = nmock if n_realizations is None else int(n_realizations)
     require(
@@ -781,6 +762,76 @@ def forecast_route(
     require(tuple(observable.wmatrix.ellsin) == (0, 2, 4), "Changed window multipoles")
     areas = config["tracers"][route["tracer"]]["footprint"]["area_deg2"]
     factor = area_factor(areas, target_fsky)
+    return dict(
+        validity=validity,
+        theory=theory,
+        observable=observable,
+        likelihood=likelihood,
+        metadata=metadata,
+        identity=identity,
+        normalization=normalization,
+        attained=attained,
+        target=target,
+        volume=volume,
+        target_density=target_density,
+        p0=p0,
+        moments=moments,
+        names=names,
+        current_point=current_point,
+        target_point=target_point,
+        steps=steps,
+        prior=prior,
+        s=s,
+        shells=shells,
+        window=window,
+        areas=areas,
+        factor=factor,
+    )
+
+
+def forecast_route(
+    run,
+    route,
+    *,
+    target_fsky,
+    check_numerics=False,
+    index=None,
+    profile=None,
+    n_realizations=None,
+    unreconstructed_prereconstruction=False,
+):
+    """Calculate the retained conditional forecast from a loaded native run and explicit route.
+
+    This opt-in diagnostic keeps the frozen window, priors and mean normalization. By default the
+    data vector is the mean of the source's realizations (C/25); ``n_realizations=1`` forecasts
+    one survey, as a single-realization precision comparison needs. The prior curvature is the
+    same in both. It writes no products and does not replace the run covariance or measured results.
+
+    The model is evaluated at the damping-prior centres. ``unreconstructed_prereconstruction``
+    instead evaluates a pre-reconstruction route at the unreconstructed transverse and parallel
+    damping (decision of 2026-11-21); priors and post-reconstruction routes are unaffected.
+    """
+    setup = _forecast_setup(
+        run,
+        route,
+        target_fsky=target_fsky,
+        n_realizations=n_realizations,
+        unreconstructed_prereconstruction=unreconstructed_prereconstruction,
+    )
+    if profile is None:
+        profile = dict(parameters=[], unavailable_reason="No identified profile supplied.")
+    validity, theory, observable, likelihood, metadata = (
+        setup[key] for key in ("validity", "theory", "observable", "likelihood", "metadata")
+    )
+    identity, normalization, attained, target, moments = (
+        setup[key] for key in ("identity", "normalization", "attained", "target", "moments")
+    )
+    names, current_point, target_point, steps, prior = (
+        setup[key] for key in ("names", "current_point", "target_point", "steps", "prior")
+    )
+    s, shells, window, areas, factor = (
+        setup[key] for key in ("s", "shells", "window", "areas", "factor")
+    )
     results, debug = {}, {}
     for label, point in (("current", current_point), ("target", target_point)):
         jacobian = derivative_matrix(likelihood, observable, names, point, steps)
@@ -845,3 +896,335 @@ def forecast_route(
         baseline_priors={p.name: p.prior.__getstate__() for p in likelihood.varied_params},
         scientific_acceptance=False,
     )
+
+
+# Combined SPHEREx forecast of disjoint redshift-precision classes in one volume
+# (combined-constraint revision, 2026-11-30). SPHEREx assigns every galaxy to one quality sample;
+# samples 1, 2 and 3 supply the tier targets 0.003, 0.01 and 0.03 (the source mapping recorded
+# with the tier targets in pzbao/config/analysis.yaml), while tier 0.001 is a constructed
+# quarter-density proxy and no SPHEREx sample. The classes share the volume, hence cosmic
+# variance, and no galaxies, hence no shot noise.
+
+#: The tiers that stand for SPHEREx quality samples 1, 2 and 3.
+SPHEREX_SAMPLE_TIERS = ("sigma_0.003", "sigma_0.01", "sigma_0.03")
+#: The dilations every class shares; every other forecast parameter belongs to one class.
+SHARED_DILATIONS = ("qiso", "qap")
+
+
+def cross_signal_moment(volume, density_a, density_b, p0):
+    """The signal moment of two samples in one volume, a4_AB = sum V nA^2 wA^2 nB^2 wB^2 / (N_A N_B).
+
+    With N_X = sum V nX^2 wX^2 and the FKP weights of noise_moments. For one sample it is that
+    sample's a4; for uniform densities it is 1/V.
+    """
+    volume, a, b = (np.asarray(x, float) for x in (volume, density_a, density_b))
+    require(
+        volume.shape == a.shape == b.shape and volume.ndim == 1 and len(volume) > 0,
+        "Radial volume/density axes differ",
+    )
+    require(
+        np.isfinite(volume).all()
+        and np.all(volume > 0)
+        and all(np.isfinite(x).all() and np.all(x >= 0) for x in (a, b))
+        and np.isfinite(p0)
+        and p0 > 0,
+        "Invalid radial density or volume",
+    )
+    wa, wb = 1 / (1 + a * p0), 1 / (1 + b * p0)
+    na, nb = np.sum(volume * a**2 * wa**2), np.sum(volume * b**2 * wb**2)
+    require(na > 0 and nb > 0, "Empty selection")
+    return float(np.sum(volume * a**2 * wa**2 * b**2 * wb**2) / (na * nb))
+
+
+def gaussian_xi_cross_covariance(
+    k,
+    mu,
+    muweights,
+    cross_power,
+    separations,
+    window_a,
+    window_b,
+    moment,
+    multipoles=(0, 2, 4),
+):
+    """Gaussian covariance between the multipoles of two disjoint samples in one volume.
+
+    Only the signal term a4_AB P_AB^2 survives: disjoint samples share no galaxies, so no
+    shot-noise term couples them. The angular and radial integration is that of
+    gaussian_xi_covariance, and each side carries its own window: W_A Sigma_AB W_B^T.
+    """
+    k, mu, muweights, power, s, wa, wb = map(
+        np.asarray, (k, mu, muweights, cross_power, separations, window_a, window_b)
+    )
+    require(
+        power.shape == (len(k), len(mu))
+        and muweights.shape == mu.shape
+        and wa.shape[1] == wb.shape[1] == len(s) * len(multipoles),
+        "Gaussian cross covariance axes differ",
+    )
+    require(
+        all(np.isfinite(x).all() for x in (power, s, wa, wb))
+        and np.isfinite(moment)
+        and moment > 0
+        and np.all(power >= 0),
+        "Invalid Gaussian cross covariance inputs",
+    )
+    require(np.all((mu > 0) & (mu < 1)) and np.all(muweights > 0), "Invalid half-range rule")
+    np.testing.assert_allclose(muweights.sum(), 1.0, atol=1e-12, rtol=0)
+    signal = moment * power**2
+    radial = [spherical_jn(ell, s[:, None] * k[None, :]) for ell in multipoles]
+    angular = [eval_legendre(ell, mu) for ell in multipoles]
+    measure = k**2 * trapezoid_weights(k) / np.pi**2
+    blocks = []
+    for i, ell in enumerate(multipoles):
+        row = []
+        for j, other in enumerate(multipoles):
+            angular_signal = signal @ (muweights * angular[i] * angular[j])
+            scale = (-1.0) ** ((ell + other) // 2) * (2 * ell + 1) * (2 * other + 1)
+            row.append((radial[i] * (measure * angular_signal * scale)) @ radial[j].T)
+        blocks.append(row)
+    return wa @ np.block(blocks) @ wb.T
+
+
+def class_power(setup, point, *, sigmaper, sigmapar, pairwise_sigma):
+    """A class's angular power at ``point`` with its damping and photo-z kernel replaced.
+
+    Replays the model's own calculate, as native_power does, with the transverse and parallel
+    damping and the pairwise photo-z scale substituted, then restores the model.
+    """
+    likelihood, power = setup["likelihood"], setup["theory"].pt
+    likelihood(**point)
+    parameters = dict(power.runtime_info.input_values)
+    names = dict(power.runtime_info.input_names)
+    parameters[names["sigmaper"]], parameters[names["sigmapar"]] = float(sigmaper), float(sigmapar)
+    saved_poles = np.array(power.power, dtype=float, copy=True)
+    original_scale, original_poles = power.photoz_pairwise_sigma_mpc_h, power.to_poles
+    capture = {}
+
+    def record(pkmu):
+        capture["pkmu"] = np.array(pkmu, dtype=float)
+        return original_poles(pkmu)
+
+    power.to_poles, power.photoz_pairwise_sigma_mpc_h = record, float(pairwise_sigma)
+    try:
+        power.calculate(**parameters)
+    finally:
+        power.to_poles, power.photoz_pairwise_sigma_mpc_h = original_poles, original_scale
+        power.power = saved_poles
+    require("pkmu" in capture, "Native angular power was not evaluated")
+    return capture["pkmu"]
+
+
+def pair_power(a, b):
+    """The cross power of two disjoint classes at the paper's damping model.
+
+    A pair's BAO damping is the variance of its relative displacement: the residual displacement
+    is common to the classes and their displacement noise and photo-z errors are independent, so
+    a cross pair takes the mean of the two classes' squared damping scales, component by
+    component, and the photo-z kernel sqrt(K_A K_B), the model kernel at the mean squared pairwise
+    scale. Both templates are evaluated there and their geometric mean taken, which symmetrizes
+    the small difference of effective redshift.
+    """
+    np.testing.assert_array_equal(a["k"], b["k"])
+    np.testing.assert_array_equal(a["mu"], b["mu"])
+    for x in (a, b):  # the replay reproduces the class's own power at its own parameters
+        own = class_power(
+            x["setup"],
+            x["point"],
+            sigmaper=x["point"]["sigmaper"],
+            sigmapar=x["point"]["sigmapar"],
+            pairwise_sigma=x["pairwise_sigma"],
+        )
+        np.testing.assert_allclose(own, x["pkmu"], rtol=1e-12, atol=0)
+    pair = dict(
+        sigmaper=np.sqrt((a["point"]["sigmaper"] ** 2 + b["point"]["sigmaper"] ** 2) / 2),
+        sigmapar=np.sqrt((a["point"]["sigmapar"] ** 2 + b["point"]["sigmapar"] ** 2) / 2),
+        pairwise_sigma=np.sqrt((a["pairwise_sigma"] ** 2 + b["pairwise_sigma"] ** 2) / 2),
+    )
+    pa = class_power(a["setup"], a["point"], **pair)
+    pb = class_power(b["setup"], b["point"], **pair)
+    require(np.all(pa * pb >= 0), "Negative cross power")
+    return np.sqrt(pa * pb)
+
+
+def stacked_class_information(classes, cross):
+    """Fisher information of the classes' stacked multipoles with shared dilations.
+
+    ``classes`` hold each class's jacobian, covariance, prior and parameter names; ``cross`` maps
+    a pair of class indices (i < j) to the covariance between their multipoles. The dilations are
+    shared and carry no prior curvature; every other parameter, with its prior, is per class.
+    """
+    names = list(SHARED_DILATIONS)
+    for index, item in enumerate(classes):
+        require(set(SHARED_DILATIONS) <= set(item["names"]), "A class lacks the shared dilations")
+        names += [f"{name}@{index}" for name in item["names"] if name not in SHARED_DILATIONS]
+    rows, prior = [], np.zeros(len(names))
+    for index, item in enumerate(classes):
+        block = np.zeros((item["jacobian"].shape[0], len(names)))
+        for column, name in enumerate(item["names"]):
+            shared = name in SHARED_DILATIONS
+            target = names.index(name if shared else f"{name}@{index}")
+            block[:, target] = item["jacobian"][:, column]
+            curvature = float(np.asarray(item["prior"])[column, column])
+            require(not shared or curvature == 0, "A shared dilation carries prior curvature")
+            prior[target] += curvature
+        rows.append(block)
+    count = len(classes)
+    matrix = np.block(
+        [
+            [
+                (
+                    classes[i]["covariance"]
+                    if i == j
+                    else cross[(i, j)] if i < j else np.asarray(cross[(j, i)]).T
+                )
+                for j in range(count)
+            ]
+            for i in range(count)
+        ]
+    )
+    return joint_information(np.vstack(rows), (matrix + matrix.T) / 2, np.diag(prior), names)
+
+
+def forecast_classes(run, routes, *, target_fsky, n_realizations=1):
+    """Joint forecast of disjoint classes in one bin and state at their targets over SPHEREx.
+
+    Every class is evaluated as forecast_route evaluates its target over the SPHEREx area (one
+    survey by default; pre-reconstruction at the unreconstructed damping). The joint result
+    stacks the classes' auto-correlation multipoles (no cross-correlations, so it is
+    conservative) with the cross-class signal covariance of pair_power. The independent result
+    drops the cross blocks (classes with independent errors; it bounds the figure of merit in the
+    current bins but not every width). The correlated result sets P_AB^2 = P_A P_B, which differs
+    from the joint result only at second order in the classes' wiggle-damping difference because
+    they share the photo-z kernel form and the fiducial bias. Writes nothing.
+    """
+    require(len(routes) >= 1, "No class to combine")
+    keys = ("tracer", "measurement_bin", "reconstruction_state")
+    require(
+        all({k: r[k] for k in keys} == {k: routes[0][k] for k in keys} for r in routes)
+        and len({r["condition"] for r in routes}) == len(routes),
+        "Classes must be distinct conditions of one bin and state",
+    )
+    classes = []
+    for route in routes:
+        setup = _forecast_setup(
+            run,
+            route,
+            target_fsky=target_fsky,
+            n_realizations=n_realizations,
+            unreconstructed_prereconstruction=True,
+        )
+        require(setup["target"] is not None, "A combined class needs a density target")
+        point = setup["target_point"]
+        jacobian = derivative_matrix(
+            setup["likelihood"], setup["observable"], setup["names"], point, setup["steps"]
+        )
+        k, mu, muweights, pkmu = native_power(setup["theory"], point)
+        scale = setup["normalization"] * setup["factor"]
+        covariance = (
+            gaussian_xi_covariance(
+                k,
+                mu,
+                muweights,
+                pkmu,
+                setup["s"],
+                setup["shells"],
+                setup["window"],
+                setup["moments"]["target"],
+            )
+            / scale
+        )
+        classes.append(
+            dict(
+                route=route,
+                setup=setup,
+                point=point,
+                names=setup["names"],
+                prior=setup["prior"],
+                jacobian=jacobian,
+                covariance=covariance,
+                k=k,
+                mu=mu,
+                muweights=muweights,
+                pkmu=pkmu,
+                scale=scale,
+                pairwise_sigma=float(setup["theory"].pt.photoz_pairwise_sigma_mpc_h),
+                single=joint_information(jacobian, covariance, setup["prior"], setup["names"]),
+            )
+        )
+    require(
+        len({item["scale"] for item in classes}) == 1, "Classes must share area and normalization"
+    )
+    pairs = [(i, j) for i in range(len(classes)) for j in range(i + 1, len(classes))]
+    moments = {}
+    for i, j in pairs:
+        a, b = classes[i]["setup"], classes[j]["setup"]
+        np.testing.assert_allclose(a["volume"], b["volume"], rtol=1e-12)
+        np.testing.assert_array_equal(a["s"], b["s"])
+        moments[i, j] = cross_signal_moment(
+            a["volume"], a["target_density"], b["target_density"], a["p0"]
+        )
+
+    def blocks(model):
+        result = {}
+        for i, j in pairs:
+            a, b = classes[i], classes[j]
+            if model == "independent":
+                result[i, j] = np.zeros((a["covariance"].shape[0], b["covariance"].shape[0]))
+                continue
+            power = pair_power(a, b) if model == "joint" else np.sqrt(a["pkmu"] * b["pkmu"])
+            result[i, j] = (
+                gaussian_xi_cross_covariance(
+                    a["k"],
+                    a["mu"],
+                    a["muweights"],
+                    power,
+                    a["setup"]["s"],
+                    a["setup"]["window"],
+                    b["setup"]["window"],
+                    moments[i, j],
+                )
+                / a["scale"]
+            )
+        return result
+
+    results = {model: stacked_class_information(classes, blocks(model)) for model in MODELS}
+    # Independent classes: the joint dilation information is the sum of the classes' own.
+    np.testing.assert_allclose(
+        np.linalg.inv(results["independent"]["covariance"]),
+        sum(np.linalg.inv(item["single"]["covariance"]) for item in classes),
+        rtol=1e-6,
+    )
+    best = max(classes, key=lambda item: item["single"]["fom"])
+    return dict(
+        route={k: routes[0][k] for k in keys},
+        classes=[item["route"]["condition"] for item in classes],
+        single={item["route"]["condition"]: item["single"] for item in classes},
+        best_class=best["route"]["condition"],
+        cross_signal_moments={
+            f"{classes[i]['route']['condition']}x{classes[j]['route']['condition']}": value
+            for (i, j), value in moments.items()
+        },
+        damping={
+            item["route"]["condition"]: dict(
+                sigma_perp=item["point"]["sigmaper"],
+                sigma_parallel=item["point"]["sigmapar"],
+                pairwise_photoz=item["pairwise_sigma"],
+            )
+            for item in classes
+        },
+        results=results,
+        # Figure-of-merit checks only: a single width can be tighter than its independent value.
+        joint_at_least_best=bool(results["joint"]["fom"] >= best["single"]["fom"] * (1 - 1e-9)),
+        joint_at_most_independent=bool(
+            results["joint"]["fom"] <= results["independent"]["fom"] * (1 + 1e-9)
+        ),
+        n_realizations_normalization=classes[0]["setup"]["normalization"],
+        forecast_kind="multi-class Gaussian Fisher; shared dilations; fixed RR windows and z_eff",
+        scientific_acceptance=False,
+    )
+
+
+#: The cross-covariance models forecast_classes evaluates: the damping model of pair_power, no
+#: cross blocks (independent surveys), and fully correlated signal.
+MODELS = ("joint", "independent", "correlated")

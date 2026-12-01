@@ -16,6 +16,10 @@
     "scatter": 0.1462854532605905,
     "mean_fit_value": 0.9276308207041689,
     "mean_fit_half_width": 0.06696854445947698,
+    "mean_fit_bounds": [
+      0.8626734308313999,
+      0.9966105197503539
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 1,
@@ -39,6 +43,10 @@
     "scatter": 0.11062209842707307,
     "mean_fit_value": 1.0071132767578281,
     "mean_fit_half_width": 0.02085576582561366,
+    "mean_fit_bounds": [
+      0.9873724630153131,
+      1.0290839946665404
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 12,
@@ -62,6 +70,10 @@
     "scatter": 0.17771071699841112,
     "mean_fit_value": 1.1999995361553932,
     "mean_fit_half_width": 0.10147218259572738,
+    "mean_fit_bounds": [
+      0.9970556348085452,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -85,6 +97,10 @@
     "scatter": 0.11686569022275471,
     "mean_fit_value": 1.0969744363348213,
     "mean_fit_half_width": 0.04949123150862467,
+    "mean_fit_bounds": [
+      1.0333720680497216,
+      1.132354531066971
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 7,
@@ -108,6 +124,10 @@
     "scatter": 0.18225431257933505,
     "mean_fit_value": 0.8006590683790162,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -131,6 +151,10 @@
     "scatter": 0.13398615542388437,
     "mean_fit_value": 1.1025497196579803,
     "mean_fit_half_width": 0.08172972873939355,
+    "mean_fit_bounds": [
+      1.0365405425212129,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 2,
@@ -154,6 +178,10 @@
     "scatter": 0.0915243063121353,
     "mean_fit_value": 0.9874120324928656,
     "mean_fit_half_width": 0.017698336115037183,
+    "mean_fit_bounds": [
+      0.9699908950686503,
+      1.0053875672987247
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 19,
@@ -177,6 +205,10 @@
     "scatter": 0.031649374161491085,
     "mean_fit_value": 0.9954655501810039,
     "mean_fit_half_width": 0.004848653973615169,
+    "mean_fit_bounds": [
+      0.9906628250243198,
+      1.0003601329715501
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 25,
@@ -200,6 +232,10 @@
     "scatter": 0.17614053856748346,
     "mean_fit_value": 0.9710470859641207,
     "mean_fit_half_width": 0.11227333266012152,
+    "mean_fit_bounds": [
+      0.8709867741658899,
+      1.095533439486133
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -223,6 +259,10 @@
     "scatter": 0.057848314727559295,
     "mean_fit_value": 0.9967683127654833,
     "mean_fit_half_width": 0.03509354005914206,
+    "mean_fit_bounds": [
+      0.9643823073796481,
+      1.0345693874979323
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 22,
@@ -246,6 +286,10 @@
     "scatter": 0.18631135467525184,
     "mean_fit_value": 0.8000034198112768,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -269,6 +313,10 @@
     "scatter": 0.13136304533488816,
     "mean_fit_value": 0.9485677879234614,
     "mean_fit_half_width": 0.09194827907165659,
+    "mean_fit_bounds": [
+      0.9243224248362285,
+      1.1082189829795417
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 8,
@@ -292,6 +340,10 @@
     "scatter": 0.07211816843372672,
     "mean_fit_value": 1.001314354193987,
     "mean_fit_half_width": 0.012106813054728272,
+    "mean_fit_bounds": [
+      0.9892810826750973,
+      1.0134947087845538
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 22,
@@ -315,6 +367,10 @@
     "scatter": 0.02374035869573322,
     "mean_fit_value": 0.9966829943619252,
     "mean_fit_half_width": 0.0037575481129055732,
+    "mean_fit_bounds": [
+      0.9929159802880779,
+      1.000431076513889
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 25,
@@ -338,6 +394,10 @@
     "scatter": 0.17797798077274202,
     "mean_fit_value": 1.138109943721496,
     "mean_fit_half_width": 0.09298460667508879,
+    "mean_fit_bounds": [
+      1.0140307866498224,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -361,6 +421,10 @@
     "scatter": 0.06069519665646439,
     "mean_fit_value": 1.0364418424503257,
     "mean_fit_half_width": 0.029217719962037092,
+    "mean_fit_bounds": [
+      0.9996183116587062,
+      1.0580537515827804
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 25,
@@ -384,6 +448,10 @@
     "scatter": 0.194520722004023,
     "mean_fit_value": 1.0121839328422442,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -407,6 +475,10 @@
     "scatter": 0.08258938371157193,
     "mean_fit_value": 1.0085346758903637,
     "mean_fit_half_width": 0.0756318359659004,
+    "mean_fit_bounds": [
+      0.9252543251686685,
+      1.0765179971004692
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 20,
@@ -430,6 +502,10 @@
     "scatter": 0.13849012726713594,
     "mean_fit_value": 0.9832056302524392,
     "mean_fit_half_width": 0.03527500625944391,
+    "mean_fit_bounds": [
+      0.9489619264386553,
+      1.019511938957543
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 6,
@@ -453,6 +529,10 @@
     "scatter": 0.0751587510158141,
     "mean_fit_value": 0.9865538683052463,
     "mean_fit_half_width": 0.014653274817868267,
+    "mean_fit_bounds": [
+      0.9722017583836124,
+      1.001508308019349
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 20,
@@ -476,6 +556,10 @@
     "scatter": 0.1669135817636648,
     "mean_fit_value": 1.0428981636547805,
     "mean_fit_half_width": 0.1057568231913043,
+    "mean_fit_bounds": [
+      0.9436680808843723,
+      1.1551817272669809
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -499,6 +583,10 @@
     "scatter": 0.05663747851288201,
     "mean_fit_value": 1.008358477498829,
     "mean_fit_half_width": 0.03364666771643621,
+    "mean_fit_bounds": [
+      0.9754173294236761,
+      1.0427106648565485
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 25,
@@ -522,6 +610,10 @@
     "scatter": 0.18167826923008207,
     "mean_fit_value": 0.8000133711239492,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -545,6 +637,10 @@
     "scatter": 0.08480647953348242,
     "mean_fit_value": 0.9286607524452857,
     "mean_fit_half_width": 0.07526654871646399,
+    "mean_fit_bounds": [
+      0.919269016073277,
+      1.069802113506205
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 17,
@@ -568,6 +664,10 @@
     "scatter": 0.14787271594101115,
     "mean_fit_value": 0.9408003014009152,
     "mean_fit_half_width": 0.047921161125880574,
+    "mean_fit_bounds": [
+      0.893167971921264,
+      0.9890102941730251
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 5,
@@ -591,6 +691,10 @@
     "scatter": 0.09931912456675848,
     "mean_fit_value": 0.9936584376559751,
     "mean_fit_half_width": 0.013786302856066468,
+    "mean_fit_bounds": [
+      0.9802597768060143,
+      1.0078323825181472
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 18,
@@ -614,6 +718,10 @@
     "scatter": 0.1615219784954826,
     "mean_fit_value": 1.0893873324141956,
     "mean_fit_half_width": 0.10754206311552184,
+    "mean_fit_bounds": [
+      0.9849158737689563,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -637,6 +745,10 @@
     "scatter": 0.060597834363427264,
     "mean_fit_value": 1.0309923939165182,
     "mean_fit_half_width": 0.03419639087695936,
+    "mean_fit_bounds": [
+      0.998480669215156,
+      1.0668734509690747
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 24,
@@ -660,6 +772,10 @@
     "scatter": 0.1927284612036157,
     "mean_fit_value": 0.927120257079566,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -683,6 +799,10 @@
     "scatter": 0.08029445543990738,
     "mean_fit_value": 0.9808264167801828,
     "mean_fit_half_width": 0.0803230512163085,
+    "mean_fit_bounds": [
+      0.9218968555682777,
+      1.0825429580008947
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0,
     "width_ratio_pairs": 19,
@@ -706,6 +826,10 @@
     "scatter": 0.1459734554608763,
     "mean_fit_value": 0.9109600411401316,
     "mean_fit_half_width": 0.05738386212153662,
+    "mean_fit_bounds": [
+      0.8543111268293926,
+      0.9690788510724658
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -729,6 +853,10 @@
     "scatter": 0.10634202610065566,
     "mean_fit_value": 1.009189295124126,
     "mean_fit_half_width": 0.019146053281884512,
+    "mean_fit_bounds": [
+      0.9908758910106589,
+      1.029167997574428
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.8475120765365132,
     "width_ratio_pairs": 12,
@@ -752,6 +880,10 @@
     "scatter": 0.1747605990720953,
     "mean_fit_value": 1.199999998284661,
     "mean_fit_half_width": 0.08324533338048601,
+    "mean_fit_bounds": [
+      1.0335097129932942,
+      1.2000003797542662
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -775,6 +907,10 @@
     "scatter": 0.11911184184842014,
     "mean_fit_value": 1.093408537428444,
     "mean_fit_half_width": 0.04405835465898034,
+    "mean_fit_bounds": [
+      1.0405943520281615,
+      1.1287110613461222
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9260364779438157,
     "width_ratio_pairs": 6,
@@ -798,6 +934,10 @@
     "scatter": 0.17594949572563195,
     "mean_fit_value": 1.083108463285426,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -821,6 +961,10 @@
     "scatter": 0.14323767123119377,
     "mean_fit_value": 1.1987098456356506,
     "mean_fit_half_width": 0.08760050814483766,
+    "mean_fit_bounds": [
+      1.0247989837103246,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": 0.9956916734841661,
     "width_ratio_pairs": 2,
@@ -844,6 +988,10 @@
     "scatter": 0.09753935858831124,
     "mean_fit_value": 0.9944645609505544,
     "mean_fit_half_width": 0.019122207596607765,
+    "mean_fit_bounds": [
+      0.9756577219859954,
+      1.013902137179211
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0684907635937002,
     "width_ratio_pairs": 17,
@@ -867,6 +1015,10 @@
     "scatter": 0.032611306111920396,
     "mean_fit_value": 0.9996545837454467,
     "mean_fit_half_width": 0.005302495817510244,
+    "mean_fit_bounds": [
+      0.9943982645054458,
+      1.0050032561404663
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0800592513838234,
     "width_ratio_pairs": 25,
@@ -890,6 +1042,10 @@
     "scatter": 0.18465746358895327,
     "mean_fit_value": 0.9389837976356037,
     "mean_fit_half_width": 0.1047558728360124,
+    "mean_fit_bounds": [
+      0.8446781538374843,
+      1.0541898995095091
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -913,6 +1069,10 @@
     "scatter": 0.06844682227130182,
     "mean_fit_value": 0.9852859002940412,
     "mean_fit_half_width": 0.033080131438184335,
+    "mean_fit_bounds": [
+      0.9544862074033282,
+      1.020646470279697
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0224425159409727,
     "width_ratio_pairs": 21,
@@ -936,6 +1096,10 @@
     "scatter": 0.18931880087440617,
     "mean_fit_value": 0.8005632877910098,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -959,6 +1123,10 @@
     "scatter": 0.12617042910520487,
     "mean_fit_value": 0.9434825520846093,
     "mean_fit_half_width": 0.09068810124379806,
+    "mean_fit_bounds": [
+      0.9201873227983587,
+      1.1015635252859548
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0023400520905144,
     "width_ratio_pairs": 8,
@@ -982,6 +1150,10 @@
     "scatter": 0.07178961630606151,
     "mean_fit_value": 1.0023130177428017,
     "mean_fit_half_width": 0.012522435302887158,
+    "mean_fit_bounds": [
+      0.989868079263896,
+      1.0149129498696703
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0501843975738474,
     "width_ratio_pairs": 22,
@@ -1005,6 +1177,10 @@
     "scatter": 0.022523210350546267,
     "mean_fit_value": 0.9958279007517064,
     "mean_fit_half_width": 0.0038904067650058494,
+    "mean_fit_bounds": [
+      0.991925378502083,
+      0.9997061920320947
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.022751842973357,
     "width_ratio_pairs": 25,
@@ -1028,6 +1204,10 @@
     "scatter": 0.18235851442335357,
     "mean_fit_value": 1.0489330309937077,
     "mean_fit_half_width": 0.12277264444357538,
+    "mean_fit_bounds": [
+      0.9434904928211829,
+      1.1890357817083337
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1051,6 +1231,10 @@
     "scatter": 0.06137277230223695,
     "mean_fit_value": 1.009458151682523,
     "mean_fit_half_width": 0.03670557539242797,
+    "mean_fit_bounds": [
+      0.9766122252652812,
+      1.0500233760501372
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.035878956678034,
     "width_ratio_pairs": 25,
@@ -1074,6 +1258,10 @@
     "scatter": 0.20139713151492475,
     "mean_fit_value": 0.8036234647895055,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1097,6 +1285,10 @@
     "scatter": 0.08468518061809517,
     "mean_fit_value": 0.936894977076206,
     "mean_fit_half_width": 0.07616778076920927,
+    "mean_fit_bounds": [
+      0.9263199206734245,
+      1.078655482211843
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0200723830258691,
     "width_ratio_pairs": 20,
@@ -1120,6 +1312,10 @@
     "scatter": 0.14590949570290673,
     "mean_fit_value": 1.0026186209596146,
     "mean_fit_half_width": 0.03687368913963618,
+    "mean_fit_bounds": [
+      0.9676005607664937,
+      1.041347939045766
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9637340477054626,
     "width_ratio_pairs": 6,
@@ -1143,6 +1339,10 @@
     "scatter": 0.07758710130680146,
     "mean_fit_value": 0.9941455489529369,
     "mean_fit_half_width": 0.014860549903145504,
+    "mean_fit_bounds": [
+      0.9798205049194183,
+      1.0095416047257093
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9228287814949427,
     "width_ratio_pairs": 19,
@@ -1166,6 +1366,10 @@
     "scatter": 0.17317753141783995,
     "mean_fit_value": 1.0062073941310496,
     "mean_fit_half_width": 0.09965807162703039,
+    "mean_fit_bounds": [
+      0.9121384664234685,
+      1.1114546096775293
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1189,6 +1393,10 @@
     "scatter": 0.05908122347421044,
     "mean_fit_value": 0.9968539492152213,
     "mean_fit_half_width": 0.032526192823820244,
+    "mean_fit_bounds": [
+      0.9649023079277667,
+      1.0299546935754071
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9786706290490674,
     "width_ratio_pairs": 25,
@@ -1212,6 +1420,10 @@
     "scatter": 0.19137670059602988,
     "mean_fit_value": 0.8000845704066987,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1235,6 +1447,10 @@
     "scatter": 0.08316158353263546,
     "mean_fit_value": 0.9300633435442796,
     "mean_fit_half_width": 0.07558944229059489,
+    "mean_fit_bounds": [
+      0.9205480536866512,
+      1.071726938267841
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0074974326553088,
     "width_ratio_pairs": 15,
@@ -1258,6 +1474,10 @@
     "scatter": 0.15477968665406575,
     "mean_fit_value": 0.9631422487217101,
     "mean_fit_half_width": 0.04147120454481862,
+    "mean_fit_bounds": [
+      0.9222825301580931,
+      1.0052249392477304
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.8896972538360486,
     "width_ratio_pairs": 3,
@@ -1281,6 +1501,10 @@
     "scatter": 0.06312222246475642,
     "mean_fit_value": 1.004824056105565,
     "mean_fit_half_width": 0.012915195699535253,
+    "mean_fit_bounds": [
+      0.9923488763953214,
+      1.018179267794392
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9826838532714561,
     "width_ratio_pairs": 18,
@@ -1304,6 +1528,10 @@
     "scatter": 0.1656392554286247,
     "mean_fit_value": 0.9976910171782276,
     "mean_fit_half_width": 0.09000088804233963,
+    "mean_fit_bounds": [
+      0.9155938572345248,
+      1.095595633319204
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1327,6 +1555,10 @@
     "scatter": 0.062264270134439866,
     "mean_fit_value": 1.002413070903165,
     "mean_fit_half_width": 0.028503746199286417,
+    "mean_fit_bounds": [
+      0.9759662776010722,
+      1.032973769999645
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0000197011070955,
     "width_ratio_pairs": 23,
@@ -1350,6 +1582,10 @@
     "scatter": 0.200963854023496,
     "mean_fit_value": 0.8001414357442395,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1373,6 +1609,10 @@
     "scatter": 0.08024266735054525,
     "mean_fit_value": 0.931442301067869,
     "mean_fit_half_width": 0.08014798509400828,
+    "mean_fit_bounds": [
+      0.9181739812812085,
+      1.078469951469225
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0052560038835332,
     "width_ratio_pairs": 19,
@@ -1396,6 +1636,10 @@
     "scatter": 0.14679513197652877,
     "mean_fit_value": 0.9343671929032245,
     "mean_fit_half_width": 0.06351249767828332,
+    "mean_fit_bounds": [
+      0.871908527880398,
+      0.9989335232369646
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1419,6 +1663,10 @@
     "scatter": 0.11191405044983893,
     "mean_fit_value": 0.995089098336821,
     "mean_fit_half_width": 0.020240200903030803,
+    "mean_fit_bounds": [
+      0.9761950922068618,
+      1.0166754940129235
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.8302177587531272,
     "width_ratio_pairs": 9,
@@ -1442,6 +1690,10 @@
     "scatter": 0.16946877068721897,
     "mean_fit_value": 1.1999998907206417,
     "mean_fit_half_width": 0.08270855364946439,
+    "mean_fit_bounds": [
+      1.0345828927010712,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1465,6 +1717,10 @@
     "scatter": 0.13500308981025466,
     "mean_fit_value": 1.0949707625348661,
     "mean_fit_half_width": 0.04546719968638324,
+    "mean_fit_bounds": [
+      1.0423235060111455,
+      1.133257905383912
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.9928188048025722,
     "width_ratio_pairs": 6,
@@ -1488,6 +1744,10 @@
     "scatter": 0.17604596414163093,
     "mean_fit_value": 0.8008845429975968,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1511,6 +1771,10 @@
     "scatter": 0.134078240272503,
     "mean_fit_value": 1.0728377842398371,
     "mean_fit_half_width": 0.09893574022426477,
+    "mean_fit_bounds": [
+      1.0021285195514704,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": 1.0209589482102508,
     "width_ratio_pairs": 2,
@@ -1534,6 +1798,10 @@
     "scatter": 0.10110980634473836,
     "mean_fit_value": 0.9908459268032289,
     "mean_fit_half_width": 0.021001118939455,
+    "mean_fit_bounds": [
+      0.9702213624714058,
+      1.0122236003503158
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.1432405287405063,
     "width_ratio_pairs": 15,
@@ -1557,6 +1825,10 @@
     "scatter": 0.03418908118906567,
     "mean_fit_value": 0.9991841592279255,
     "mean_fit_half_width": 0.005829494235206456,
+    "mean_fit_bounds": [
+      0.9934064593971784,
+      1.0050654478675913
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.167908472380686,
     "width_ratio_pairs": 25,
@@ -1580,6 +1852,10 @@
     "scatter": 0.18002270046720237,
     "mean_fit_value": 0.9225961392174962,
     "mean_fit_half_width": 0.11403219794306063,
+    "mean_fit_bounds": [
+      0.8191711838109177,
+      1.047235579697039
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1603,6 +1879,10 @@
     "scatter": 0.06848091652396925,
     "mean_fit_value": 0.9784953709681142,
     "mean_fit_half_width": 0.03636345522039852,
+    "mean_fit_bounds": [
+      0.9442605218793254,
+      1.0169874323201225
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0460207644749433,
     "width_ratio_pairs": 20,
@@ -1626,6 +1906,10 @@
     "scatter": 0.19132445602349718,
     "mean_fit_value": 0.8001065029038765,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1649,6 +1933,10 @@
     "scatter": 0.12345961381651942,
     "mean_fit_value": 0.9352914256044689,
     "mean_fit_half_width": 0.08983988003857085,
+    "mean_fit_bounds": [
+      0.9123220749526527,
+      1.0920018350297944
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0105817040376706,
     "width_ratio_pairs": 8,
@@ -1672,6 +1960,10 @@
     "scatter": 0.07172764318013773,
     "mean_fit_value": 0.993156966484566,
     "mean_fit_half_width": 0.013382963555730598,
+    "mean_fit_bounds": [
+      0.979852533056288,
+      1.0066184601677493
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.084087586966778,
     "width_ratio_pairs": 21,
@@ -1695,6 +1987,10 @@
     "scatter": 0.023101177853154162,
     "mean_fit_value": 0.9916709968680366,
     "mean_fit_half_width": 0.004143372145225865,
+    "mean_fit_bounds": [
+      0.9875205732387238,
+      0.9958073175291755
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.104836812814726,
     "width_ratio_pairs": 25,
@@ -1718,6 +2014,10 @@
     "scatter": 0.17974006900221934,
     "mean_fit_value": 1.0631046575540513,
     "mean_fit_half_width": 0.12371890639449629,
+    "mean_fit_bounds": [
+      0.9525621872110074,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1741,6 +2041,10 @@
     "scatter": 0.06543988607498763,
     "mean_fit_value": 1.0125626506046572,
     "mean_fit_half_width": 0.037522619480917896,
+    "mean_fit_bounds": [
+      0.9784678511114221,
+      1.0535130900732579
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0567998139731212,
     "width_ratio_pairs": 23,
@@ -1764,6 +2068,10 @@
     "scatter": 0.1981854270205592,
     "mean_fit_value": 0.800017232120024,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1787,6 +2095,10 @@
     "scatter": 0.08385154618254097,
     "mean_fit_value": 0.9363418694208226,
     "mean_fit_half_width": 0.07591888163100807,
+    "mean_fit_bounds": [
+      0.9270442509055598,
+      1.078882014167576
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0307152313186019,
     "width_ratio_pairs": 19,
@@ -1810,6 +2122,10 @@
     "scatter": 0.1463939765171152,
     "mean_fit_value": 0.9756495251105588,
     "mean_fit_half_width": 0.03764834662117078,
+    "mean_fit_bounds": [
+      0.9396288687522045,
+      1.014925561994546
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.2048073036679603,
     "width_ratio_pairs": 4,
@@ -1833,6 +2149,10 @@
     "scatter": 0.06933568760854095,
     "mean_fit_value": 0.984921825876001,
     "mean_fit_half_width": 0.01534541887058799,
+    "mean_fit_bounds": [
+      0.970247519967509,
+      1.000938357708685
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.1492918051462757,
     "width_ratio_pairs": 20,
@@ -1856,6 +2176,10 @@
     "scatter": 0.16895529081497648,
     "mean_fit_value": 0.9609225954865966,
     "mean_fit_half_width": 0.10398852163365874,
+    "mean_fit_bounds": [
+      0.8621067686216722,
+      1.0700838118889897
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1879,6 +2203,10 @@
     "scatter": 0.06073471270653177,
     "mean_fit_value": 0.9804245839318644,
     "mean_fit_half_width": 0.03504884424242094,
+    "mean_fit_bounds": [
+      0.9457758341621503,
+      1.0158735226469922
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0051882356374737,
     "width_ratio_pairs": 24,
@@ -1902,6 +2230,10 @@
     "scatter": 0.19257213115188246,
     "mean_fit_value": 0.8000391460877888,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -1925,6 +2257,10 @@
     "scatter": 0.0868607257406325,
     "mean_fit_value": 0.9310955799287578,
     "mean_fit_half_width": 0.07569862446336029,
+    "mean_fit_bounds": [
+      0.9214395666559319,
+      1.0728368155826524
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0191966528885963,
     "width_ratio_pairs": 13,
@@ -1948,6 +2284,10 @@
     "scatter": 0.15808843742323894,
     "mean_fit_value": 0.9636658409513734,
     "mean_fit_half_width": 0.04087942238316028,
+    "mean_fit_bounds": [
+      0.9229315458027297,
+      1.0046903905690503
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 0.8395062826069251,
     "width_ratio_pairs": 2,
@@ -1971,6 +2311,10 @@
     "scatter": 0.06397724257462925,
     "mean_fit_value": 0.992912031178549,
     "mean_fit_half_width": 0.011945837846785878,
+    "mean_fit_bounds": [
+      0.9813531924972846,
+      1.0052448681908563
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0364974914837575,
     "width_ratio_pairs": 17,
@@ -1994,6 +2338,10 @@
     "scatter": 0.17403478288994156,
     "mean_fit_value": 0.9700630565155399,
     "mean_fit_half_width": 0.0855596898156431,
+    "mean_fit_bounds": [
+      0.889668182051828,
+      1.0607875616831142
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -2017,6 +2365,10 @@
     "scatter": 0.060283433327445915,
     "mean_fit_value": 0.9945790015642435,
     "mean_fit_half_width": 0.027374685870874604,
+    "mean_fit_bounds": [
+      0.9685046679280868,
+      1.023254039669836
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0057835809435627,
     "width_ratio_pairs": 24,
@@ -2040,6 +2392,10 @@
     "scatter": 0.20014881007579968,
     "mean_fit_value": 0.8001258027556576,
     "mean_fit_half_width": 0.19999999999999996,
+    "mean_fit_bounds": [
+      0.8,
+      1.2
+    ],
     "mean_fit_usable": false,
     "median_width_ratio_vs_reference": null,
     "width_ratio_pairs": 0,
@@ -2063,6 +2419,10 @@
     "scatter": 0.08859811141166166,
     "mean_fit_value": 0.9294780572628671,
     "mean_fit_half_width": 0.08012314633236317,
+    "mean_fit_bounds": [
+      0.916108083483008,
+      1.0763543761477343
+    ],
     "mean_fit_usable": true,
     "median_width_ratio_vs_reference": 1.0334489331646108,
     "width_ratio_pairs": 18,

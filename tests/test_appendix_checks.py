@@ -114,11 +114,17 @@ def run_main(monkeypatch, tmp_path, *arguments):
         "interval_coverage": "interval-coverage",
         "threshold_interval": "threshold-interval",
         "combined_gain_uncertainty": "combined-gain-uncertainty",
+        "fit_quality": "fit-quality",
+        "gain_sampling_error": "gain-sampling-error",
+        "reference_recovery": "reference-recovery",
+        "combined_forecast": "combined-forecast",
     }
     for function, product in names.items():
         monkeypatch.setattr(
             appendix_checks, function, lambda *args, product=product, **kw: {"product": product}
         )
+    # The combined gain reads its classes from the paper's saved joint records.
+    monkeypatch.setattr(appendix_checks, "combined_classes", lambda paper_dir: None)
     monkeypatch.setattr(
         sys,
         "argv",
@@ -136,6 +142,7 @@ def test_default_products_need_no_core_run(monkeypatch, tmp_path):
     written = run_main(monkeypatch, tmp_path, *MEASURED)
     assert written == [
         "alpha-sn-leave-one-out",
+        "combined-forecast",
         "cross-cap",
         "cross-sigma-alpha-perp",
         "cross-sigma-checks",
@@ -144,17 +151,25 @@ def test_default_products_need_no_core_run(monkeypatch, tmp_path):
 
 def test_core_run_adds_its_products(monkeypatch, tmp_path):
     written = run_main(monkeypatch, tmp_path, *MEASURED, "--core-run", "c")
-    assert len(written) == 12
+    # Every product but the matched density posterior, which needs its own run.
+    assert len(written) == 16
     assert {
         "convergence",
         "interval-coverage",
         "threshold-interval",
         "combined-gain-uncertainty",
+        "fit-quality",
+        "gain-sampling-error",
+        "reference-recovery",
     } <= set(written)
 
 
-def test_density_run_alone_writes_only_its_product(monkeypatch, tmp_path):
-    assert run_main(monkeypatch, tmp_path, "--density-run", "d") == ["matched-density-posterior"]
+def test_density_run_alone_writes_only_its_products(monkeypatch, tmp_path):
+    # The combined-forecast check reads only the saved rows of the paper, so it needs no run.
+    assert run_main(monkeypatch, tmp_path, "--density-run", "d") == [
+        "combined-forecast",
+        "matched-density-posterior",
+    ]
 
 
 @pytest.mark.parametrize("product", ["template-b1", "cross-cap", "matched-density-posterior"])
@@ -521,3 +536,230 @@ def test_combined_gain_resamples_the_same_realizations_in_both_states(monkeypatc
     )
     assert row["fom_pre"] == pytest.approx(expected["two_dimensional_fom"])
     assert row["fom_post"] == pytest.approx(4 * expected["two_dimensional_fom"])
+
+
+def test_combined_gain_combines_only_the_classes_each_bin_keeps(monkeypatch, tmp_path):
+    run = write_fit_run(tmp_path, mocks=30)
+    combined_inputs(monkeypatch, post_scale=0.5)
+    classes = {name: ["sigma_0.001", "sigma_0.003"] for name in appendix_checks.BINS}
+    classes["LRG3"] = ["sigma_0.003"]
+
+    result = appendix_checks.combined_gain_uncertainty(run, classes=classes, resamples=20)
+
+    rows = {row["bin"]: row for row in result["rows"]}
+    assert rows["LRG3"]["classes"] == ["sigma_0.003"]
+    assert rows["BGS1"]["classes"] == ["sigma_0.001", "sigma_0.003"]
+    # One class is its own posterior: halving its widths quadruples the figure of merit.
+    assert rows["LRG3"]["gain_percent"] == pytest.approx(300.0)
+
+
+PROFILE_COLUMNS = [
+    "route",
+    "realization_id",
+    "fit_scope",
+    "name",
+    "value",
+    "minos_bounds",
+    "interval_flags",
+    "chi2",
+    "degrees_of_freedom",
+]
+CLEAR = {
+    "is_valid": True,
+    "lower_valid": True,
+    "upper_valid": True,
+    "at_lower_limit": False,
+    "at_upper_limit": False,
+}
+
+
+def profile_row(route, scope, name, value, *, bounds=None, chi2="", dof=38, mock=""):
+    return {
+        "route": route,
+        "realization_id": mock,
+        "fit_scope": scope,
+        "name": name,
+        "value": value,
+        "minos_bounds": json.dumps(bounds) if bounds else "",
+        "interval_flags": json.dumps(CLEAR) if bounds else "",
+        "chi2": chi2,
+        "degrees_of_freedom": dof,
+    }
+
+
+def fit_quality_rows(*, skip=None, odd_dof=38):
+    rows = []
+    for index, route in enumerate(ROUTES):
+        for mock, chi2 in ((0, 36.0), (1, 40.0 + 4.0 * (index % 2))):
+            if (route, mock) == skip:
+                continue
+            dof = odd_dof if mock == 1 else 38
+            for name in ("qiso", "qap"):
+                rows.append(
+                    profile_row(route, "individual", name, 1.0, chi2=chi2, dof=dof, mock=mock)
+                )
+        rows.append(profile_row(route, "mean", "qiso", 1.0, chi2=99.0))
+    return rows
+
+
+def test_fit_quality_reads_each_single_realization_fit_once(tmp_path):
+    run = write_fit_run(tmp_path, mocks=2)
+    write_review_table(run, "profiles", PROFILE_COLUMNS, fit_quality_rows())
+
+    result = appendix_checks.fit_quality(run)
+
+    # Half the samples have mean chi2 38 and half 40: the mean fit and the qap rows do not count.
+    assert result["fits"] == 2 * len(ROUTES)
+    assert result["degrees_of_freedom"] == 38
+    assert result["mean_chi2"] == pytest.approx(39.0)
+    assert result["reduced_chi2"] == pytest.approx(39.0 / 38)
+    assert result["reduced_chi2_range_over_samples"] == pytest.approx([1.0, 40.0 / 38])
+
+
+@pytest.mark.parametrize(
+    "change, message",
+    [(dict(skip=(ROUTES[0], 1)), "does not cover"), (dict(odd_dof=37), "degrees of freedom")],
+)
+def test_fit_quality_refuses_a_missing_fit_or_mixed_degrees_of_freedom(tmp_path, change, message):
+    run = write_fit_run(tmp_path, mocks=2)
+    write_review_table(run, "profiles", PROFILE_COLUMNS, fit_quality_rows(**change))
+    with pytest.raises(ValueError, match=message):
+        appendix_checks.fit_quality(run)
+
+
+def test_reference_recovery_measures_offsets_against_the_side_of_the_truth(tmp_path):
+    run = tmp_path / "unified-fit-v3--primary"
+    rows = []
+    for name in appendix_checks.BINS:
+        route = "|".join([name, *appendix_checks.REFERENCE])
+        # Below the truth the upper half counts: 0.02 / 0.01. Above it the lower half: 0.03 / 0.03.
+        rows.append(profile_row(route, "mean", "qiso", 0.98, bounds=[0.95, 0.99]))
+        rows.append(profile_row(route, "mean", "qap", 1.03, bounds=[1.0, 1.05]))
+    write_review_table(run, "profiles", PROFILE_COLUMNS, rows)
+
+    result = appendix_checks.reference_recovery(run)
+
+    assert len(result["rows"]) == 2 * len(appendix_checks.BINS)
+    assert result["largest_offset_in_interval_sides"] == pytest.approx(2.0)
+    qap = next(row for row in result["rows"] if row["parameter"] == "qap")
+    assert qap["offset"] == pytest.approx(0.03)
+    assert qap["offset_in_interval_sides"] == pytest.approx(1.0)
+
+
+def write_combined_forecast(paper, *, carried=True):
+    """A forecast record with combined forecasts, and literature rows that carry them or not."""
+    source = paper / "figures" / "source"
+    (source / "forecast").mkdir(parents=True, exist_ok=True)
+    (source / "baseline").mkdir(parents=True, exist_ok=True)
+    reference = [[0.01**2, 0.5 * 0.01 * 0.03], [0.5 * 0.01 * 0.03, 0.03**2]]
+    tighter = [[0.008**2, 0.0], [0.0, 0.02**2]]
+    joint_rows, table = [], []
+    for name in appendix_checks.BINS:
+        item = {"measurement_bin": name}
+        for short, state in (
+            ("prerecon", "prereconstruction"),
+            ("postrecon", "postreconstruction"),
+        ):
+            joint_rows.append(
+                {
+                    "route": {"measurement_bin": name, "reconstruction_state": state},
+                    "classes": ["sigma_0.003", "sigma_0.01", "sigma_0.03"],
+                    "best_class": "sigma_0.003",
+                    "single": {
+                        "sigma_0.003": {
+                            "covariance": reference,
+                            "fom": 1 / np.sqrt(np.linalg.det(reference)),
+                        }
+                    },
+                    "models": {
+                        "joint": {"covariance": tighter, "fom": 1 / (0.008 * 0.02)},
+                        "independent": {"covariance": tighter, "fom": 2 / (0.008 * 0.02)},
+                        "correlated": {"covariance": tighter, "fom": 1 / (0.008 * 0.02)},
+                    },
+                    "joint_at_least_best": True,
+                    "joint_at_most_independent": True,
+                    "prediction": {"kind": "multi_class_forecast", "sigma_qiso": 0.008},
+                }
+            )
+            sigma = 0.008 if carried else 0.0074
+            item[short] = {"spherex_prediction": {"sigma": sigma, "kind": "multi_class_forecast"}}
+        table.append(item)
+    (source / "forecast" / "spherex-prediction-unreconstructed.json").write_text(
+        json.dumps({"rows": [], "joint_rows": joint_rows})
+    )
+    (source / "baseline" / "literature-comparison.json").write_text(
+        json.dumps({"joint_by_bin": table})
+    )
+
+
+def test_combined_forecast_reports_the_joint_against_the_best_class_and_its_bounds(tmp_path):
+    write_combined_forecast(tmp_path)
+
+    result = appendix_checks.combined_forecast(tmp_path)
+
+    assert [row["bin"] for row in result["rows"][::2]] == list(appendix_checks.BINS)
+    row = result["rows"][1]
+    assert row["state"] == "postreconstruction" and row["best_class"] == "sigma_0.003"
+    best = 1 / np.sqrt(np.linalg.det([[1e-4, 1.5e-4], [1.5e-4, 9e-4]]))
+    assert row["joint_over_best"] == pytest.approx(1 / (0.008 * 0.02) / best)
+    assert row["independent_over_best"] == pytest.approx(2 * row["joint_over_best"])
+    assert row["correlated_over_joint_minus_one"] == pytest.approx(0.0)
+    assert row["joint_sigma_qiso"] == pytest.approx(0.008)
+    assert row["width_over_sigma_0.003"]["qiso"] == pytest.approx(0.8)
+    # alpha_perp = alpha_iso alpha_AP^(-1/3), linearized at the true value.
+    perp = np.sqrt(0.008**2 + (0.02 / 3) ** 2)
+    reference = np.sqrt(1e-4 - 2 / 3 * 1.5e-4 + 9e-4 / 9)
+    assert row["width_over_sigma_0.003"]["perp"] == pytest.approx(perp / reference)
+
+
+def test_combined_forecast_refuses_literature_rows_without_the_combined_forecast(tmp_path):
+    write_combined_forecast(tmp_path, carried=False)
+    with pytest.raises(ValueError, match="do not carry the combined forecast"):
+        appendix_checks.combined_forecast(tmp_path)
+
+
+def test_combined_classes_follow_the_saved_joint_records(tmp_path):
+    source = tmp_path / "figures" / "source" / "baseline"
+    source.mkdir(parents=True)
+    rows = [
+        {
+            "route": {"measurement_bin": name, "reconstruction_state": state},
+            "tiers": ["sigma_0.003"] if name == "LRG3" else ["sigma_0.001", "sigma_0.003"],
+        }
+        for name in appendix_checks.BINS
+        for state in ("prereconstruction", "postreconstruction")
+    ]
+    (source / "joint-constraint.json").write_text(json.dumps(rows))
+    classes = appendix_checks.combined_classes(tmp_path)
+    assert classes["LRG3"] == ["sigma_0.003"]
+    assert classes["BGS1"] == ["sigma_0.001", "sigma_0.003"]
+    rows[1]["tiers"] = ["sigma_0.001"]
+    (source / "joint-constraint.json").write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="combine different classes"):
+        appendix_checks.combined_classes(tmp_path)
+
+
+def test_gain_sampling_error_is_the_standard_error_over_the_ensembles(monkeypatch, tmp_path):
+    rng = np.random.default_rng(7)
+    scale = {"prereconstruction": 2.0, "postreconstruction": 1.0}
+
+    def draws(run, route, *, per_ensemble):
+        assert per_ensemble
+        size = scale[route["reconstruction_state"]]
+        qiso = [1 + 0.01 * size * rng.standard_normal(4000) for _ in range(4)]
+        qap = [1 + 0.03 * size * rng.standard_normal(4000) for _ in range(4)]
+        return qiso, qap
+
+    monkeypatch.setattr(appendix_checks, "_posterior_draws", draws)
+    result = appendix_checks.gain_sampling_error(tmp_path)
+
+    assert len(result["rows"]) == len(appendix_checks.BINS) * len(appendix_checks.CLASSES)
+    row = result["rows"][0]
+    assert row["ensembles"] == 4
+    assert row["qiso"]["gain"] == pytest.approx(2.0, rel=0.05)
+    assert row["fom_2d"]["gain"] == pytest.approx(4.0, rel=0.1)
+    values = np.array(row["qiso"]["ensemble_gains"])
+    assert row["qiso"]["standard_error"] == pytest.approx(values.std(ddof=1) / 2)
+    assert result["largest_relative_standard_error"]["qiso"] == max(
+        r["qiso"]["relative_standard_error"] for r in result["rows"]
+    )

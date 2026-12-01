@@ -1,0 +1,237 @@
+{
+ "definition": "combined post- and pre-reconstruction SPHEREx forecast of SPHEREx samples 1-3 as disjoint classes (multi-class Gaussian Fisher, one survey) against its best single class, the independent-class variant and the fully correlated cross-damping variant; widths relative to the sigma_0 = 0.003 class",
+ "forecast_record": "figures/source/forecast/spherex-prediction-unreconstructed.json",
+ "largest_correlated_over_joint_minus_one": 1.3421961764237267e-08,
+ "rows": [
+  {
+   "bin": "BGS1",
+   "state": "prereconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 394.84723263995517,
+   "joint_fom": 400.48076143247505,
+   "joint_over_best": 1.014267616249591,
+   "independent_over_best": 1.4658582993163356,
+   "correlated_over_joint_minus_one": -1.3233858453531866e-13,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.027481887831357826,
+   "width_over_sigma_0.003": {
+    "qiso": 0.9928114564127755,
+    "perp": 0.9893394560115142,
+    "par": 0.9980802548929839
+   }
+  },
+  {
+   "bin": "BGS1",
+   "state": "postreconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 508.34777583505456,
+   "joint_fom": 516.2053388019599,
+   "joint_over_best": 1.0154570617605199,
+   "independent_over_best": 1.4871455443830939,
+   "correlated_over_joint_minus_one": 3.3306690738754696e-13,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.027951983024045907,
+   "width_over_sigma_0.003": {
+    "qiso": 0.9956350545215761,
+    "perp": 0.9886492922342855,
+    "par": 0.9957404950639906
+   }
+  },
+  {
+   "bin": "BGS2",
+   "state": "prereconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 2781.3303035471754,
+   "joint_fom": 2820.0601321954236,
+   "joint_over_best": 1.0139249295917332,
+   "independent_over_best": 1.4311496616484547,
+   "correlated_over_joint_minus_one": -4.373501560905879e-12,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.010501104643521057,
+   "width_over_sigma_0.003": {
+    "qiso": 0.9956185808112425,
+    "perp": 0.9883573609538915,
+    "par": 0.9974613547704807
+   }
+  },
+  {
+   "bin": "BGS2",
+   "state": "postreconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 5366.673236472225,
+   "joint_fom": 5444.258084681171,
+   "joint_over_best": 1.0144567863162741,
+   "independent_over_best": 1.392310956051235,
+   "correlated_over_joint_minus_one": 3.025824035773894e-11,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.007754288396205436,
+   "width_over_sigma_0.003": {
+    "qiso": 0.996051401893805,
+    "perp": 0.9883414899671218,
+    "par": 0.9965920167652579
+   }
+  },
+  {
+   "bin": "LRG1",
+   "state": "prereconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 3641.6074121070387,
+   "joint_fom": 4358.365152314609,
+   "joint_over_best": 1.1968245500117909,
+   "independent_over_best": 1.6221451399774343,
+   "correlated_over_joint_minus_one": -2.631228568361621e-14,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.009341163824095252,
+   "width_over_sigma_0.003": {
+    "qiso": 0.9361487675625482,
+    "perp": 0.8536397312137761,
+    "par": 0.9848709024031376
+   }
+  },
+  {
+   "bin": "LRG1",
+   "state": "postreconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 5996.74785981511,
+   "joint_fom": 7396.805688755846,
+   "joint_over_best": 1.2334695174233825,
+   "independent_over_best": 1.6254649447430816,
+   "correlated_over_joint_minus_one": 1.0126639526930603e-09,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.00736840342073943,
+   "width_over_sigma_0.003": {
+    "qiso": 0.9323742604992679,
+    "perp": 0.8297705499074142,
+    "par": 0.98262573673879
+   }
+  },
+  {
+   "bin": "LRG2",
+   "state": "prereconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 739.6506643912908,
+   "joint_fom": 2185.8050221589415,
+   "joint_over_best": 2.955185640180274,
+   "independent_over_best": 3.6136989062358196,
+   "correlated_over_joint_minus_one": 4.518829754829312e-12,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.017961236985809703,
+   "width_over_sigma_0.003": {
+    "qiso": 0.7085363229898949,
+    "perp": 0.3532566252445348,
+    "par": 0.9585459455067042
+   }
+  },
+  {
+   "bin": "LRG2",
+   "state": "postreconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.003",
+   "best_class_fom": 976.3249182289528,
+   "joint_fom": 3097.6935164152223,
+   "joint_over_best": 3.172810053884949,
+   "independent_over_best": 3.8370810054351545,
+   "correlated_over_joint_minus_one": 1.3421961764237267e-08,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.01577973749340186,
+   "width_over_sigma_0.003": {
+    "qiso": 0.7297355209240013,
+    "perp": 0.3280101585802807,
+    "par": 0.9638869553500401
+   }
+  },
+  {
+   "bin": "LRG3",
+   "state": "prereconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.01",
+   "best_class_fom": 556.4394568038041,
+   "joint_fom": 1659.4577735272774,
+   "joint_over_best": 2.9822791199229934,
+   "independent_over_best": 3.4602201067415637,
+   "correlated_over_joint_minus_one": 5.502043265437351e-12,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.021738422739576997,
+   "width_over_sigma_0.003": {
+    "qiso": 0.6877039533756796,
+    "perp": 0.1992491200903591,
+    "par": 0.8510367289988003
+   }
+  },
+  {
+   "bin": "LRG3",
+   "state": "postreconstruction",
+   "classes": [
+    "sigma_0.003",
+    "sigma_0.01",
+    "sigma_0.03"
+   ],
+   "best_class": "sigma_0.01",
+   "best_class_fom": 674.6209247882073,
+   "joint_fom": 2019.9557358630202,
+   "joint_over_best": 2.99420854237092,
+   "independent_over_best": 3.4472952241355936,
+   "correlated_over_joint_minus_one": 1.0550468498848886e-08,
+   "joint_at_least_best": true,
+   "joint_at_most_independent": true,
+   "joint_sigma_qiso": 0.021460014925693684,
+   "width_over_sigma_0.003": {
+    "qiso": 0.691362668523271,
+    "perp": 0.16999411025745248,
+    "par": 0.8481102557508601
+   }
+  }
+ ]
+}

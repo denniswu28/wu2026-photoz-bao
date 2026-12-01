@@ -1159,6 +1159,11 @@ def test_matched_readers_pair_the_density_run_with_the_per_bin_primary(
         for r in result["summary"]
         if r["variant"] == "primary"
     )
+    # The summary also keeps the interval itself, which the paper figure draws.
+    for r in result["summary"]:
+        low, high = r["mean_fit_bounds"]
+        assert low <= r["mean_fit_value"] <= high
+        assert (high - low) / 2 == pytest.approx(r["mean_fit_half_width"])
     assert len(result["pairs"]) == 8 * 2 * 24
     assert all(p["width_ratio_matched_over_primary"] == pytest.approx(1.0) for p in result["pairs"])
     assert all(p["matched_minus_primary"] == 0.0 for p in result["pairs"])

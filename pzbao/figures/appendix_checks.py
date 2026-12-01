@@ -1,6 +1,7 @@
 """Recompute check numbers of the paper (Secs. IV-V, Appendices B and D) from archived run products.
 
-Thirteen read-only checks, each written to paper/figures/source/appendix/:
+Seventeen read-only checks, each written to paper/figures/source/appendix/. All but the last read
+restored runs; the last reads the saved forecast rows of the paper:
 
 - alpha-sn-leave-one-out.json: the leave-one-out spread of alpha_SN for the 50 measurements of
   the independent samples, from each route's saved covariance.npz (Appendix B).
@@ -29,7 +30,15 @@ Thirteen read-only checks, each written to paper/figures/source/appendix/:
 - threshold-interval.json: the reconstruction gain of every main sample against its shot-noise
   level, with the interval of the paired gain over realizations (Sec. IV C).
 - combined-gain-uncertainty.json: the gain in the combined figure of merit with the interval that
-  the 25 realizations leave on it (Sec. IV D).
+  the 25 realizations leave on it, over the classes the saved joint records keep (Sec. IV D).
+- fit-quality.json: the mean reduced chi-squared of the fits to single realizations, from the
+  review profile table of the fit run (Sec. III D).
+- gain-sampling-error.json: the sampling error of every gain of Tables IV and V, from the scatter
+  of the gains between the sampler's ensembles (Sec. IV B).
+- reference-recovery.json: the offsets of both dilations from the true value in the reference
+  fits of the robustness tests, in units of the interval on the side of the truth (Appendix).
+- combined-forecast.json: the combined SPHEREx forecast of samples 1-3 as disjoint classes
+  against its best single class and its bounds, from the saved forecast record (Table VIII).
 
 Restore the runs from the Tier 2 archive, to their original root or with BAO_STORAGE_ROOT and a
 relocation map, as for the figure re-renders.
@@ -319,11 +328,12 @@ def _alpha_perp(qiso, qap):
     return qiso * qap ** (-1.0 / 3.0)
 
 
-def _posterior_draws(run_root, route, names=("qiso", "qap")):
+def _posterior_draws(run_root, route, names=("qiso", "qap"), *, per_ensemble=False):
     """Retained draws of the named parameters of one sampling unit, as load_chain_samples reads them.
 
     load_run cannot open the transfer runs while their predecessors are not restored, so the
-    identity and burn-in come from the run's own run.yaml, analysis.yaml and sampling.json.
+    identity and burn-in come from the run's own run.yaml, analysis.yaml and sampling.json. With
+    per_ensemble, each name maps to the list of its ensembles' draws instead of their union.
     """
     from pzbao.config import same_identity
     from pzbao.sampling import read_chain
@@ -365,6 +375,8 @@ def _posterior_draws(run_root, route, names=("qiso", "qap")):
             raise ValueError(f"{directory}: alpha_perp is not proportional to D_M/r_d")
         for name in names:
             draws[name].append(retained[..., columns.index(name)].ravel())
+    if per_ensemble:
+        return tuple(draws[name] for name in names)
     return tuple(np.concatenate(draws[name]) for name in names)
 
 
@@ -897,6 +909,261 @@ def interval_coverage(core_run):
     }
 
 
+def fit_quality(core_run):
+    """Goodness of fit of the fits to single realizations, from the review profile table.
+
+    Each fit's chi-squared is read once, from its alpha_iso row; the mean over all fits is divided
+    by the degrees of freedom, which every fit must share.
+    """
+    core_run = Path(core_run)
+    mocks = _read_yaml(core_run / "analysis.yaml")["analysis"]["mock_ids"]
+    expected = {"|".join(route) for route in _routes()}
+    fits = [
+        row
+        for row in _review_table(core_run.parent, core_run.name, "profiles")
+        if row["fit_scope"] == "individual" and row["name"] == "qiso"
+    ]
+    if {row["route"] for row in fits} != expected or len(fits) != len(expected) * len(mocks):
+        raise ValueError("profile table does not cover every fit to a single realization")
+    dofs = {int(row["degrees_of_freedom"]) for row in fits}
+    if len(dofs) != 1:
+        raise ValueError("the fits to single realizations differ in their degrees of freedom")
+    (dof,) = dofs
+    chi2 = np.array([float(row["chi2"]) for row in fits])
+    groups = {}
+    for row in fits:
+        groups.setdefault(row["route"], []).append(float(row["chi2"]))
+    reduced = [np.mean(values) / dof for values in groups.values()]
+    return {
+        "definition": (
+            "mean chi-squared of the fits to single realizations divided by their degrees of"
+            " freedom"
+        ),
+        "run": core_run.name,
+        "fits": int(chi2.size),
+        "degrees_of_freedom": dof,
+        "mean_chi2": float(chi2.mean()),
+        "reduced_chi2": float(chi2.mean() / dof),
+        "reduced_chi2_range_over_samples": [float(min(reduced)), float(max(reduced))],
+    }
+
+
+def _gains(pre, post):
+    """The gains of Tables IV and V from the (qiso, qap) draws before and after reconstruction."""
+
+    def widths(qiso, qap):
+        area = np.sqrt(np.linalg.det(np.cov(qiso, qap)))
+        return qiso.std(), _alpha_perp(qiso, qap).std(), area
+
+    before, after = widths(*pre), widths(*post)
+    return {
+        "qiso": before[0] / after[0],
+        "alpha_perp": before[1] / after[1],
+        "fom_2d": before[2] / after[2],
+    }
+
+
+def gain_sampling_error(core_run):
+    """Sampling error of the gains of Tables IV and V, from the scatter between the ensembles.
+
+    Each gain is formed from the retained draws of all ensembles, as in the tables, and again
+    within each ensemble; its sampling error is the standard error of the ensemble values.
+    """
+    core_run = Path(core_run)
+    rows = []
+    for measurement_bin in BINS:
+        for condition in CLASSES:
+            draws = {
+                state: _posterior_draws(
+                    core_run,
+                    {
+                        "tracer": TRACERS[measurement_bin],
+                        "measurement_bin": measurement_bin,
+                        "condition": condition,
+                        "reconstruction_state": state,
+                    },
+                    per_ensemble=True,
+                )
+                for state in STATES
+            }
+            pre, post = (draws[state] for state in STATES)
+            if len(pre[0]) != len(post[0]) or len(pre[0]) < 2:
+                raise ValueError(f"{measurement_bin} {condition}: ensembles differ between states")
+            total = _gains(
+                [np.concatenate(values) for values in pre],
+                [np.concatenate(values) for values in post],
+            )
+            each = [
+                _gains([values[i] for values in pre], [values[i] for values in post])
+                for i in range(len(pre[0]))
+            ]
+            record = {"bin": measurement_bin, "condition": condition, "ensembles": len(each)}
+            for name, gain in total.items():
+                values = np.array([item[name] for item in each])
+                error = values.std(ddof=1) / np.sqrt(values.size)
+                record[name] = {
+                    "gain": float(gain),
+                    "ensemble_gains": values.tolist(),
+                    "standard_error": float(error),
+                    "relative_standard_error": float(error / gain),
+                }
+            rows.append(record)
+            print("gain sampling error", measurement_bin, condition, flush=True)
+    return {
+        "definition": (
+            "gain from all retained draws; standard error = standard deviation of the gains of"
+            " the single ensembles over the square root of their number; fom_2d gain ="
+            " FoM_post / FoM_pre with FoM = det(cov(qiso, qap))^(-1/2)"
+        ),
+        "run": core_run.name,
+        "largest_relative_standard_error": {
+            name: max(row[name]["relative_standard_error"] for row in rows)
+            for name in ("qiso", "alpha_perp", "fom_2d")
+        },
+        "rows": rows,
+    }
+
+
+#: The reference analysis of the robustness tests: sigma_0 = 0.003 after reconstruction.
+REFERENCE = ("sigma_0.003", "postreconstruction")
+
+
+def reference_recovery(core_run):
+    """Offsets of both dilations from the true value in the reference fits to the mean.
+
+    An offset is given in units of the half of the profile-likelihood interval that lies on the
+    side of the true value, from the review profile table of the fit run.
+    """
+    core_run = Path(core_run)
+    profiles = _review_table(core_run.parent, core_run.name, "profiles")
+    rows = []
+    for measurement_bin in BINS:
+        route = "|".join([measurement_bin, *REFERENCE])
+        for parameter in ("qiso", "qap"):
+            fit = _mean_interval(profiles, route, parameter)
+            lower, upper = fit["minos_bounds"]
+            side = upper - fit["value"] if fit["value"] < 1 else fit["value"] - lower
+            rows.append(
+                {
+                    "bin": measurement_bin,
+                    "parameter": parameter,
+                    "value": fit["value"],
+                    "minos_bounds": fit["minos_bounds"],
+                    "usable": fit["usable"],
+                    "offset": fit["value"] - 1,
+                    "offset_in_interval_sides": abs(fit["value"] - 1) / side,
+                }
+            )
+    return {
+        "definition": (
+            "offset = best fit - 1; in units of the half of the profile-likelihood interval"
+            " between the best fit and the true value"
+        ),
+        "run": core_run.name,
+        "reference": dict(zip(("condition", "reconstruction_state"), REFERENCE)),
+        "largest_offset_in_interval_sides": max(row["offset_in_interval_sides"] for row in rows),
+        "rows": rows,
+    }
+
+
+def combined_forecast(paper_dir):
+    """The combined SPHEREx forecast of the paper against its single classes and its bounds.
+
+    Reads the paper's forecast record (its joint_rows: SPHEREx samples 1-3 as disjoint classes in
+    one volume) and checks that the literature rows carry its combined predictions. Per bin and
+    state it reports the joint figure of merit against the best single class and the independent
+    bound, the sensitivity to the cross-damping model, and the widths of alpha_iso, alpha_perp and
+    alpha_par against those of the sigma_0 = 0.003 class.
+    """
+    source = Path(paper_dir) / "figures" / "source"
+    record = json.loads(
+        (source / "forecast" / "spherex-prediction-unreconstructed.json").read_text()
+    )
+    joint_rows = record.get("joint_rows")
+    if not joint_rows:
+        raise ValueError("the forecast record carries no combined forecast")
+    table = json.loads((source / "baseline" / "literature-comparison.json").read_text())
+    for item in table["joint_by_bin"]:
+        for short, state in (
+            ("prerecon", "prereconstruction"),
+            ("postrecon", "postreconstruction"),
+        ):
+            saved = item[short]["spherex_prediction"]
+            row = next(
+                r
+                for r in joint_rows
+                if r["route"]["measurement_bin"] == item["measurement_bin"]
+                and r["route"]["reconstruction_state"] == state
+            )
+            if saved is None or not np.isclose(
+                saved["sigma"], row["prediction"]["sigma_qiso"], rtol=1e-12, atol=0
+            ):
+                raise ValueError(
+                    f"{item['measurement_bin']}: the literature rows do not carry the combined forecast"
+                )
+    gradients = {"qiso": (1.0, 0.0), "perp": (1.0, -1 / 3), "par": (1.0, 2 / 3)}
+
+    def width(covariance, key):
+        gradient = np.array(gradients[key])
+        return float(np.sqrt(gradient @ np.asarray(covariance, dtype=float) @ gradient))
+
+    rows = []
+    for row in joint_rows:
+        models, single = row["models"], row["single"]
+        reference = single["sigma_0.003"]["covariance"]
+        best = single[row["best_class"]]["fom"]
+        rows.append(
+            {
+                "bin": row["route"]["measurement_bin"],
+                "state": row["route"]["reconstruction_state"],
+                "classes": row["classes"],
+                "best_class": row["best_class"],
+                "best_class_fom": best,
+                "joint_fom": models["joint"]["fom"],
+                "joint_over_best": models["joint"]["fom"] / best,
+                "independent_over_best": models["independent"]["fom"] / best,
+                "correlated_over_joint_minus_one": models["correlated"]["fom"]
+                / models["joint"]["fom"]
+                - 1,
+                "joint_at_least_best": row["joint_at_least_best"],
+                "joint_at_most_independent": row["joint_at_most_independent"],
+                "joint_sigma_qiso": width(models["joint"]["covariance"], "qiso"),
+                "width_over_sigma_0.003": {
+                    key: width(models["joint"]["covariance"], key) / width(reference, key)
+                    for key in gradients
+                },
+            }
+        )
+    return {
+        "definition": (
+            "combined post- and pre-reconstruction SPHEREx forecast of SPHEREx samples 1-3 as "
+            "disjoint classes (multi-class Gaussian Fisher, one survey) against its best single "
+            "class, the independent-class variant and the fully correlated cross-damping variant; "
+            "widths relative to the sigma_0 = 0.003 class"
+        ),
+        "forecast_record": "figures/source/forecast/spherex-prediction-unreconstructed.json",
+        "largest_correlated_over_joint_minus_one": max(
+            abs(row["correlated_over_joint_minus_one"]) for row in rows
+        ),
+        "rows": rows,
+    }
+
+
+def combined_classes(paper_dir):
+    """The classes each bin's combination keeps, from the paper's saved joint records."""
+    rows = json.loads(
+        (Path(paper_dir) / "figures" / "source" / "baseline" / "joint-constraint.json").read_text()
+    )
+    classes = {}
+    for row in rows:
+        name = row["route"]["measurement_bin"]
+        if classes.setdefault(name, row["tiers"]) != row["tiers"]:
+            raise ValueError(f"{name}: the states combine different classes")
+    if set(classes) != set(BINS):
+        raise ValueError("the saved joint records do not cover every bin")
+    return classes
+
+
 def _mock_fits(core_run, measurement_bin, condition, state):
     """Best fits and errors of the dilations in the fits to the single realizations of one route."""
     from pzbao.figures.data import interval
@@ -999,7 +1266,7 @@ def threshold_interval(core_run, *, resamples=4000, seed=20260615):
     }
 
 
-def combined_gain_uncertainty(core_run, *, resamples=4000):
+def combined_gain_uncertainty(core_run, *, classes=None, resamples=4000):
     """Uncertainty of the gain in the combined figure of merit from the 25 realizations.
 
     The combination of the four redshift precision classes with redshift errors is the one of
@@ -1008,16 +1275,18 @@ def combined_gain_uncertainty(core_run, *, resamples=4000):
     from a finite ensemble. Each resample draws realizations with replacement, the same ones
     before and after reconstruction, re-measures both correlations and recombines; the jackknife
     leaves one realization out at a time. The class posteriors stay fixed, so the interval does
-    not include their own uncertainty.
+    not include their own uncertainty. ``classes`` maps each bin to the classes its combination
+    keeps (combined_classes); by default every class with redshift errors enters.
     """
     from pzbao.fitting import combine_tier_posteriors, estimate_correlation
 
     core_run = Path(core_run)
-    classes = [condition for condition in CLASSES if condition != "native"]
+    every = [condition for condition in CLASSES if condition != "native"]
+    kept = {name: list(every) for name in BINS} if classes is None else dict(classes)
     seed = int(_read_yaml(core_run / "analysis.yaml")["fitting"]["sampling"]["seed"])
     rng = np.random.default_rng(seed)
 
-    def gain(means, covariances, estimates, chosen):
+    def gain(means, covariances, estimates, chosen, classes):
         foms = []
         for state in STATES:
             record = combine_tier_posteriors(
@@ -1028,6 +1297,7 @@ def combined_gain_uncertainty(core_run, *, resamples=4000):
 
     rows = []
     for measurement_bin in BINS:
+        classes = kept[measurement_bin]
         means, covariances, fits, combination = {}, {}, {}, {}
         for state in STATES:
             draws = []
@@ -1055,7 +1325,7 @@ def combined_gain_uncertainty(core_run, *, resamples=4000):
             )
             for state in STATES
         }
-        point, foms = gain(means, covariances, estimates, estimates)
+        point, foms = gain(means, covariances, estimates, estimates, classes)
         for state in STATES:
             record = combine_tier_posteriors(
                 classes, means[state], covariances[state], estimate_correlation(estimates[state])
@@ -1070,7 +1340,11 @@ def combined_gain_uncertainty(core_run, *, resamples=4000):
             index = rng.integers(0, len(used), len(used))
             try:
                 value = gain(
-                    means, covariances, estimates, {s: estimates[s][index] for s in STATES}
+                    means,
+                    covariances,
+                    estimates,
+                    {s: estimates[s][index] for s in STATES},
+                    classes,
                 )[0]
             except ValueError:
                 value = np.nan
@@ -1086,6 +1360,7 @@ def combined_gain_uncertainty(core_run, *, resamples=4000):
                     covariances,
                     estimates,
                     {s: np.delete(estimates[s], i, axis=0) for s in STATES},
+                    classes,
                 )[0]
                 for i in range(len(used))
             ]
@@ -1151,7 +1426,13 @@ def main():
         "convergence": lambda: convergence(args.core_run),
         "interval-coverage": lambda: interval_coverage(args.core_run),
         "threshold-interval": lambda: threshold_interval(args.core_run),
-        "combined-gain-uncertainty": lambda: combined_gain_uncertainty(args.core_run),
+        "combined-gain-uncertainty": lambda: combined_gain_uncertainty(
+            args.core_run, classes=combined_classes(args.paper_dir)
+        ),
+        "fit-quality": lambda: fit_quality(args.core_run),
+        "gain-sampling-error": lambda: gain_sampling_error(args.core_run),
+        "reference-recovery": lambda: reference_recovery(args.core_run),
+        "combined-forecast": lambda: combined_forecast(args.paper_dir),
     }
     # The runs each product reads.
     needs = {
@@ -1168,6 +1449,10 @@ def main():
         "interval-coverage": ("core_run",),
         "threshold-interval": ("core_run",),
         "combined-gain-uncertainty": ("core_run",),
+        "fit-quality": ("core_run",),
+        "gain-sampling-error": ("core_run",),
+        "reference-recovery": ("core_run",),
+        "combined-forecast": (),
     }
     parser.add_argument(
         "--products",

@@ -1,7 +1,1330 @@
 {
-  "started_utc": "2026-11-22T02:33:18.232599+00:00",
-  "finished_utc": "2026-11-22T02:37:46.480566+00:00",
-  "slurm_job_id": "24753926",
+  "joint_rows": [
+    {
+      "route": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "reconstruction_state": "prereconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.000766230729676926,
+              0.001206209904837667
+            ],
+            [
+              0.0012062099048376672,
+              0.010269924935562193
+            ]
+          ],
+          "fom": 394.84723263995517
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.007590267999507782,
+              0.02515712291904095
+            ],
+            [
+              0.025157122919040948,
+              0.09855421997651895
+            ]
+          ],
+          "fom": 93.1807799013761
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              6.546046766119814,
+              19.887347153820215
+            ],
+            [
+              19.88734715382022,
+              60.4570567603447
+            ]
+          ],
+          "fom": 2.007465276245998
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.0007552541587753333,
+              0.0012147193015677874
+            ],
+            [
+              0.0012147193015677876,
+              0.010209207244522381
+            ]
+          ],
+          "fom": 400.48076143247505,
+          "condition_number": 16596.75442252933
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.0006320707442585636,
+              0.0014526308814016033
+            ],
+            [
+              0.0014526308814016037,
+              0.008061169140688761
+            ]
+          ],
+          "fom": 578.7900929273662,
+          "condition_number": 13656.269420827944
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0007552541587754427,
+              0.0012147193015673915
+            ],
+            [
+              0.0012147193015673915,
+              0.010209207244521814
+            ]
+          ],
+          "fom": 400.48076143242207,
+          "condition_number": 16596.754421215148
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 6.979117818482088,
+          "sigma_parallel": 11.279616092479875,
+          "pairwise_photoz": 13.600999134770973
+        },
+        "sigma_0.01": {
+          "sigma_perp": 6.979552873338559,
+          "sigma_parallel": 11.279895105100383,
+          "pairwise_photoz": 45.3349560643376
+        },
+        "sigma_0.03": {
+          "sigma_perp": 6.983283101662086,
+          "sigma_parallel": 11.282284019383113,
+          "pairwise_photoz": 135.96087927191317
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 8.173376575462757e-09,
+        "sigma_0.003xsigma_0.03": 8.173376575462755e-09,
+        "sigma_0.01xsigma_0.03": 8.173376575462757e-09
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.027481887831357826,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS1",
+        "reconstruction_state": "postreconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.0007881790552052344,
+              0.0020836810094665374
+            ],
+            [
+              0.002083681009466537,
+              0.01041823433709779
+            ]
+          ],
+          "fom": 508.34777583505456
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.007030229971850674,
+              0.02283526065862273
+            ],
+            [
+              0.022835260658622732,
+              0.08141478272969914
+            ]
+          ],
+          "fom": 140.14413384618595
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              5.322028994407863,
+              16.105552614457764
+            ],
+            [
+              16.105552614457768,
+              48.757044672175496
+            ]
+          ],
+          "fom": 3.2012432885646076
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.0007813133549765506,
+              0.002073676670485432
+            ],
+            [
+              0.0020736766704854315,
+              0.010306916417125304
+            ]
+          ],
+          "fom": 516.2053388019599,
+          "condition_number": 15294.712599428824
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.0006934104456444455,
+              0.002015692754185026
+            ],
+            [
+              0.0020156927541850264,
+              0.00838283869541846
+            ]
+          ],
+          "fom": 755.9871298301572,
+          "condition_number": 13001.566575182247
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0007813133549765366,
+              0.002073676670485498
+            ],
+            [
+              0.002073676670485498,
+              0.010306916417122643
+            ]
+          ],
+          "fom": 516.2053388021318,
+          "condition_number": 15294.712599165274
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 4.4675929949122395,
+          "sigma_parallel": 13.0,
+          "pairwise_photoz": 13.600999134770973
+        },
+        "sigma_0.01": {
+          "sigma_perp": 4.466490488504433,
+          "sigma_parallel": 13.0,
+          "pairwise_photoz": 45.3349560643376
+        },
+        "sigma_0.03": {
+          "sigma_perp": 4.468385449293765,
+          "sigma_parallel": 13.0,
+          "pairwise_photoz": 135.96087927191317
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 8.173376575462757e-09,
+        "sigma_0.003xsigma_0.03": 8.173376575462755e-09,
+        "sigma_0.01xsigma_0.03": 8.173376575462757e-09
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.027951983024045907,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "reconstruction_state": "prereconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.00011124589294526918,
+              0.00019322594313215201
+            ],
+            [
+              0.00019322594313215193,
+              0.0014976319776477652
+            ]
+          ],
+          "fom": 2781.3303035471754
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.0016533245107124925,
+              0.005335779648196097
+            ],
+            [
+              0.005335779648196097,
+              0.01931771245531651
+            ]
+          ],
+          "fom": 536.9904063489205
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              2.535729182225133,
+              7.686494692079436
+            ],
+            [
+              7.686494692079436,
+              23.305144148644512
+            ]
+          ],
+          "fom": 8.66021214984655
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.0001102731987341795,
+              0.0001946304053806162
+            ],
+            [
+              0.0001946304053806162,
+              0.0014838041860776728
+            ]
+          ],
+          "fom": 2820.0601321954236,
+          "condition_number": 10091.315463972294
+        },
+        "independent": {
+          "covariance": [
+            [
+              9.640668613498199e-05,
+              0.00022783201277451438
+            ],
+            [
+              0.00022783201277451435,
+              0.0011930841448780595
+            ]
+          ],
+          "fom": 3980.4999228541337,
+          "condition_number": 3296.495103081127
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.00011027319873436736,
+              0.00019463040537955024
+            ],
+            [
+              0.00019463040537955024,
+              0.0014838041860813567
+            ]
+          ],
+          "fom": 2820.06013218309,
+          "condition_number": 10091.315458695222
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 6.420624778259769,
+          "sigma_parallel": 10.854373989886305,
+          "pairwise_photoz": 14.134312953067761
+        },
+        "sigma_0.01": {
+          "sigma_perp": 6.421050345976042,
+          "sigma_parallel": 10.854748267161078,
+          "pairwise_photoz": 47.113335881357486
+        },
+        "sigma_0.03": {
+          "sigma_perp": 6.4292889933353505,
+          "sigma_parallel": 10.861979127595362,
+          "pairwise_photoz": 141.27928860692677
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 1.216207585099363e-09,
+        "sigma_0.003xsigma_0.03": 1.216207585099363e-09,
+        "sigma_0.01xsigma_0.03": 1.216207585099363e-09
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.010501104643521057,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "BGS_BRIGHT-21.5",
+        "measurement_bin": "BGS2",
+        "reconstruction_state": "postreconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              6.0606666322842675e-05,
+              0.00012286982286456894
+            ],
+            [
+              0.00012286982286456894,
+              0.0008219853370224624
+            ]
+          ],
+          "fom": 5366.673236472225
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.0013870124279543173,
+              0.004429889482853975
+            ],
+            [
+              0.004429889482853976,
+              0.015188513319267455
+            ]
+          ],
+          "fom": 832.5428202244156
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              1.9710386912024762,
+              5.957619145445713
+            ],
+            [
+              5.9576191454457135,
+              18.010109375090025
+            ]
+          ],
+          "fom": 13.612652121197108
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              6.012898853152628e-05,
+              0.0001231315910617953
+            ],
+            [
+              0.00012313159106179528,
+              0.0008132457057003338
+            ]
+          ],
+          "fom": 5444.258084681171,
+          "condition_number": 9676.269857476254
+        },
+        "independent": {
+          "covariance": [
+            [
+              5.5025162708459996e-05,
+              0.0001381511323557264
+            ],
+            [
+              0.0001381511323557264,
+              0.0006723583439824924
+            ]
+          ],
+          "fom": 7472.077944687218,
+          "condition_number": 4538.000085059493
+        },
+        "correlated": {
+          "covariance": [
+            [
+              6.012898853073375e-05,
+              0.00012313159106397794
+            ],
+            [
+              0.0001231315910639779,
+              0.0008132457056860362
+            ]
+          ],
+          "fom": 5444.258084845904,
+          "condition_number": 9676.26985714573
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 4.122747582088328,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 14.134312953067761
+        },
+        "sigma_0.01": {
+          "sigma_perp": 4.11305279715101,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 47.113335881357486
+        },
+        "sigma_0.03": {
+          "sigma_perp": 4.118293027492765,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 141.27928860692677
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 1.216207585099363e-09,
+        "sigma_0.003xsigma_0.03": 1.216207585099363e-09,
+        "sigma_0.01xsigma_0.03": 1.216207585099363e-09
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.007754288396205436,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "reconstruction_state": "prereconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              9.956627000695232e-05,
+              0.00016195222507759505
+            ],
+            [
+              0.00016195222507759503,
+              0.0010207863142656448
+            ]
+          ],
+          "fom": 3641.6074121070387
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.0015881455017930438,
+              0.004925805654919792
+            ],
+            [
+              0.004925805654919791,
+              0.01619201590146266
+            ]
+          ],
+          "fom": 829.9638716138162
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              1.4634856035369281,
+              4.431176386710635
+            ],
+            [
+              4.431176386710634,
+              13.419039649875891
+            ]
+          ],
+          "fom": 17.54880052193418
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              8.725734158858582e-05,
+              0.00017543752632556212
+            ],
+            [
+              0.00017543752632556212,
+              0.000956054768315609
+            ]
+          ],
+          "fom": 4358.365152314609,
+          "condition_number": 8391.960081662677
+        },
+        "independent": {
+          "covariance": [
+            [
+              8.210448969508159e-05,
+              0.00019789017149826241
+            ],
+            [
+              0.00019789017149826241,
+              0.000825993296047807
+            ]
+          ],
+          "fom": 5907.215765255234,
+          "condition_number": 2375.1867570474274
+        },
+        "correlated": {
+          "covariance": [
+            [
+              8.725734158858989e-05,
+              0.0001754375263255676
+            ],
+            [
+              0.0001754375263255676,
+              0.0009560547683156182
+            ]
+          ],
+          "fom": 4358.3651523144945,
+          "condition_number": 8391.960081676967
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 5.8153010886436585,
+          "sigma_parallel": 10.247758188823896,
+          "pairwise_photoz": 14.434626916036988
+        },
+        "sigma_0.01": {
+          "sigma_perp": 5.815354830090936,
+          "sigma_parallel": 10.247818445116922,
+          "pairwise_photoz": 48.11537636636518
+        },
+        "sigma_0.03": {
+          "sigma_perp": 5.815669961376721,
+          "sigma_parallel": 10.248171756289,
+          "pairwise_photoz": 144.34530735370106
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 5.911635531130975e-10,
+        "sigma_0.003xsigma_0.03": 5.911635531130975e-10,
+        "sigma_0.01xsigma_0.03": 5.911635531130974e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.009341163824095252,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG1",
+        "reconstruction_state": "postreconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              6.245486006037781e-05,
+              0.00010749580526372236
+            ],
+            [
+              0.00010749580526372238,
+              0.0006302674091061677
+            ]
+          ],
+          "fom": 5996.74785981511
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.0013996350854269893,
+              0.004328986875046651
+            ],
+            [
+              0.0043289868750466505,
+              0.013896087539461895
+            ]
+          ],
+          "fom": 1187.346780717442
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              1.1948857793960896,
+              3.6097754094081522
+            ],
+            [
+              3.6097754094081522,
+              10.906483591522225
+            ]
+          ],
+          "fom": 25.618798983055605
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              5.4293368970764535e-05,
+              0.00011613474928005151
+            ],
+            [
+              0.00011613474928005151,
+              0.0005850541458617231
+            ]
+          ],
+          "fom": 7396.805688755846,
+          "condition_number": 7429.034388019224
+        },
+        "independent": {
+          "covariance": [
+            [
+              5.2659327297127895e-05,
+              0.00012985274618969544
+            ],
+            [
+              0.00012985274618969544,
+              0.0005200696907200315
+            ]
+          ],
+          "fom": 9747.503428592561,
+          "condition_number": 2097.3051109081657
+        },
+        "correlated": {
+          "covariance": [
+            [
+              5.429336905855003e-05,
+              0.00011613474962040004
+            ],
+            [
+              0.00011613474962040001,
+              0.000585054145689986
+            ]
+          ],
+          "fom": 7396.805696246325,
+          "condition_number": 7429.034408780685
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 3.8136122870257463,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 14.434626916036988
+        },
+        "sigma_0.01": {
+          "sigma_perp": 3.7342717456430163,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 48.11537636636518
+        },
+        "sigma_0.03": {
+          "sigma_perp": 3.730640462518836,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 144.34530735370106
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 5.911635531130975e-10,
+        "sigma_0.003xsigma_0.03": 5.911635531130975e-10,
+        "sigma_0.01xsigma_0.03": 5.911635531130974e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.00736840342073943,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "reconstruction_state": "prereconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.0006426111368210881,
+              0.0006064143021893222
+            ],
+            [
+              0.0006064143021893222,
+              0.003416707300991598
+            ]
+          ],
+          "fom": 739.6506643912908
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.004516944339362951,
+              0.013457806233080058
+            ],
+            [
+              0.013457806233080054,
+              0.040887373460367984
+            ]
+          ],
+          "fom": 529.0012056718136
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              1.0434627011986062,
+              3.1566847946457726
+            ],
+            [
+              3.156684794645773,
+              9.550967387123864
+            ]
+          ],
+          "fom": 26.543450530782614
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.00032260603406041846,
+              0.000846985799807418
+            ],
+            [
+              0.000846985799807418,
+              0.0028725090986963576
+            ]
+          ],
+          "fom": 2185.8050221589415,
+          "condition_number": 4582.317348252057
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.00032904323241578145,
+              0.0008848893714301095
+            ],
+            [
+              0.0008848893714301096,
+              0.002805107731781199
+            ]
+          ],
+          "fom": 2672.8747969074047,
+          "condition_number": 1306.9192186508699
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0003226060340602565,
+              0.0008469857998080779
+            ],
+            [
+              0.0008469857998080777,
+              0.0028725090986954005
+            ]
+          ],
+          "fom": 2185.8050221688186,
+          "condition_number": 4582.317348248463
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 5.27921002325732,
+          "sigma_parallel": 9.59375968515404,
+          "pairwise_photoz": 14.464477502520056
+        },
+        "sigma_0.01": {
+          "sigma_perp": 5.279515443188772,
+          "sigma_parallel": 9.594161323213367,
+          "pairwise_photoz": 48.215074751775184
+        },
+        "sigma_0.03": {
+          "sigma_perp": 5.283225416060389,
+          "sigma_parallel": 9.59903752938261,
+          "pairwise_photoz": 144.650625328725
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 3.815676715391317e-10,
+        "sigma_0.003xsigma_0.03": 3.815676715391317e-10,
+        "sigma_0.01xsigma_0.03": 3.815676715391316e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.017961236985809703,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG2",
+        "reconstruction_state": "postreconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.003",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.00046759361793165906,
+              0.00047632136122376074
+            ],
+            [
+              0.00047632136122376074,
+              0.0027287977838899194
+            ]
+          ],
+          "fom": 976.3249182289528
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.003873076011865382,
+              0.011618605523590068
+            ],
+            [
+              0.011618605523590068,
+              0.03536741837490368
+            ]
+          ],
+          "fom": 709.1119004848849
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              0.8759883860423531,
+              2.6453398481940695
+            ],
+            [
+              2.645339848194069,
+              7.989344085972943
+            ]
+          ],
+          "fom": 36.52168038753726
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.0002490001153606724,
+              0.000675802295655964
+            ],
+            [
+              0.0006758022956559641,
+              0.0022526978830482423
+            ]
+          ],
+          "fom": 3097.6935164152223,
+          "condition_number": 4299.798585277202
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.0002537835403988349,
+              0.0007000544394061205
+            ],
+            [
+              0.0007000544394061204,
+              0.002211846474889453
+            ]
+          ],
+          "fom": 3746.237798869345,
+          "condition_number": 1215.2406078805625
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0002490001166156073,
+              0.0006758023017531301
+            ],
+            [
+              0.0006758023017531301,
+              0.0022526978935561693
+            ]
+          ],
+          "fom": 3097.6935579923465,
+          "condition_number": 4299.798731102942
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 4.069856088172108,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 14.464477502520056
+        },
+        "sigma_0.01": {
+          "sigma_perp": 3.4318065995319174,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 48.215074751775184
+        },
+        "sigma_0.03": {
+          "sigma_perp": 3.3952773983556965,
+          "sigma_parallel": 8.0,
+          "pairwise_photoz": 144.650625328725
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 3.815676715391317e-10,
+        "sigma_0.003xsigma_0.03": 3.815676715391317e-10,
+        "sigma_0.01xsigma_0.03": 3.815676715391316e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.01577973749340186,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "reconstruction_state": "prereconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.01",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.000999201364026037,
+              6.272682639508724e-05
+            ],
+            [
+              6.272682639508735e-05,
+              0.010993509388171698
+            ]
+          ],
+          "fom": 301.7748965094485
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.002458238348149026,
+              0.007541059630757143
+            ],
+            [
+              0.007541059630757143,
+              0.024447301917803956
+            ]
+          ],
+          "fom": 556.4394568038041
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              0.7899589537876404,
+              2.3903223057745966
+            ],
+            [
+              2.390322305774597,
+              7.234006681516532
+            ]
+          ],
+          "fom": 32.83325443712105
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.00047255902320455834,
+              0.0013486705849199909
+            ],
+            [
+              0.0013486705849199906,
+              0.004617511895211706
+            ]
+          ],
+          "fom": 1659.4577735272774,
+          "condition_number": 2763.5481727992246
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.0004595736393581729,
+              0.0013264632013673353
+            ],
+            [
+              0.0013264632013673357,
+              0.004415509303838203
+            ]
+          ],
+          "fom": 1925.4029966168766,
+          "condition_number": 1100.7568600399934
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0004725590232040185,
+              0.0013486705849194342
+            ],
+            [
+              0.001348670584919434,
+              0.004617511895205347
+            ]
+          ],
+          "fom": 1659.4577735364078,
+          "condition_number": 2763.548172777737
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 4.886254794879488,
+          "sigma_parallel": 9.051490304271981,
+          "pairwise_photoz": 14.349340866405843
+        },
+        "sigma_0.01": {
+          "sigma_perp": 4.885515345735996,
+          "sigma_parallel": 9.05042343893827,
+          "pairwise_photoz": 47.83005727789023
+        },
+        "sigma_0.03": {
+          "sigma_perp": 4.880956757104425,
+          "sigma_parallel": 9.04384266956529,
+          "pairwise_photoz": 143.4701293185873
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 2.909489377890484e-10,
+        "sigma_0.003xsigma_0.03": 2.909489377890483e-10,
+        "sigma_0.01xsigma_0.03": 2.909489377890483e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.021738422739576997,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    },
+    {
+      "route": {
+        "tracer": "LRG",
+        "measurement_bin": "LRG3",
+        "reconstruction_state": "postreconstruction"
+      },
+      "classes": [
+        "sigma_0.003",
+        "sigma_0.01",
+        "sigma_0.03"
+      ],
+      "best_class": "sigma_0.01",
+      "single": {
+        "sigma_0.003": {
+          "covariance": [
+            [
+              0.0009634921682723279,
+              0.0001300038034852253
+            ],
+            [
+              0.0001300038034852253,
+              0.010646851306938605
+            ]
+          ],
+          "fom": 312.48082357199553
+        },
+        "sigma_0.01": {
+          "covariance": [
+            [
+              0.002355229774846599,
+              0.007240156337812926
+            ],
+            [
+              0.007240156337812928,
+              0.023189719742620563
+            ]
+          ],
+          "fom": 674.6209247882073
+        },
+        "sigma_0.03": {
+          "covariance": [
+            [
+              0.7014671744858451,
+              2.119382474834613
+            ],
+            [
+              2.1193824748346124,
+              6.404205388463721
+            ]
+          ],
+          "fom": 42.341570214308646
+        }
+      },
+      "models": {
+        "joint": {
+          "covariance": [
+            [
+              0.00046053224061099574,
+              0.0013412122767749082
+            ],
+            [
+              0.001341212276774908,
+              0.004438202028914635
+            ]
+          ],
+          "fom": 2019.9557358630202,
+          "condition_number": 2585.122033042906
+        },
+        "independent": {
+          "covariance": [
+            [
+              0.00044810463668721684,
+              0.0013141236216148056
+            ],
+            [
+              0.0013141236216148054,
+              0.004266448049412762
+            ]
+          ],
+          "fom": 2325.6174921243246,
+          "condition_number": 1019.8472085130489
+        },
+        "correlated": {
+          "covariance": [
+            [
+              0.0004605322459935271,
+              0.0013412122987387814
+            ],
+            [
+              0.001341212298738781,
+              0.004438202093744305
+            ]
+          ],
+          "fom": 2019.9557571744995,
+          "condition_number": 2585.1221913818595
+        }
+      },
+      "joint_at_least_best": true,
+      "joint_at_most_independent": true,
+      "damping": {
+        "sigma_0.003": {
+          "sigma_perp": 4.615813404729758,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 14.349340866405843
+        },
+        "sigma_0.01": {
+          "sigma_perp": 3.255920773029245,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 47.83005727789023
+        },
+        "sigma_0.03": {
+          "sigma_perp": 3.1484796449765544,
+          "sigma_parallel": 9.0,
+          "pairwise_photoz": 143.4701293185873
+        }
+      },
+      "cross_signal_moments": {
+        "sigma_0.003xsigma_0.01": 2.909489377890484e-10,
+        "sigma_0.003xsigma_0.03": 2.909489377890483e-10,
+        "sigma_0.01xsigma_0.03": 2.909489377890483e-10
+      },
+      "n_realizations_normalization": 1,
+      "prediction": {
+        "kind": "multi_class_forecast",
+        "sigma_qiso": 0.021460014925693684,
+        "classes": [
+          "sigma_0.003",
+          "sigma_0.01",
+          "sigma_0.03"
+        ]
+      }
+    }
+  ],
+  "joint_definition": "multi-class Gaussian Fisher forecast of the tiers standing for SPHEREx samples 1-3 as disjoint classes in one volume at their target densities over the configured sky fraction, one survey: shared dilations, per-class bias, damping and broadband with their priors, cross-class signal covariance at the pair damping (joint); no cross covariance (independent) and fully correlated signal (correlated) bracket it",
+  "started_utc": "2026-11-30T19:22:06.142038+00:00",
+  "finished_utc": "2026-11-30T19:33:50.925542+00:00",
+  "slurm_job_id": "24874637",
   "fit_run": "<storage>/runs/core-sensitivity/unified-fit-v3--primary",
   "density_run": null,
   "matched_record": "<checkout>/paper/figures/source/forecast/spherex-prediction.json",
@@ -12,7 +1335,7 @@
     "analysis_config_sha256": "f47cc6ad34a372a1f8386c16a446c460650196d78d73d1f2109e800e44f09063"
   },
   "renderer_checkout": "<checkout>",
-  "renderer_commit": "c3a32fd6ef42badc0a25ca8ca4e9509e0e13fb86",
+  "renderer_commit": "775541b971ae3423987ce6f73f7a632e75a07fc3",
   "renderer_diff": "",
   "method": "matched V_eff pipeline (median usable single-realization Minos half-width) where the density run attains at least the pipeline V_eff fraction; otherwise the conditional density-and-area forecast (exploratory revisions 2.11-F1/F3) at the condition's target density and the configured sky fraction, one survey (n_realizations=1)",
   "prereconstruction_damping": "unreconstructed: the transverse formula in the limit S -> 0, parallel = (1 + f) transverse",
@@ -26,24 +1349,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.06771716344648947,
-          "qap": 0.2465658755629343
+          "qiso": 0.0677171634464896,
+          "qap": 0.24656587556293086
         },
-        "fom": 62.91791083586968
+        "fom": 62.917910835871915
       },
       "target": {
         "sigma": {
-          "qiso": 0.055939983946467466,
-          "qap": 0.2078613766873356
+          "qiso": 0.0559399839464685,
+          "qap": 0.2078613766873299
         },
-        "fom": 92.9221107746726
+        "fom": 92.92211077467721
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.028133837945797185,
-          "qap": 0.1052950996268755
+          "qiso": 0.028133837945797595,
+          "qap": 0.1052950996268708
         },
-        "fom": 365.9706263115371
+        "fom": 365.97062631155984
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004497972597008664,
@@ -56,7 +1379,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.028133837945797185,
+        "sigma_qiso": 0.028133837945797595,
         "veff_fraction": null
       }
     },
@@ -67,24 +1390,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.07321935927390015,
+          "qiso": 0.07321935927390016,
           "qap": 0.27941998532518825
         },
-        "fom": 57.050454179365005
+        "fom": 57.05045417936498
       },
       "target": {
         "sigma": {
-          "qiso": 0.05746885142551748,
-          "qap": 0.22400094080267077
+          "qiso": 0.05746885142551734,
+          "qap": 0.22400094080267047
         },
-        "fom": 108.30982888083358
+        "fom": 108.30982888083396
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.0290686189642582,
+          "qiso": 0.029068618964258188,
           "qap": 0.11377865225978448
         },
-        "fom": 425.67399159976407
+        "fom": 425.67399159976435
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004497972597008664,
@@ -97,7 +1420,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.0290686189642582,
+        "sigma_qiso": 0.029068618964258188,
         "veff_fraction": null
       }
     },
@@ -108,24 +1431,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.0786611134222509,
-          "qap": 0.2854557754795338
+          "qiso": 0.07866111342225089,
+          "qap": 0.2854557754795339
         },
-        "fom": 49.924998358831694
+        "fom": 49.92499835883171
       },
       "target": {
         "sigma": {
-          "qiso": 0.05496352285723854,
-          "qap": 0.20019782304352612
+          "qiso": 0.05496352285723862,
+          "qap": 0.2001978230435266
         },
-        "fom": 100.3094031254146
+        "fom": 100.30940312541429
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.02768087299340329,
-          "qap": 0.10134063812490095
+          "qiso": 0.027680872993403334,
+          "qap": 0.10134063812490127
         },
-        "fom": 394.8472326399573
+        "fom": 394.84723263995517
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00045034487593142254,
@@ -138,7 +1461,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.02768087299340329,
+        "sigma_qiso": 0.027680872993403334,
         "veff_fraction": null
       }
     },
@@ -149,24 +1472,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.08409384609171314,
-          "qap": 0.3096885521998028
+          "qiso": 0.08409384609171315,
+          "qap": 0.30968855219980285
         },
-        "fom": 48.3126343973699
+        "fom": 48.31263439736988
       },
       "target": {
         "sigma": {
-          "qiso": 0.05542914086517666,
-          "qap": 0.20077496472959888
+          "qiso": 0.05542914086517654,
+          "qap": 0.2007749647295984
         },
         "fom": 129.55276385227256
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.02807452680287299,
-          "qap": 0.10206975231231757
+          "qiso": 0.028074526802873,
+          "qap": 0.10206975231231724
         },
-        "fom": 508.34777583505576
+        "fom": 508.34777583505456
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00045034487593142254,
@@ -179,7 +1502,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.02807452680287299,
+        "sigma_qiso": 0.028074526802873,
         "veff_fraction": null
       }
     },
@@ -190,24 +1513,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.3879427797087959,
-          "qap": 1.3036099763111395
+          "qiso": 0.38794277970879437,
+          "qap": 1.3036099763111348
         },
-        "fom": 6.905931782024015
+        "fom": 6.905931782024044
       },
       "target": {
         "sigma": {
-          "qiso": 0.17357366762991114,
-          "qap": 0.6265369685167282
+          "qiso": 0.17357366762991633,
+          "qap": 0.6265369685167473
         },
-        "fom": 23.547485239137938
+        "fom": 23.547485239137455
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.08712214413974678,
-          "qap": 0.31393346425080865
+          "qiso": 0.08712214413975233,
+          "qap": 0.3139334642508169
         },
-        "fom": 93.18077990138511
+        "fom": 93.1807799013761
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004543253103236729,
@@ -220,7 +1543,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.08712214413974678,
+        "sigma_qiso": 0.08712214413975233,
         "veff_fraction": null
       }
     },
@@ -231,24 +1554,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.3964441241691606,
-          "qap": 1.3195475096420728
+          "qiso": 0.3964441241691607,
+          "qap": 1.3195475096420717
         },
-        "fom": 7.4924370492901335
+        "fom": 7.492437049290154
       },
       "target": {
         "sigma": {
-          "qiso": 0.16676063865643953,
-          "qap": 0.5684921870487766
+          "qiso": 0.16676063865644622,
+          "qap": 0.5684921870488145
         },
-        "fom": 35.40285558274828
+        "fom": 35.40285558274748
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.08384646666289244,
-          "qap": 0.28533275789804446
+          "qiso": 0.08384646666288732,
+          "qap": 0.28533275789803586
         },
-        "fom": 140.14413384617364
+        "fom": 140.14413384618595
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004543253103236729,
@@ -261,7 +1584,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.08384646666289244,
+        "sigma_qiso": 0.08384646666288732,
         "veff_fraction": null
       }
     },
@@ -272,24 +1595,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 12.117630660127562,
-          "qap": 36.9877139619426
+          "qiso": 12.1176306601227,
+          "qap": 36.98771396192775
         },
-        "fom": 0.13205005507074183
+        "fom": 0.13205005507067952
       },
       "target": {
         "sigma": {
-          "qiso": 5.075080699714927,
-          "qap": 15.420021407779817
+          "qiso": 5.0750806996597095,
+          "qap": 15.420021407612566
         },
-        "fom": 0.5073549566212311
+        "fom": 0.5073549566266555
       },
       "target_area": {
         "sigma": {
-          "qiso": 2.5585243336959467,
-          "qap": 7.775413607023835
+          "qiso": 2.5585243336970267,
+          "qap": 7.775413607027262
         },
-        "fom": 2.007465276246281
+        "fom": 2.007465276245998
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00048322636989450924,
@@ -302,7 +1625,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 2.5585243336959467,
+        "sigma_qiso": 2.5585243336970267,
         "veff_fraction": null
       }
     },
@@ -313,24 +1636,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 11.816415214030863,
-          "qap": 36.02248501439688
+          "qiso": 11.816415214033443,
+          "qap": 36.02248501440475
         },
-        "fom": 0.1490855199043771
+        "fom": 0.14908551990418678
       },
       "target": {
         "sigma": {
-          "qiso": 4.576071894557929,
-          "qap": 13.848725559688724
+          "qiso": 4.576071894542686,
+          "qap": 13.848725559642837
         },
-        "fom": 0.8086563558104287
+        "fom": 0.8086563558131223
       },
       "target_area": {
         "sigma": {
-          "qiso": 2.306952317323542,
-          "qap": 6.982624483111231
+          "qiso": 2.3069523173242796,
+          "qap": 6.982624483113459
         },
-        "fom": 3.2012432885643904
+        "fom": 3.2012432885646076
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00048322636989450924,
@@ -343,7 +1666,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 2.306952317323542,
+        "sigma_qiso": 2.3069523173242796,
         "veff_fraction": null
       }
     },
@@ -354,24 +1677,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.024989067247471613,
+          "qiso": 0.024989067247471648,
           "qap": 0.09115767550540906
         },
-        "fom": 461.64841082937556
+        "fom": 461.6484108293749
       },
       "target": {
         "sigma": {
-          "qiso": 0.021801555234355573,
+          "qiso": 0.021801555234355587,
           "qap": 0.08099129854061259
         },
-        "fom": 607.3129001299751
+        "fom": 607.3129001299747
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.010961301196624546,
-          "qap": 0.04093274634755598
+          "qiso": 0.010961301196624555,
+          "qap": 0.04093274634755596
         },
-        "fom": 2394.9246688021326
+        "fom": 2394.924668802131
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.000468744646411071,
@@ -384,7 +1707,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.010961301196624546,
+        "sigma_qiso": 0.010961301196624555,
         "veff_fraction": null
       }
     },
@@ -395,24 +1718,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.01949386903403203,
-          "qap": 0.07033861590917913
+          "qiso": 0.019493869034032038,
+          "qap": 0.07033861590917914
         },
-        "fom": 756.5719340744066
+        "fom": 756.5719340744063
       },
       "target": {
         "sigma": {
           "qiso": 0.01568802073806427,
-          "qap": 0.05854691273754008
+          "qap": 0.058546912737540084
         },
         "fom": 1182.2087869338052
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.007868238681794471,
-          "qap": 0.02947230638079247
+          "qiso": 0.007868238681794475,
+          "qap": 0.029472306380792485
         },
-        "fom": 4688.251740146228
+        "fom": 4688.251740146224
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.000468744646411071,
@@ -425,7 +1748,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.007868238681794471,
+        "sigma_qiso": 0.007868238681794475,
         "veff_fraction": null
       }
     },
@@ -436,24 +1759,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.030302259466431173,
-          "qap": 0.10967358656673505
+          "qiso": 0.030302259466431336,
+          "qap": 0.10967358656673737
         },
-        "fom": 344.8642924305293
+        "fom": 344.8642924305217
       },
       "target": {
         "sigma": {
-          "qiso": 0.020992867003214,
-          "qap": 0.0766542553247065
+          "qiso": 0.02099286700321407,
+          "qap": 0.07665425532470685
         },
-        "fom": 703.9450117912088
+        "fom": 703.9450117911952
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.010547316860001352,
-          "qap": 0.03869925034994542
+          "qiso": 0.010547316860001371,
+          "qap": 0.038699250349945605
         },
-        "fom": 2781.3303035472104
+        "fom": 2781.3303035471754
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00046886869958475113,
@@ -466,7 +1789,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.010547316860001352,
+        "sigma_qiso": 0.010547316860001371,
         "veff_fraction": null
       }
     },
@@ -478,23 +1801,23 @@
       "current": {
         "sigma": {
           "qiso": 0.025109625938104934,
-          "qap": 0.0910861555313846
+          "qap": 0.09108615553138458
         },
         "fom": 506.0171480930319
       },
       "target": {
         "sigma": {
-          "qiso": 0.01551866716432075,
-          "qap": 0.05697049761562245
+          "qiso": 0.015518667164320725,
+          "qap": 0.05697049761562234
         },
-        "fom": 1352.3799949274107
+        "fom": 1352.3799949274146
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.007785028344382765,
-          "qap": 0.028670286657486794
+          "qiso": 0.0077850283443827405,
+          "qap": 0.028670286657486742
         },
-        "fom": 5366.673236472199
+        "fom": 5366.673236472225
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00046886869958475113,
@@ -507,7 +1830,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.007785028344382765,
+        "sigma_qiso": 0.0077850283443827405,
         "veff_fraction": null
       }
     },
@@ -518,24 +1841,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.20189737073985356,
-          "qap": 0.6679076875197801
+          "qiso": 0.20189737073983646,
+          "qap": 0.6679076875197234
         },
-        "fom": 34.18925232661478
+        "fom": 34.18925232661758
       },
       "target": {
         "sigma": {
-          "qiso": 0.08040823454785695,
-          "qap": 0.27502561363329947
+          "qiso": 0.08040823454784889,
+          "qap": 0.27502561363327754
         },
-        "fom": 136.92960317022326
+        "fom": 136.92960317023756
       },
       "target_area": {
         "sigma": {
           "qiso": 0.040661093329034975,
-          "qap": 0.13898817379660786
+          "qap": 0.13898817379660944
         },
-        "fom": 536.9904063489187
+        "fom": 536.9904063489205
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00046957896481444915,
@@ -559,24 +1882,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.1903441750923486,
-          "qap": 0.6243449281497374
+          "qiso": 0.190344175092344,
+          "qap": 0.6243449281497218
         },
-        "fom": 42.482787470005775
+        "fom": 42.48278747000665
       },
       "target": {
         "sigma": {
-          "qiso": 0.07370418849049423,
-          "qap": 0.24401316217105523
+          "qiso": 0.07370418849049255,
+          "qap": 0.24401316217105143
         },
-        "fom": 211.59169568761374
+        "fom": 211.59169568761808
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.03724261575069991,
-          "qap": 0.12324168661320306
+          "qiso": 0.0372426157507004,
+          "qap": 0.12324168661320509
         },
-        "fom": 832.542820224426
+        "fom": 832.5428202244156
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00046957896481444915,
@@ -589,7 +1912,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.03724261575069991,
+        "sigma_qiso": 0.0372426157507004,
         "veff_fraction": null
       }
     },
@@ -600,24 +1923,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 6.141725558286048,
-          "qap": 18.74718397835518
+          "qiso": 6.141725558301706,
+          "qap": 18.747183978402994
         },
-        "fom": 0.6414733806801521
+        "fom": 0.6414733806799315
       },
       "target": {
         "sigma": {
-          "qiso": 3.108528358620983,
-          "qap": 9.420527779050667
+          "qiso": 3.108528358617246,
+          "qap": 9.420527779039361
         },
-        "fom": 2.2319216271218387
+        "fom": 2.2319216271252853
       },
       "target_area": {
         "sigma": {
-          "qiso": 1.5923973066506782,
-          "qap": 4.82754017577005
+          "qiso": 1.592397306649673,
+          "qap": 4.827540175767004
         },
-        "fom": 8.66021214984401
+        "fom": 8.66021214984655
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004710785487668766,
@@ -630,7 +1953,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 1.5923973066506782,
+        "sigma_qiso": 1.592397306649673,
         "veff_fraction": null
       }
     },
@@ -641,24 +1964,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 5.600681430151001,
-          "qap": 17.06529070120401
+          "qiso": 5.600681430177522,
+          "qap": 17.065290701284813
         },
-        "fom": 0.7999650315988094
+        "fom": 0.7999650315954778
       },
       "target": {
         "sigma": {
-          "qiso": 2.7472067072804442,
-          "qap": 8.30238220165334
+          "qiso": 2.747206707281034,
+          "qap": 8.302382201655076
         },
-        "fom": 3.4934173771749886
+        "fom": 3.4934173771742385
       },
       "target_area": {
         "sigma": {
-          "qiso": 1.4039368544125697,
-          "qap": 4.243831921137436
+          "qiso": 1.4039368544213362,
+          "qap": 4.243831921163941
         },
-        "fom": 13.612652121308605
+        "fom": 13.612652121197108
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0004710785487668766,
@@ -671,7 +1994,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 1.4039368544125697,
+        "sigma_qiso": 1.4039368544213362,
         "veff_fraction": null
       }
     },
@@ -682,24 +2005,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.023336389747471705,
+          "qiso": 0.0233363897474717,
           "qap": 0.07771146416560076
         },
-        "fom": 565.2430296608119
+        "fom": 565.243029660812
       },
       "target": {
         "sigma": {
-          "qiso": 0.0233355940903445,
+          "qiso": 0.023335594090344497,
           "qap": 0.07770866267167505
         },
-        "fom": 565.2822376541618
+        "fom": 565.2822376541619
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.011633151881757902,
-          "qap": 0.03808155274521557
+          "qiso": 0.011633151881757918,
+          "qap": 0.03808155274521558
         },
-        "fom": 2315.8519756512646
+        "fom": 2315.8519756512605
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00012524923083451884,
@@ -712,7 +2035,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.011633151881757902,
+        "sigma_qiso": 0.011633151881757918,
         "veff_fraction": null
       }
     },
@@ -723,24 +2046,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.019258983298633018,
+          "qiso": 0.01925898329863301,
           "qap": 0.062065749995683886
         },
-        "fom": 839.9112618576657
+        "fom": 839.9112618576661
       },
       "target": {
         "sigma": {
-          "qiso": 0.01817283874568543,
-          "qap": 0.059538672655956394
+          "qiso": 0.018172838745685427,
+          "qap": 0.05953867265595637
         },
-        "fom": 935.0116646639862
+        "fom": 935.011664663987
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.009023236766592056,
+          "qiso": 0.009023236766592068,
           "qap": 0.02908792797741914
         },
-        "fom": 3852.7775879101987
+        "fom": 3852.777587910194
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00012524923083451884,
@@ -753,7 +2076,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.009023236766592056,
+        "sigma_qiso": 0.009023236766592068,
         "veff_fraction": null
       }
     },
@@ -764,24 +2087,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.020075546663516217,
-          "qap": 0.06525827960303639
+          "qiso": 0.020075546663513653,
+          "qap": 0.06525827960303561
         },
-        "fom": 884.8429525128183
+        "fom": 884.8429525129238
       },
       "target": {
         "sigma": {
-          "qiso": 0.02007484718801142,
-          "qap": 0.06525632112921749
+          "qiso": 0.020074847188008876,
+          "qap": 0.06525632112921674
         },
-        "fom": 884.899627149331
+        "fom": 884.8996271494359
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.009978289934000672,
-          "qap": 0.03194974670111903
+          "qiso": 0.009978289933999329,
+          "qap": 0.03194974670111869
         },
-        "fom": 3641.6074121065703
+        "fom": 3641.6074121070387
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005009992879922879,
@@ -794,7 +2117,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.009978289934000672,
+        "sigma_qiso": 0.009978289933999329,
         "veff_fraction": null
       }
     },
@@ -805,24 +2128,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.016831383890103087,
-          "qap": 0.05401099503917162
+          "qiso": 0.016831383890102775,
+          "qap": 0.054010995039171866
         },
-        "fom": 1236.4831377161915
+        "fom": 1236.4831377162143
       },
       "target": {
         "sigma": {
-          "qiso": 0.015878971262139302,
-          "qap": 0.05136010075822661
+          "qiso": 0.015878971262139063,
+          "qap": 0.051360100758226834
         },
-        "fom": 1458.2390559637206
+        "fom": 1458.2390559637458
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.007902838734301827,
-          "qap": 0.025105127147779283
+          "qiso": 0.007902838734301606,
+          "qap": 0.02510512714777935
         },
-        "fom": 5996.747859814918
+        "fom": 5996.74785981511
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005009992879922879,
@@ -835,7 +2158,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.007902838734301827,
+        "sigma_qiso": 0.007902838734301606,
         "veff_fraction": null
       }
     },
@@ -846,24 +2169,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.1308910755165929,
-          "qap": 0.4154588137031524
+          "qiso": 0.13089107551659607,
+          "qap": 0.4154588137031632
         },
-        "fom": 92.8304889097449
+        "fom": 92.83048890974302
       },
       "target": {
         "sigma": {
-          "qiso": 0.08068132569955479,
-          "qap": 0.2573465543355983
+          "qiso": 0.08068132569955662,
+          "qap": 0.257346554335604
         },
-        "fom": 199.97631335388155
+        "fom": 199.9763133538761
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.03985154327994285,
-          "qap": 0.12724785224695848
+          "qiso": 0.039851543279941413,
+          "qap": 0.1272478522469541
         },
-        "fom": 829.9638716137886
+        "fom": 829.9638716138162
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005366050687962896,
@@ -876,7 +2199,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.03985154327994285,
+        "sigma_qiso": 0.039851543279941413,
         "veff_fraction": null
       }
     },
@@ -887,24 +2210,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.12524770518039174,
-          "qap": 0.39656123949854555
+          "qiso": 0.12524770518039055,
+          "qap": 0.39656123949854183
         },
-        "fom": 107.24814299817966
+        "fom": 107.24814299818121
       },
       "target": {
         "sigma": {
-          "qiso": 0.07583723896186208,
-          "qap": 0.23879554042787982
+          "qiso": 0.07583723896186069,
+          "qap": 0.23879554042787518
         },
-        "fom": 285.43859905640403
+        "fom": 285.43859905641114
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.03741169717383736,
-          "qap": 0.11788166752918412
+          "qiso": 0.03741169717383842,
+          "qap": 0.11788166752918748
         },
-        "fom": 1187.3467807174736
+        "fom": 1187.346780717442
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005366050687962896,
@@ -917,7 +2240,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.03741169717383736,
+        "sigma_qiso": 0.03741169717383842,
         "veff_fraction": null
       }
     },
@@ -928,24 +2251,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 3.667715438637972,
-          "qap": 11.158131177388952
+          "qiso": 3.66771543863524,
+          "qap": 11.15813117738064
         },
-        "fom": 1.9300400976738035
+        "fom": 1.9300400976766152
       },
       "target": {
         "sigma": {
-          "qiso": 2.4652914018892673,
-          "qap": 7.4637016443133986
+          "qiso": 2.465291401887957,
+          "qap": 7.463701644309439
         },
-        "fom": 4.206191969187248
+        "fom": 4.206191969195912
       },
       "target_area": {
         "sigma": {
-          "qiso": 1.209746090521674,
-          "qap": 3.663200738402832
+          "qiso": 1.209746090523515,
+          "qap": 3.663200738408406
         },
-        "fom": 17.548800521953858
+        "fom": 17.54880052193418
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.000540673456368814,
@@ -958,7 +2281,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 1.209746090521674,
+        "sigma_qiso": 1.209746090523515,
         "veff_fraction": null
       }
     },
@@ -969,24 +2292,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 3.4935554612853488,
-          "qap": 10.61853546622029
+          "qiso": 3.493555461290911,
+          "qap": 10.618535466237198
         },
-        "fom": 2.1976118423404833
+        "fom": 2.1976118423369844
       },
       "target": {
         "sigma": {
-          "qiso": 2.232050631174985,
-          "qap": 6.742688545605579
+          "qiso": 2.232050631174288,
+          "qap": 6.742688545603479
         },
-        "fom": 6.118131907409432
+        "fom": 6.118131907411342
       },
       "target_area": {
         "sigma": {
-          "qiso": 1.0931083109132707,
-          "qap": 3.3024965694827495
+          "qiso": 1.093108310917125,
+          "qap": 3.3024965694943917
         },
-        "fom": 25.618798983163785
+        "fom": 25.618798983055605
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.000540673456368814,
@@ -999,7 +2322,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 1.0931083109132707,
+        "sigma_qiso": 1.093108310917125,
         "veff_fraction": null
       }
     },
@@ -1010,24 +2333,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.07428595787772013,
+          "qiso": 0.07428595787772051,
           "qap": 0.21254543433268036
         },
-        "fom": 63.54526741018289
+        "fom": 63.54526741018257
       },
       "target": {
         "sigma": {
-          "qiso": 0.07430188697128347,
-          "qap": 0.21257227920827684
+          "qiso": 0.07430188697128384,
+          "qap": 0.2125722792082768
         },
-        "fom": 63.52404836142852
+        "fom": 63.524048361428186
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.03656961072469456,
-          "qap": 0.10346320873122201
+          "qiso": 0.036569610724694696,
+          "qap": 0.10346320873122196
         },
-        "fom": 264.9779028246724
+        "fom": 264.9779028246715
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 1.7624610748392492e-05,
@@ -1096,22 +2419,22 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.04990668921545952,
-          "qap": 0.11862418074101261
+          "qiso": 0.049906689215459536,
+          "qap": 0.1186241807410126
         },
-        "fom": 183.16786493518515
+        "fom": 183.16786493518512
       },
       "target": {
         "sigma": {
-          "qiso": 0.049907589293006954,
-          "qap": 0.11861909411712697
+          "qiso": 0.049907589293006885,
+          "qap": 0.11861909411712698
         },
-        "fom": 183.17268727289104
+        "fom": 183.1726872728913
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.025349775873192423,
-          "qap": 0.058452607307044886
+          "qiso": 0.025349775873192412,
+          "qap": 0.05845260730704489
         },
         "fom": 739.6506643912908
       },
@@ -1139,24 +2462,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.045407590756068796,
-          "qap": 0.10868131722169136
+          "qiso": 0.04540759075606886,
+          "qap": 0.10868131722169137
         },
-        "fom": 215.35448903147093
+        "fom": 215.35448903147062
       },
       "target": {
         "sigma": {
-          "qiso": 0.042934120441347284,
-          "qap": 0.10628391100782833
+          "qiso": 0.04293412044134726,
+          "qap": 0.10628391100782834
         },
-        "fom": 239.60112565042917
+        "fom": 239.60112565042928
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.02162391310405358,
-          "qap": 0.0522378960515249
+          "qiso": 0.021623913104053556,
+          "qap": 0.05223789605152489
         },
-        "fom": 976.3249182289516
+        "fom": 976.3249182289528
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 7.049958769658458e-05,
@@ -1182,24 +2505,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.16251264731808052,
-          "qap": 0.486320902298434
+          "qiso": 0.16251264731807397,
+          "qap": 0.4863209022984146
         },
-        "fom": 88.78691189755193
+        "fom": 88.78691189755448
       },
       "target": {
         "sigma": {
-          "qiso": 0.13286044710449288,
-          "qap": 0.3986665244234246
+          "qiso": 0.13286044710449826,
+          "qap": 0.39866652442344075
         },
-        "fom": 130.73037007352616
+        "fom": 130.73037007352195
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.06720821630844877,
-          "qap": 0.20220626464175287
+          "qiso": 0.06720821630844663,
+          "qap": 0.2022062646417464
         },
-        "fom": 529.0012056718015
+        "fom": 529.0012056718136
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005336830579072504,
@@ -1212,7 +2535,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.06720821630844877,
+        "sigma_qiso": 0.06720821630844663,
         "veff_fraction": null
       }
     },
@@ -1223,24 +2546,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.15618334483975954,
-          "qap": 0.46749045664536654
+          "qiso": 0.15618334483976298,
+          "qap": 0.46749045664537664
         },
-        "fom": 95.79399570698311
+        "fom": 95.79399570698071
       },
       "target": {
         "sigma": {
-          "qiso": 0.12392704841489574,
-          "qap": 0.3736790691955416
+          "qiso": 0.12392704841489968,
+          "qap": 0.37367906919555327
         },
-        "fom": 173.87186187027794
+        "fom": 173.87186187027353
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.062234042226623563,
-          "qap": 0.18806227259847128
+          "qiso": 0.062234042226625305,
+          "qap": 0.1880622725984765
         },
-        "fom": 709.1119004848903
+        "fom": 709.1119004848849
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005336830579072504,
@@ -1253,7 +2576,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.062234042226623563,
+        "sigma_qiso": 0.062234042226625305,
         "veff_fraction": null
       }
     },
@@ -1264,24 +2587,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 2.8554356230550684,
-          "qap": 8.663823014439817
+          "qiso": 2.8554356230589177,
+          "qap": 8.663823014451491
         },
-        "fom": 2.7095455140161944
+        "fom": 2.7095455140125417
       },
       "target": {
         "sigma": {
-          "qiso": 2.0709832140591846,
-          "qap": 6.264160159359168
+          "qiso": 2.0709832140713322,
+          "qap": 6.264160159395906
         },
-        "fom": 6.400057499694285
+        "fom": 6.400057499668729
       },
       "target_area": {
         "sigma": {
-          "qiso": 1.0215002208532802,
-          "qap": 3.090463943676876
+          "qiso": 1.0215002208509827,
+          "qap": 3.0904639436699246
         },
-        "fom": 26.54345053072291
+        "fom": 26.543450530782614
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005334342757854069,
@@ -1294,7 +2617,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 1.0215002208532802,
+        "sigma_qiso": 1.0215002208509827,
         "veff_fraction": null
       }
     },
@@ -1305,24 +2628,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 2.7979452605586923,
-          "qap": 8.486298766927229
+          "qiso": 2.7979452605551756,
+          "qap": 8.486298766916542
         },
-        "fom": 2.8458953435583987
+        "fom": 2.8458953435606937
       },
       "target": {
         "sigma": {
-          "qiso": 1.9047097594477997,
-          "qap": 5.7513169818752825
+          "qiso": 1.90470975945042,
+          "qap": 5.7513169818832
         },
-        "fom": 8.764023103507318
+        "fom": 8.764023103512612
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.935942512147129,
-          "qap": 2.8265427797913314
+          "qiso": 0.9359425121461002,
+          "qap": 2.8265427797882245
         },
-        "fom": 36.521680387553964
+        "fom": 36.52168038753726
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0005334342757854069,
@@ -1335,7 +2658,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.935942512147129,
+        "sigma_qiso": 0.9359425121461002,
         "veff_fraction": null
       }
     },
@@ -1346,24 +2669,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.12865453357158957,
+          "qiso": 0.12865453357158949,
           "qap": 0.39145328103846105
         },
-        "fom": 20.003540708274905
+        "fom": 20.00354070827492
       },
       "target": {
         "sigma": {
-          "qiso": 0.13317854617354585,
+          "qiso": 0.1331785461735458,
           "qap": 0.40398284193509976
         },
-        "fom": 18.73708176171444
+        "fom": 18.73708176171445
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.06484271908074085,
+          "qiso": 0.06484271908074081,
           "qap": 0.19654775271430666
         },
-        "fom": 79.06526093210087
+        "fom": 79.06526093210093
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 7.899554609910453e-06,
@@ -1403,10 +2726,10 @@
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.07704480356679264,
+          "qiso": 0.07704480356679261,
           "qap": 0.22166080334888483
         },
-        "fom": 60.9279587097318
+        "fom": 60.927958709731826
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 7.899554609910453e-06,
@@ -1432,24 +2755,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.06340743021467883,
-          "qap": 0.2104272564087098
+          "qiso": 0.06340743021467886,
+          "qap": 0.21042725640870985
         },
-        "fom": 74.98000706870168
+        "fom": 74.98000706870162
       },
       "target": {
         "sigma": {
-          "qiso": 0.0647526049300975,
-          "qap": 0.2146073211377374
+          "qiso": 0.06475260493009756,
+          "qap": 0.21460732113773748
         },
-        "fom": 71.96902084993468
+        "fom": 71.96902084993458
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.03161014653597857,
-          "qap": 0.10484993747338009
+          "qiso": 0.03161014653597856,
+          "qap": 0.10484993747338
         },
-        "fom": 301.7748965094482
+        "fom": 301.7748965094485
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 3.1599673184330756e-05,
@@ -1475,24 +2798,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.06836333770868898,
-          "qap": 0.22379269280019534
+          "qiso": 0.0683633377086895,
+          "qap": 0.22379269280019112
         },
-        "fom": 65.55216843294691
+        "fom": 65.5521684329475
       },
       "target": {
         "sigma": {
-          "qiso": 0.06357804482007474,
-          "qap": 0.21117082016094418
+          "qiso": 0.06357804482007537,
+          "qap": 0.21117082016094188
         },
-        "fom": 74.53383045907687
+        "fom": 74.53383045907701
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.031040170235878378,
-          "qap": 0.10318358060727957
+          "qiso": 0.031040170235878666,
+          "qap": 0.10318358060727785
         },
-        "fom": 312.4808235719929
+        "fom": 312.48082357199553
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 3.1599673184330756e-05,
@@ -1518,24 +2841,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.11322742930381564,
-          "qap": 0.35494813296824934
+          "qiso": 0.11322742930381184,
+          "qap": 0.3549481329682407
         },
-        "fom": 106.28510434965665
+        "fom": 106.2851043496612
       },
       "target": {
         "sigma": {
-          "qiso": 0.10033580206284402,
-          "qap": 0.3157096516025779
+          "qiso": 0.10033580206284096,
+          "qap": 0.31570965160257036
         },
-        "fom": 134.3335750785201
+        "fom": 134.33357507852435
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.04958062472528208,
-          "qap": 0.15635632995758694
+          "qiso": 0.04958062472527979,
+          "qap": 0.15635632995758103
         },
-        "fom": 556.4394568037746
+        "fom": 556.4394568038041
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00038037354856320136,
@@ -1548,7 +2871,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.04958062472528208,
+        "sigma_qiso": 0.04958062472527979,
         "veff_fraction": null
       }
     },
@@ -1559,24 +2882,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 0.1151487093897764,
-          "qap": 0.36259427578227466
+          "qiso": 0.1151487093897779,
+          "qap": 0.3625942757822793
         },
-        "fom": 91.56240888219045
+        "fom": 91.5624088821894
       },
       "target": {
         "sigma": {
-          "qiso": 0.09795225743254556,
-          "qap": 0.3068234323037252
+          "qiso": 0.09795225743254679,
+          "qap": 0.306823432303729
         },
-        "fom": 163.14306820226736
+        "fom": 163.14306820226528
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.04853070960584274,
-          "qap": 0.1522817117799144
+          "qiso": 0.048530709605842354,
+          "qap": 0.15228171177991323
         },
-        "fom": 674.6209247882019
+        "fom": 674.6209247882073
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.00038037354856320136,
@@ -1589,7 +2912,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.04853070960584274,
+        "sigma_qiso": 0.048530709605842354,
         "veff_fraction": null
       }
     },
@@ -1600,24 +2923,24 @@
       "reconstruction_state": "prereconstruction",
       "current": {
         "sigma": {
-          "qiso": 3.462024231874213,
-          "qap": 10.514518157456294
+          "qiso": 3.4620242318825407,
+          "qap": 10.514518157481582
         },
-        "fom": 1.5766163632992933
+        "fom": 1.5766163632961685
       },
       "target": {
         "sigma": {
-          "qiso": 1.805987817547636,
-          "qap": 5.464393794997688
+          "qiso": 1.8059878175492345,
+          "qap": 5.464393795002526
         },
-        "fom": 7.869391543661239
+        "fom": 7.8693915436570965
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.8887963511340974,
-          "qap": 2.68961087920383
+          "qiso": 0.8887963511331718,
+          "qap": 2.689610879201029
         },
-        "fom": 32.83325443707444
+        "fom": 32.83325443712105
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0003650335567672115,
@@ -1630,7 +2953,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.8887963511340974,
+        "sigma_qiso": 0.8887963511331718,
         "veff_fraction": null
       }
     },
@@ -1641,24 +2964,24 @@
       "reconstruction_state": "postreconstruction",
       "current": {
         "sigma": {
-          "qiso": 3.639626548609798,
-          "qap": 11.07472815642064
+          "qiso": 3.6396265486110897,
+          "qap": 11.074728156424559
         },
-        "fom": 1.3410361693021036
+        "fom": 1.3410361693014006
       },
       "target": {
         "sigma": {
-          "qiso": 1.7018334097775052,
-          "qap": 5.141569072921136
+          "qiso": 1.701833409772441,
+          "qap": 5.1415690729058365
         },
-        "fom": 10.146347716774992
+        "fom": 10.146347716821307
       },
       "target_area": {
         "sigma": {
-          "qiso": 0.8375363720359783,
-          "qap": 2.5306531545115907
+          "qiso": 0.8375363720375641,
+          "qap": 2.5306531545163833
         },
-        "fom": 42.34157021443612
+        "fom": 42.341570214308646
       },
       "status": "available",
       "attained_nbar_h3_mpc3": 0.0003650335567672115,
@@ -1671,7 +2994,7 @@
       "n_realizations_normalization": 1,
       "prediction": {
         "kind": "conditional_forecast",
-        "sigma_qiso": 0.8375363720359783,
+        "sigma_qiso": 0.8375363720375641,
         "veff_fraction": null
       }
     }

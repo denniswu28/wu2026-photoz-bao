@@ -4,24 +4,24 @@
       "measurement_bin": "BGS1",
       "condition": "joint",
       "reconstruction_state": "prereconstruction",
-      "z_eff": 0.15983037658087038,
-      "z_eff_spread": 0.0011890633808631923,
+      "z_eff": 0.16015696010578506,
+      "z_eff_spread": 6.66067335952647e-05,
       "ratios": {
         "D_V/r_d": {
-          "value": 1.0211567060734315,
-          "error": 0.0259502096846315
+          "value": 1.0137110983364466,
+          "error": 0.0274635515813871
         },
         "D_M/D_H": {
-          "value": 1.0133500688076167,
-          "error": 0.059232997310833965
+          "value": 1.03623683816483,
+          "error": 0.08326339163610441
         },
         "D_M/r_d": {
-          "value": 1.0256808038286942,
-          "error": 0.03391507502388502
+          "value": 1.02581066602629,
+          "error": 0.03501263741495878
         },
         "D_H/r_d": {
-          "value": 1.01216828754508,
-          "error": 0.04558684858655658
+          "value": 0.9899384274380705,
+          "error": 0.06397380929949034
         }
       }
     },
@@ -29,24 +29,24 @@
       "measurement_bin": "BGS1",
       "condition": "joint",
       "reconstruction_state": "postreconstruction",
-      "z_eff": 0.15983037658087038,
-      "z_eff_spread": 0.0011890633808631923,
+      "z_eff": 0.16015696010578506,
+      "z_eff_spread": 6.66067335952647e-05,
       "ratios": {
         "D_V/r_d": {
           "value": 1.0181110047390458,
           "error": 0.021244285479507154
         },
         "D_M/D_H": {
-          "value": 1.0485686293176923,
-          "error": 0.0549371231689174
+          "value": 1.0794167470362108,
+          "error": 0.0694548297575183
         },
         "D_M/r_d": {
-          "value": 1.0343338836285365,
-          "error": 0.02969802322056926
+          "value": 1.0443791244591536,
+          "error": 0.03017044859156563
         },
         "D_H/r_d": {
-          "value": 0.9864245932110152,
-          "error": 0.03804346408672986
+          "value": 0.9675402270038322,
+          "error": 0.0473729627964234
         }
       }
     },
@@ -54,24 +54,24 @@
       "measurement_bin": "BGS2",
       "condition": "joint",
       "reconstruction_state": "prereconstruction",
-      "z_eff": 0.3171909721006853,
-      "z_eff_spread": 0.0026026774440099376,
+      "z_eff": 0.3178732408585101,
+      "z_eff_spread": 3.141751313556762e-05,
       "ratios": {
         "D_V/r_d": {
           "value": 1.014688104059426,
           "error": 0.007425269822119403
         },
         "D_M/D_H": {
-          "value": 0.992763348236996,
-          "error": 0.02467077215564565
+          "value": 0.9962950121636461,
+          "error": 0.02637943756759874
         },
         "D_M/r_d": {
-          "value": 1.0122345277955505,
-          "error": 0.008730861278463412
+          "value": 1.0134334175541213,
+          "error": 0.009325820239427796
         },
         "D_H/r_d": {
-          "value": 1.0196131128260653,
-          "error": 0.020984196574688568
+          "value": 1.0172021391066246,
+          "error": 0.021784807123209574
         }
       }
     },
@@ -79,24 +79,24 @@
       "measurement_bin": "BGS2",
       "condition": "joint",
       "reconstruction_state": "postreconstruction",
-      "z_eff": 0.3171909721006853,
-      "z_eff_spread": 0.0026026774440099376,
+      "z_eff": 0.3178732408585101,
+      "z_eff_spread": 3.141751313556762e-05,
       "ratios": {
         "D_V/r_d": {
           "value": 0.9970082502491071,
           "error": 0.0037149455518282744
         },
         "D_M/D_H": {
-          "value": 1.00421404472791,
-          "error": 0.012766348096702136
+          "value": 1.003921996848695,
+          "error": 0.012868498377705536
         },
         "D_M/r_d": {
-          "value": 0.998406766734752,
-          "error": 0.005038281254628064
+          "value": 0.9983099710196817,
+          "error": 0.005020253751204451
         },
         "D_H/r_d": {
-          "value": 0.9942170914421621,
-          "error": 0.00986550489803313
+          "value": 0.9944098985313307,
+          "error": 0.009974508273282336
         }
       }
     },
@@ -104,24 +104,24 @@
       "measurement_bin": "LRG1",
       "condition": "joint",
       "reconstruction_state": "prereconstruction",
-      "z_eff": 0.5099443108571741,
-      "z_eff_spread": 0.00019320290809554663,
+      "z_eff": 0.5099971853021552,
+      "z_eff_spread": 6.763483042870888e-05,
       "ratios": {
         "D_V/r_d": {
-          "value": 0.9944702707617434,
-          "error": 0.005129381680346405
+          "value": 0.9943945397542792,
+          "error": 0.005133324139688591
         },
         "D_M/D_H": {
-          "value": 1.0208238562881455,
-          "error": 0.015270236724830267
+          "value": 1.0205962871296628,
+          "error": 0.01633336338083169
         },
         "D_M/r_d": {
-          "value": 1.001325804488958,
-          "error": 0.004851291907472118
+          "value": 1.0011751440493342,
+          "error": 0.005766223640043811
         },
         "D_H/r_d": {
-          "value": 0.9808996903049608,
-          "error": 0.013234597999192375
+          "value": 0.980970788033191,
+          "error": 0.01331921172671914
         }
       }
     },
@@ -129,24 +129,24 @@
       "measurement_bin": "LRG1",
       "condition": "joint",
       "reconstruction_state": "postreconstruction",
-      "z_eff": 0.5099443108571741,
-      "z_eff_spread": 0.00019320290809554663,
+      "z_eff": 0.5099971853021552,
+      "z_eff_spread": 6.763483042870888e-05,
       "ratios": {
         "D_V/r_d": {
-          "value": 0.9952175424611034,
-          "error": 0.0038719584640310974
+          "value": 0.9954819751625128,
+          "error": 0.003912193672040524
         },
         "D_M/D_H": {
-          "value": 1.001546602521229,
-          "error": 0.012093249917257064
+          "value": 1.002518254528522,
+          "error": 0.0126876483968985
         },
         "D_M/r_d": {
-          "value": 0.9957303468371607,
-          "error": 0.004499442179965165
+          "value": 0.9963169003668375,
+          "error": 0.004675861832990859
         },
         "D_H/r_d": {
-          "value": 0.9941927258607569,
-          "error": 0.010029451325543953
+          "value": 0.9938142231987575,
+          "error": 0.01037864639943894
         }
       }
     },
@@ -154,24 +154,24 @@
       "measurement_bin": "LRG2",
       "condition": "joint",
       "reconstruction_state": "prereconstruction",
-      "z_eff": 0.7058904052083156,
-      "z_eff_spread": 0.0015861088906079512,
+      "z_eff": 0.7062779142747027,
+      "z_eff_spread": 0.00012071133630320308,
       "ratios": {
         "D_V/r_d": {
-          "value": 0.988108822943633,
-          "error": 0.017711468079430196
+          "value": 0.9863095313026828,
+          "error": 0.018052696949053933
         },
         "D_M/D_H": {
-          "value": 1.0173600092383241,
-          "error": 0.04806299195777994
+          "value": 1.0285607270454926,
+          "error": 0.05144700823704873
         },
         "D_M/r_d": {
-          "value": 0.9937939104736825,
-          "error": 0.008453630236210721
+          "value": 0.9956114348624128,
+          "error": 0.010533929434623177
         },
         "D_H/r_d": {
-          "value": 0.9768360280032188,
-          "error": 0.046919476755602554
+          "value": 0.9679656326391872,
+          "error": 0.04790245036839167
         }
       }
     },
@@ -179,24 +179,24 @@
       "measurement_bin": "LRG2",
       "condition": "joint",
       "reconstruction_state": "postreconstruction",
-      "z_eff": 0.7058904052083156,
-      "z_eff_spread": 0.0015861088906079512,
+      "z_eff": 0.7062779142747027,
+      "z_eff_spread": 0.00012071133630320308,
       "ratios": {
         "D_V/r_d": {
-          "value": 0.9889278941134059,
-          "error": 0.010985671515618878
+          "value": 0.9901510292614797,
+          "error": 0.013321964756157916
         },
         "D_M/D_H": {
-          "value": 1.0079852581093682,
-          "error": 0.03388400618988811
+          "value": 1.0025940264127187,
+          "error": 0.035755616060312856
         },
         "D_M/r_d": {
-          "value": 0.9915532000444041,
-          "error": 0.00681646455560288
+          "value": 0.9910064493340461,
+          "error": 0.010250411606022988
         },
         "D_H/r_d": {
-          "value": 0.9836981166810068,
-          "error": 0.03155551357437866
+          "value": 0.9884424036315747,
+          "error": 0.03391092605703637
         }
       }
     },
@@ -204,24 +204,24 @@
       "measurement_bin": "LRG3",
       "condition": "joint",
       "reconstruction_state": "prereconstruction",
-      "z_eff": 0.8724705908729535,
-      "z_eff_spread": 0.0023816431359842127,
+      "z_eff": 0.8717857618099476,
+      "z_eff_spread": 0.0,
       "ratios": {
         "D_V/r_d": {
-          "value": 1.0044352172382776,
-          "error": 0.010604711371976477
+          "value": 1.0031606412595022,
+          "error": 0.013833907356463844
         },
         "D_M/D_H": {
-          "value": 0.9952567647097955,
-          "error": 0.030550810786889815
+          "value": 1.000127442069297,
+          "error": 0.046741090586154534
         },
         "D_M/r_d": {
-          "value": 1.002844608848168,
-          "error": 0.014772427427577624
+          "value": 1.0032032544053042,
+          "error": 0.018329844178526882
         },
         "D_H/r_d": {
-          "value": 1.007624006595509,
-          "error": 0.023166804230249957
+          "value": 1.0030754203980676,
+          "error": 0.036977339104874926
         }
       }
     },
@@ -229,29 +229,29 @@
       "measurement_bin": "LRG3",
       "condition": "joint",
       "reconstruction_state": "postreconstruction",
-      "z_eff": 0.8724705908729535,
-      "z_eff_spread": 0.0023816431359842127,
+      "z_eff": 0.8717857618099476,
+      "z_eff_spread": 0.0,
       "ratios": {
         "D_V/r_d": {
-          "value": 1.00015149287605,
-          "error": 0.010875658214030593
+          "value": 0.9956167534094766,
+          "error": 0.014822088005997318
         },
         "D_M/D_H": {
-          "value": 1.0151435953774686,
-          "error": 0.029819938949944256
+          "value": 1.0589552917544338,
+          "error": 0.055820144696783175
         },
         "D_M/r_d": {
-          "value": 1.0051748501805482,
-          "error": 0.009756386390950056
+          "value": 1.0148099987184418,
+          "error": 0.020302677983724423
         },
         "D_H/r_d": {
-          "value": 0.9901799654331526,
-          "error": 0.02696450088530517
+          "value": 0.958312410939603,
+          "error": 0.039706884437831116
         }
       }
     }
   ],
   "unavailable": [],
-  "convention": "alpha_iso = D_V/r_d, alpha_AP = D_H/D_M (desilike qap = qpar/qper), alpha_perp = alpha_iso alpha_AP^(-1/3) = D_M/r_d, alpha_par = alpha_iso alpha_AP^(2/3) = D_H/r_d and D_M/D_H = 1/alpha_AP, each relative to the mock (Planck 2018) cosmology; errors by first-order propagation of the joint (alpha_iso, alpha_AP) covariance; z_eff is the mean of the four tiers' effective redshifts",
-  "source": "joint combination of the four photometric tiers (specification revision 2.14)"
+  "convention": "alpha_iso = D_V/r_d, alpha_AP = D_H/D_M (desilike qap = qpar/qper), alpha_perp = alpha_iso alpha_AP^(-1/3) = D_M/r_d, alpha_par = alpha_iso alpha_AP^(2/3) = D_H/r_d and D_M/D_H = 1/alpha_AP, each relative to the mock (Planck 2018) cosmology; errors by first-order propagation of the joint (alpha_iso, alpha_AP) covariance; z_eff is the mean of the combined tiers' effective redshifts",
+  "source": "joint combination of the photometric tiers clear of the prior bounds (specification revision 2.14 as amended 2026-11-30)"
 }

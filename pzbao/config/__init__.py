@@ -11,6 +11,8 @@ from typing import Any, Mapping, Optional, Union
 import yaml
 
 from .schema_validation import (
+    MEAN_ONE_SURVEY,
+    MEAN_OVER_REALIZATIONS,
     PCS2_NUISANCE_AXES,
     PER_BIN_SCHEMA_VERSIONS,
     POWER3_NUISANCE_AXES,
@@ -49,7 +51,11 @@ CORE_INFERENCE = (*CORE_POWER3_INFERENCE, *CORE_BIN_INFERENCE, *CORE_SCAN_INFERE
 # of them on the per-bin primary's comparison routes (2026-10-20).
 UNIFIED_PRIOR = "unified_prior_v1"
 UNIFIED_PCS2, UNIFIED_FLAT = "unified_prior_pcs2_v1", "unified_prior_flat_v1"
-UNIFIED_PRIOR_INFERENCE = (UNIFIED_PRIOR, UNIFIED_PCS2, UNIFIED_FLAT)
+# Revision 2.23: the unified prior refit whose mean data vector takes the covariance of one
+# survey of the reference area instead of the covariance over the realization count
+# (chosen 2026-11-22). Fits to single realizations are those of the unified prior refit.
+UNIFIED_ONE_SURVEY = "unified_prior_one_survey_v1"
+UNIFIED_PRIOR_INFERENCE = (UNIFIED_PRIOR, UNIFIED_PCS2, UNIFIED_FLAT, UNIFIED_ONE_SURVEY)
 #: Upper edge of the flat check's uniform support, twice the 2.11 support
 #: (2026-10-20); the parallel edge is still widened by the pairwise photo-z scale.
 UNIFIED_FLAT_UPPER_MPC_H = 20.0
@@ -203,6 +209,8 @@ def derive_unified_prior_inference(source, definition):
     definition (no fit check, no other applied prior). Each check changes one more choice on
     the per-bin primary's comparison routes: PCS2 keeps the configured priors under the
     alternative broadband; the flat check replaces them by the enlarged uniform support.
+    The one-survey refit (revision 2.23) keeps every route and changes only the covariance of
+    the mean data vector, to that of one survey of the reference area.
     """
     if definition not in UNIFIED_PRIOR_INFERENCE:
         raise ValueError("unknown unified prior inference definition")
@@ -214,9 +222,13 @@ def derive_unified_prior_inference(source, definition):
         or "prior" in transfer
     ):
         raise ValueError("the unified prior refits a primary measurement definition")
-    if definition == UNIFIED_PRIOR:
+    if definition in (UNIFIED_PRIOR, UNIFIED_ONE_SURVEY):
         result = deepcopy(source)
         result["fitting"]["damping"]["applied_prior"] = "unified_bin_prior_v1"
+        if definition == UNIFIED_ONE_SURVEY:
+            if result["fitting"]["covariance"]["mean_vector_scaling"] != MEAN_OVER_REALIZATIONS:
+                raise ValueError("the one-survey refit derives from the realization-count mean")
+            result["fitting"]["covariance"]["mean_vector_scaling"] = MEAN_ONE_SURVEY
         return result
     check = "core_bin_pcs2_v1" if definition == UNIFIED_PCS2 else "core_bin_flat_v1"
     result = derive_core_bin_inference(source, check)
